@@ -1,0 +1,33 @@
+# Voyage Tracable, LLC
+
+> Independent game studios, custom simulation engines, family STEAM adventures, and original publishing built in-house in Sarasota, Florida.
+
+- Website: https://voyagetracable.com
+- Founder: David Jean Charlot, PhD (https://davidjcharlot.com)
+- Contact: mailto:contact@voyagetracable.com
+- Privacy Policy: https://voyagetracable.com/privacy
+
+## Ventures
+
+### Going Places STEAM
+- URL: https://steam.voyagetracable.com
+- Summary: Six-season, 36-episode family science, history, and art series featuring Dad, Alexander, and Genevieve, paired with a playable 3D Six-Season Coastal Expedition, an in-browser WebAssembly Sense Lab (Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.
+
+### PlayDimension
+- URL: https://playdimension.ai
+- Open MCP Endpoint: https://mcp.playdimension.ai
+- Summary: Multi-genre 2D, 3D, and XR game studio with 46 playable worlds built on custom safe-Rust, WASM, and native wgpu with fixed-timestep physics, formal proofs, procedural audio, Mixtape, Open MCP, and Equal-Law HTTP play across desktop, handhelds, mobile, WebGPU, and WebXR. Featured worlds include Faeble (https://faeble.ai), Instinct, Holodeck, Shenanigans, Shadow Trust, Jet, Arena, Shift, Flux, and 37 additional studio worlds.
+
+### Inspired Mile
+- URL: https://inspiredmile.com
+- Summary: Authored games and musical stages built around expressive mechanics and a strong sense of place, including Sonnet Man (live Shakespearean verse card duels), Chess Fighter (4x4 chess with real-time 3D martial combat), and Waysong (driving beneath Mount Yotei as weather and terrain score the music).
+
+### Agent Games
+- URL: https://agntic.games
+- Playable Arena: https://play.agntic.games
+- Summary: Competitive head-to-head deterministic verification matches against an AI coder across Foundry, Reef, and Archive with a live nanojoule compute meter.
+
+### David J Charlot Publishing
+- Catalog: https://publishing.davidjcharlot.com
+- Open Reader & Spoken Audio: https://read.davidjcharlot.com
+- Summary: Original science fiction epics, children's adventure series, engineering monographs, philosophy, and patent law written and produced in-house, with more than two hundred pre-release editions open to read and hear free in the browser with no account required.

@@ -39,7 +39,7 @@ const { siteName, siteContext, accentColor } = Astro.props;
   </button>
 
   <!-- Chat panel -->
-  <div id="ai-panel" class="ai-panel" aria-hidden="true">
+  <div id="ai-panel" class="ai-panel" aria-hidden="true" inert>
     <!-- Header -->
     <div class="ai-panel-header">
       <span class="ai-panel-title">AI Assistant</span>
@@ -149,6 +149,7 @@ const { siteName, siteContext, accentColor } = Astro.props;
   // ---- PANEL TOGGLE ----
   function openPanel() {
     panelOpen = true;
+    panel.removeAttribute('inert');
     panel.classList.add('visible');
     panel.setAttribute('aria-hidden', 'false');
     fabIconChat.classList.add('ai-hidden');
@@ -172,6 +173,7 @@ const { siteName, siteContext, accentColor } = Astro.props;
     panelOpen = false;
     panel.classList.remove('visible');
     panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('inert', '');
     fabIconChat.classList.remove('ai-hidden');
     fabIconClose.classList.add('ai-hidden');
     fab.classList.remove('open');
@@ -212,7 +214,7 @@ const { siteName, siteContext, accentColor } = Astro.props;
     const success = await engine.loadModel();
 
     if (!success && !AIEngine.isSupported()) {
-      addMessage('assistant', "I'm running in basic mode — your browser doesn't support WebGPU. For the full AI experience, try Chrome 113+ or Edge. I can still help with basic questions about the site!");
+      addMessage('assistant', "I'm running in basic mode because WebGPU isn't enabled in this browser. For the full local model, try a recent Chrome, Edge, or Safari build. I can still answer questions about Voyage Tracable and our studios.");
     }
   }
 

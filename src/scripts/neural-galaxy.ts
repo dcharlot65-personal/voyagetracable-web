@@ -1,7 +1,7 @@
 /**
- * Neural Galaxy — Interactive canvas animation for Voyage Tracable hero.
+ * Neural Galaxy: Interactive canvas animation for Voyage Tracable hero.
  *
- * Renders a living neural-network graph with three colored hub nodes
+ * Renders a living neural-network graph with five colored hub nodes
  * (one per venture) connected by drifting ambient particles.
  */
 
@@ -39,28 +39,42 @@ export function initNeuralGalaxy(canvas: HTMLCanvasElement, container: HTMLEleme
   // Check reduced motion preference
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Hub definitions — positioned in a triangle
+  // Hub definitions positioned around the outer frame, away from center text
   const hubs: HubNode[] = [
     {
-      fx: 0.25, fy: 0.35,
-      x: 0, y: 0, radius: 8,
+      fx: 0.14, fy: 0.18,
+      x: 0, y: 0, radius: 10,
       color: '#DAA520', glowColor: 'rgba(218, 165, 32, ',
       label: 'Publishing',
       pulsePhase: 0,
     },
     {
-      fx: 0.75, fy: 0.35,
-      x: 0, y: 0, radius: 8,
+      fx: 0.86, fy: 0.18,
+      x: 0, y: 0, radius: 10,
       color: '#10B981', glowColor: 'rgba(16, 185, 129, ',
       label: 'Inspired Mile',
-      pulsePhase: 2,
+      pulsePhase: 1.4,
     },
     {
-      fx: 0.5, fy: 0.72,
-      x: 0, y: 0, radius: 8,
+      fx: 0.16, fy: 0.84,
+      x: 0, y: 0, radius: 10,
       color: '#4D7CFF', glowColor: 'rgba(77, 124, 255, ',
       label: 'PlayDimension',
-      pulsePhase: 4,
+      pulsePhase: 2.8,
+    },
+    {
+      fx: 0.84, fy: 0.84,
+      x: 0, y: 0, radius: 10,
+      color: '#A78BFA', glowColor: 'rgba(167, 139, 250, ',
+      label: 'Agent Games',
+      pulsePhase: 4.2,
+    },
+    {
+      fx: 0.5, fy: 0.93,
+      x: 0, y: 0, radius: 10,
+      color: '#22D3EE', glowColor: 'rgba(34, 211, 238, ',
+      label: 'Going Places',
+      pulsePhase: 5.5,
     },
   ];
 
@@ -122,7 +136,7 @@ export function initNeuralGalaxy(canvas: HTMLCanvasElement, container: HTMLEleme
         p.vy += (mdy / mDist) * force;
       }
 
-      // Hub gravity — gentle pull toward nearby hubs
+      // Hub gravity: gentle pull toward nearby hubs
       for (const hub of hubs) {
         const hdx = hub.x - p.x;
         const hdy = hub.y - p.y;

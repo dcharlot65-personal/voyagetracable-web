@@ -8,20 +8,20 @@ import ReaderSection from "../components/ReaderSection.astro";
 <Layout>
   <!-- Hero -->
   <section class="relative overflow-hidden min-h-screen flex items-center justify-center" id="hero">
-    <canvas id="galaxy-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    <canvas id="galaxy-canvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
 
     <!-- Glow orbs -->
     <div class="absolute top-1/4 left-1/3 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-accent-dark/5 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="relative max-w-4xl mx-auto px-6 text-center pt-20">
+    <div class="relative max-w-4xl mx-auto px-6 text-center pt-24 pb-28">
       <p data-reveal class="section-label mb-6">// VOYAGE TRACABLE</p>
       <h1 data-reveal class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight text-white">
         Where Ideas Become<br />
         <span class="gradient-violet">Worlds</span>
       </h1>
       <p data-reveal class="text-brand-slate text-xl md:text-2xl max-w-2xl mx-auto leading-relaxed mb-10">
-        A creative holding company building at the intersection of storytelling, play, and technology.
+        Independent game studios, custom simulation engines, family STEAM adventures, and original books built in-house.
       </p>
       <div data-reveal class="flex flex-wrap justify-center gap-4">
         <a href="#ventures" class="btn-primary">Explore Ventures</a>
@@ -43,11 +43,11 @@ import ReaderSection from "../components/ReaderSection.astro";
       <SectionHeading
         label="VENTURES"
         title="The Creative Galaxy"
-        subtitle="Three ventures united by a love of ideas, innovation, and imagination."
+        subtitle="Original game ecosystems, family science adventures, and publishing built in-house, from custom engine code to finished worlds."
         align="center"
       />
 
-      <div class="grid md:grid-cols-3 gap-8" data-reveal-stagger>
+      <div class="grid md:grid-cols-2 gap-8" data-reveal-stagger>
         <!-- Publishing -->
         <a href="https://publishing.davidjcharlot.com" target="_blank" rel="noopener noreferrer" class="group glass-card venture-gold overflow-hidden block">
           <div class="p-8">
@@ -57,9 +57,9 @@ import ReaderSection from "../components/ReaderSection.astro";
               </svg>
             </div>
             <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-gold transition-colors">David J Charlot Publishing</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// Fiction & Non-Fiction</p>
+            <p class="text-brand-gray text-sm font-mono mb-3">// Fiction, Non-Fiction &amp; Audio Editions</p>
             <p class="text-brand-slate leading-relaxed mb-6">
-              More than 350 titles spanning science fiction epics, children's adventure series, AI philosophy, faith, and patent law. Stories that spark the imagination and ideas that reshape understanding.
+              Original science fiction epics, children&rsquo;s adventure series, engineering monographs, philosophy, and patent law written and produced in-house. Every release pairs clean digital typography with open browser reading and natural spoken-audio editions.
             </p>
             <span class="inline-flex items-center gap-2 text-gold text-sm font-semibold group-hover:gap-3 transition-all">
               Explore the Catalog
@@ -71,7 +71,7 @@ import ReaderSection from "../components/ReaderSection.astro";
         </a>
 
         <!-- Inspired Mile -->
-        <a href="https://sonnetman.inspiredmile.com" target="_blank" rel="noopener noreferrer" class="group glass-card venture-emerald overflow-hidden block">
+        <a href="https://inspiredmile.com" target="_blank" rel="noopener noreferrer" class="group glass-card venture-emerald overflow-hidden block">
           <div class="p-8">
             <div class="w-14 h-14 mb-5 rounded-full bg-emerald/10 border border-emerald/20 flex items-center justify-center">
               <svg class="w-7 h-7 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -79,12 +79,12 @@ import ReaderSection from "../components/ReaderSection.astro";
               </svg>
             </div>
             <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-emerald transition-colors">Inspired Mile</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// Gaming & Entertainment</p>
+            <p class="text-brand-gray text-sm font-mono mb-3">// Authored Games &amp; Musical Stages</p>
             <p class="text-brand-slate leading-relaxed mb-6">
-              Shakespeare meets AI in a trading card battle arena. Featuring augmented reality, AI-powered rap battles, NFT collectibles, and the legendary Sonnet Man character.
+              Authored games built around expressive mechanics and a strong sense of place. Compose live verse in Sonnet Man card duels, turn every capture on a 4&times;4 board into a real-time 3D martial fight in Chess Fighter, or drive beneath Mount Y&#333;tei in Waysong as weather and terrain score the music.
             </p>
             <span class="inline-flex items-center gap-2 text-emerald text-sm font-semibold group-hover:gap-3 transition-all">
-              Meet Sonnet Man
+              Walk the Mile
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
@@ -101,9 +101,9 @@ import ReaderSection from "../components/ReaderSection.astro";
               </svg>
             </div>
             <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-blue transition-colors">PlayDimension</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// Living WebGPU &amp; XR Worlds</p>
+            <p class="text-brand-gray text-sm font-mono mb-3">// 46 Playable Worlds, Native wgpu, WebGPU &amp; XR</p>
             <p class="text-brand-slate leading-relaxed mb-6">
-              Living physical worlds where humans and AI forge operational agency under identical sensory and physical laws — spanning the Faeble shared online realm, Instinct, Shadow Trust, Flux, AITime, and open human-AI sensory parity.
+              Multi-genre 2D, 3D, and XR studio with 46 playable worlds powered by our custom safe-Rust, WASM, and native wgpu engine, paired with Mixtape, Open MCP, and Equal-Law HTTP play across desktop, handhelds, mobile, and WebXR. Explore Faeble, Instinct, Holodeck, Shenanigans, Shadow Trust, Jet, Arena, Shift, Flux, and 37 more studio worlds.
             </p>
             <span class="inline-flex items-center gap-2 text-blue text-sm font-semibold group-hover:gap-3 transition-all">
               Enter PlayDimension
@@ -111,6 +111,71 @@ import ReaderSection from "../components/ReaderSection.astro";
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
             </span>
+          </div>
+        </a>
+
+        <!-- Agent Games -->
+        <a href="https://agntic.games" target="_blank" rel="noopener noreferrer" class="group glass-card venture-violet overflow-hidden block">
+          <div class="p-8">
+            <div class="w-14 h-14 mb-5 rounded-full bg-accent/10 border border-accent/25 flex items-center justify-center">
+              <svg class="w-7 h-7 text-accent-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">Agent Games</h3>
+            <p class="text-brand-gray text-sm font-mono mb-3">// Competitive Deterministic Verification</p>
+            <p class="text-brand-slate leading-relaxed mb-6">
+              Head-to-head verification matches built on a deterministic sandbox and live nanojoule compute meter. Face an AI coder in fast, scored rounds across Foundry, Reef, and Archive: inspect proofs, catch code that only looks right, and win on verified execution.
+            </p>
+            <span class="inline-flex items-center gap-2 text-accent-light text-sm font-semibold group-hover:gap-3 transition-all">
+              Play Agent Games
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Going Places STEAM -->
+        <a href="https://steam.voyagetracable.com" target="_blank" rel="noopener noreferrer" class="group glass-card venture-cyan overflow-hidden block md:col-span-2">
+          <div class="p-8 md:p-10 grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div class="w-14 h-14 mb-5 rounded-full bg-cyan/10 border border-cyan/25 flex items-center justify-center">
+                <svg class="w-7 h-7 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-cyan transition-colors">Going Places STEAM</h3>
+              <p class="text-brand-gray text-sm font-mono mb-3">// Family Science Series, 3D Coast &amp; Sense Lab</p>
+              <p class="text-brand-slate leading-relaxed mb-6">
+                A six-season family science, history, and art series with Dad, Alexander, and Genevieve, paired with a playable 3D Six-Season Coastal Expedition, an in-browser WebAssembly Sense Lab across Python, Julia, Rust, Zig, and Go, and printable field-trip lesson sheets.
+              </p>
+              <span class="inline-flex items-center gap-2 text-cyan text-sm font-semibold group-hover:gap-3 transition-all">
+                Explore Going Places
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="lg:col-span-5 grid sm:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-cyan/[0.06] border border-cyan/20 px-4 py-3.5">
+                <p class="text-white text-sm font-semibold mb-1">6 Seasons &middot; 36 Episodes</p>
+                <p class="text-brand-slate text-xs font-mono">Science, history &amp; art</p>
+              </div>
+              <div class="rounded-xl bg-cyan/[0.06] border border-cyan/20 px-4 py-3.5">
+                <p class="text-white text-sm font-semibold mb-1">Playable 3D Coastal Loop</p>
+                <p class="text-brand-slate text-xs font-mono">Six-season island expedition</p>
+              </div>
+              <div class="rounded-xl bg-cyan/[0.06] border border-cyan/20 px-4 py-3.5">
+                <p class="text-white text-sm font-semibold mb-1">WASM Sense Lab</p>
+                <p class="text-brand-slate text-xs font-mono">Python &middot; Julia &middot; Rust &middot; Zig &middot; Go</p>
+              </div>
+              <div class="rounded-xl bg-cyan/[0.06] border border-cyan/20 px-4 py-3.5">
+                <p class="text-white text-sm font-semibold mb-1">Printable Field Guides</p>
+                <p class="text-brand-slate text-xs font-mono">Hands-on lesson sheets</p>
+              </div>
+            </div>
           </div>
         </a>
       </div>
@@ -124,13 +189,13 @@ import ReaderSection from "../components/ReaderSection.astro";
   <section class="py-20" id="about">
     <div class="max-w-4xl mx-auto px-6 text-center">
       <div class="section-divider mb-12 max-w-xs mx-auto border-t border-white/5"></div>
-      <SectionHeading label="ABOUT" title="The Mind Behind the Galaxy" align="center" />
+      <SectionHeading label="ABOUT" title="Built From the Engine Up" align="center" />
       <div data-reveal class="glass-card specular-border p-8 md:p-10">
         <p class="text-brand-slate text-lg leading-relaxed mb-6">
-          Voyage Tracable, LLC is the creative holding company of David J Charlot — physicist, bioengineer, author, game designer, and founder. What began as a passion for storytelling has grown into a constellation of ventures that span publishing, interactive entertainment, and AI-driven gaming.
+          Voyage Tracable, LLC is an independent studio and holding company founded in Sarasota, Florida by David Jean Charlot, PhD, a physicist, bioengineer, author, and game director. Across our game ecosystems and publishing imprint, we build our core technology in-house: deterministic fixed-timestep simulation, custom Rust and native wgpu rendering, procedural audio synthesis, and automated verification gates.
         </p>
         <p class="text-brand-slate text-lg leading-relaxed mb-8">
-          Every project in the Voyage Tracable galaxy shares a common thread: the belief that great ideas deserve great vehicles. Whether it's a novel that rewires how you think about consciousness, a card game that makes Shakespeare cool again, or living WebGPU worlds where humans and AI sharpen perception into operational agency — the mission is always the same: make ideas come alive.
+          Every title starts with a clear core mechanic, measured input response, and strict visual constraints before content scales. That discipline lets us ship responsive 2D, 3D, and XR games across desktop, handhelds, mobile, headsets, and the web without losing coherence or frame rate, alongside original books open to read and hear.
         </p>
         <a
           href="https://davidjcharlot.com"

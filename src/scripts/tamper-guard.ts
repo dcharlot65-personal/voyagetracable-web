@@ -1,5 +1,5 @@
 /**
- * Tamper Guard — Client-side DOM tampering detection.
+ * Tamper Guard: Client-side DOM tampering detection.
  *
  * Monitors the DOM for injected dangerous elements (scripts, iframes,
  * forms, embeds) and periodically audits links for hijacking.
@@ -12,10 +12,12 @@ const DANGEROUS_TAGS = new Set([
 
 // Allowed domains for link audit (ecosystem + common safe targets)
 const ALLOWED_DOMAINS = new Set([
-  // DJC ecosystem
+  // DJC & Voyage Tracable ecosystem
   'davidjcharlot.com', 'www.davidjcharlot.com',
+  'atelier.davidjcharlot.com',
   'davidjpublishing.com', 'www.davidjpublishing.com',
   'voyagetracable.com', 'www.voyagetracable.com',
+  'steam.voyagetracable.com',
   'fabric.davidjcharlot.com',
   'lore.davidjcharlot.com',
   'publishing.davidjcharlot.com',
@@ -24,8 +26,10 @@ const ALLOWED_DOMAINS = new Set([
   'openie.dev', 'www.openie.dev',
   'products.openie.dev', 'projects.openie.dev',
   'energy.openie.dev', 'blog.openie.dev',
+  'research.openie.dev', 'docs.openie.dev',
   // Joule ecosystem
   'joule-lang.org', 'www.joule-lang.org',
+  'joule-lang.dev', 'www.joule-lang.dev',
   'joule.openie.dev',
   'jouledb.org', 'www.jouledb.org',
   // Other owned sites
@@ -42,6 +46,9 @@ const ALLOWED_DOMAINS = new Set([
   'flux.playdimension.ai',
   'shift.playdimension.ai',
   'trust.playdimension.ai',
+  'shadowtrust.playdimension.ai',
+  'shenanigans.playdimension.ai',
+  'mixtape.playdimension.ai',
   'impedance.playdimension.ai',
   'aitime.playdimension.ai',
   'agency.playdimension.ai',
@@ -49,8 +56,12 @@ const ALLOWED_DOMAINS = new Set([
   'jet.playdimension.ai',
   'holodeck.playdimension.ai',
   'worldmodel.playdimension.ai',
+  'agntic.games', 'www.agntic.games',
+  'play.agntic.games',
   'inspiredmile.com', 'www.inspiredmile.com',
   'sonnetman.inspiredmile.com',
+  'chessfighter.inspiredmile.com',
+  'waysong.inspiredmile.com',
   'create.inspiredmile.com',
   // Social & professional
   'linkedin.com', 'www.linkedin.com',

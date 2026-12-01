@@ -32,7 +32,7 @@ export class AIEngine {
       siteContext,
       `RULES:`,
       `- ONLY use the facts above. Do NOT make up information.`,
-      `- If unsure, say "I'd recommend checking the About or Work page for details."`,
+      `- If unsure, say "I'd recommend checking the Ventures or About section on this page, or emailing contact@voyagetracable.com."`,
       `- Keep answers to 2-3 sentences.`,
       `- Be friendly and professional.`,
     ].join('\n');
@@ -166,22 +166,51 @@ export class AIEngine {
     const lower = input.toLowerCase();
 
     if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey')) {
-      return "Hello! I'm running in basic mode right now. For the full AI experience, try Chrome 113+ with WebGPU support. How can I help?";
+      return "Hello! I'm running in basic mode right now. Ask me about Going Places STEAM, PlayDimension, Inspired Mile, Agent Games, Publishing, or how to contact Voyage Tracable.";
     }
-    if (lower.includes('who') && (lower.includes('david') || lower.includes('you'))) {
-      return 'David Charlot, PhD is a bioengineering innovator and AI pioneer. He founded AuraSense, Charlot Biosciences, and Open Interface Engineering. Visit the About page to learn more!';
+    if (
+      lower.includes('steam') ||
+      lower.includes('going places') ||
+      lower.includes('science') ||
+      lower.includes('series') ||
+      lower.includes('kids') ||
+      lower.includes('family') ||
+      lower.includes('sense lab') ||
+      lower.includes('alexander') ||
+      lower.includes('genevieve')
+    ) {
+      return 'Going Places STEAM (steam.voyagetracable.com) is our six-season, 36-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a playable 3D Six-Season Coastal Expedition, an in-browser WebAssembly Sense Lab (Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.';
     }
-    if (lower.includes('aurasense')) {
-      return 'AuraSense is pioneering generative AI for neurology assessments, detecting patterns invisible to the human eye. Check the Work page for details.';
+    if (
+      lower.includes('playdimension') ||
+      lower.includes('wgpu') ||
+      lower.includes('faeble') ||
+      lower.includes('xr') ||
+      lower.includes('mixtape') ||
+      lower.includes('mcp')
+    ) {
+      return 'PlayDimension is our multi-genre 2D, 3D, and XR studio with 46 playable worlds built on custom safe-Rust, WASM, and native wgpu across desktop, handhelds, mobile, WebGPU, and WebXR at playdimension.ai, featuring Faeble, Instinct, Holodeck, Shenanigans, Shadow Trust, Jet, Arena, Shift, Flux, Mixtape, Open MCP, and Equal-Law HTTP play.';
+    }
+    if (lower.includes('inspired') || lower.includes('sonnet') || lower.includes('chess') || lower.includes('waysong')) {
+      return 'Inspired Mile builds authored games and musical stages at inspiredmile.com, including Sonnet Man, Chess Fighter, and Waysong.';
+    }
+    if (lower.includes('agent') || lower.includes('agntic')) {
+      return 'Agent Games runs competitive deterministic verification matches against an AI coder across Foundry, Reef, and Archive at agntic.games.';
+    }
+    if (lower.includes('book') || lower.includes('publish') || lower.includes('read')) {
+      return 'David J Charlot Publishing produces original fiction, non-fiction, and audio editions at publishing.davidjcharlot.com, with open browser reading at read.davidjcharlot.com.';
+    }
+    if (lower.includes('who') && (lower.includes('david') || lower.includes('you') || lower.includes('voyage'))) {
+      return 'Voyage Tracable, LLC is an independent studio and holding company in Sarasota, Florida founded by David Jean Charlot, PhD, building original game ecosystems, family STEAM experiences, simulation engines, and books.';
     }
     if (lower.includes('contact') || lower.includes('reach') || lower.includes('email')) {
-      return 'You can reach David at david@davidjcharlot.com or visit the Contact page to send a message directly.';
+      return 'You can reach Voyage Tracable, LLC at contact@voyagetracable.com.';
     }
-    if (lower.includes('work') || lower.includes('project') || lower.includes('venture')) {
-      return "David's ventures include AuraSense (AI neurology), Charlot Biosciences (cell analysis), and OpenIE (interface engineering). Visit the Work page for the full portfolio.";
+    if (lower.includes('work') || lower.includes('project') || lower.includes('venture') || lower.includes('game') || lower.includes('studio')) {
+      return 'Voyage Tracable houses five ventures: Going Places STEAM (steam.voyagetracable.com), PlayDimension with 46 playable worlds (playdimension.ai), Inspired Mile (inspiredmile.com), Agent Games (agntic.games), and David J Charlot Publishing (publishing.davidjcharlot.com).';
     }
 
-    return "I'm in basic mode without full AI capabilities. For the best experience, use Chrome 113+ with WebGPU. In the meantime, feel free to explore the site or visit the Contact page to reach David directly.";
+    return "I'm in basic mode without WebGPU enabled. Explore the Ventures and About sections on this page, or email contact@voyagetracable.com.";
   }
 
   private notify(p: EngineProgress): void {

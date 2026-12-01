@@ -7,17 +7,21 @@ interface Props {
   description?: string;
 }
 
-const { title = 'Where Ideas Become Worlds', description = "Voyage Tracable, LLC — A creative holding company at the intersection of storytelling, play, and technology." } = Astro.props;
+const { title = 'Where Ideas Become Worlds', description = "Voyage Tracable, LLC is an independent game studio, family STEAM producer, and publishing company building original worlds, custom simulation engines, and books." } = Astro.props;
+
+const isHome = Astro.url.pathname === '/';
 
 const navLinks = [
-  { label: 'Ventures', href: '#ventures' },
-  { label: 'About', href: '#about' },
+  { label: 'Ventures', href: isHome ? '#ventures' : '/#ventures' },
+  { label: 'About', href: isHome ? '#about' : '/#about' },
 ];
 
 const ventures = [
-  { label: 'Publishing', href: 'https://publishing.davidjcharlot.com' },
-  { label: 'Inspired Mile', href: 'https://sonnetman.inspiredmile.com' },
-  { label: 'PlayDimension', href: 'https://playdimension.ai' },
+  { label: 'Publishing', shortLabel: 'Publishing', href: 'https://publishing.davidjcharlot.com' },
+  { label: 'Inspired Mile', shortLabel: 'Inspired Mile', href: 'https://inspiredmile.com' },
+  { label: 'PlayDimension', shortLabel: 'PlayDimension', href: 'https://playdimension.ai' },
+  { label: 'Agent Games', shortLabel: 'Agent Games', href: 'https://agntic.games' },
+  { label: 'Going Places STEAM', shortLabel: 'Going Places', href: 'https://steam.voyagetracable.com' },
 ];
 ---
 
@@ -41,6 +45,29 @@ const ventures = [
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${title} | Voyage Tracable`} />
     <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://voyagetracable.com/#organization",
+      "name": "Voyage Tracable, LLC",
+      "url": "https://voyagetracable.com",
+      "email": "contact@voyagetracable.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "contact@voyagetracable.com",
+        "contactType": "business and partner inquiries"
+      },
+      "sameAs": [
+        "https://publishing.davidjcharlot.com",
+        "https://read.davidjcharlot.com",
+        "https://inspiredmile.com",
+        "https://playdimension.ai",
+        "https://faeble.ai",
+        "https://agntic.games",
+        "https://play.agntic.games",
+        "https://steam.voyagetracable.com"
+      ]
+    })} />
   </head>
   <body class="min-h-screen flex flex-col noise-overlay">
     <!-- Grid background pattern -->
@@ -51,19 +78,19 @@ const ventures = [
 
     <!-- Navigation -->
     <header id="main-nav" class="nav-glass fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="/" class="flex items-center gap-2.5 group">
-          <span class="text-2xl font-mono font-bold text-accent group-hover:text-accent-light transition-colors">V</span>
-          <span class="text-lg font-display font-bold text-white">Voyage Tracable</span>
+      <nav class="max-w-6xl mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
+        <a href="/" class="min-h-[44px] inline-flex items-center gap-2.5 group shrink-0">
+          <span class="text-2xl font-mono font-bold text-accent-light group-hover:text-white transition-colors">V</span>
+          <span class="text-lg font-display font-bold text-white whitespace-nowrap">Voyage Tracable</span>
         </a>
 
         <!-- Desktop Navigation -->
-        <ul class="hidden md:flex items-center gap-6">
+        <ul class="hidden lg:flex items-center gap-3 xl:gap-5">
           {navLinks.map((link) => (
             <li>
               <a
                 href={link.href}
-                class="text-sm font-medium text-brand-slate hover:text-accent transition-colors"
+                class="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center text-sm font-medium text-brand-slate hover:text-accent-light transition-colors whitespace-nowrap"
                 data-nav-link
               >
                 {link.label}
@@ -71,7 +98,7 @@ const ventures = [
             </li>
           ))}
 
-          <li class="w-px h-4 bg-white/10"></li>
+          <li class="w-px h-4 bg-white/10" aria-hidden="true"></li>
 
           {ventures.map((link) => (
             <li>
@@ -79,10 +106,11 @@ const ventures = [
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-sm font-medium text-brand-gray hover:text-accent transition-colors flex items-center gap-1"
+                class="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center gap-1 text-sm font-medium text-brand-gray hover:text-accent-light transition-colors whitespace-nowrap"
               >
-                {link.label}
-                <svg class="w-3 h-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <span class="xl:hidden">{link.shortLabel}</span>
+                <span class="hidden xl:inline">{link.label}</span>
+                <svg class="w-3 h-3 opacity-60 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </a>
@@ -93,34 +121,36 @@ const ventures = [
         <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
-          class="md:hidden p-2 text-white"
+          class="lg:hidden min-w-[44px] min-h-[44px] p-2.5 inline-flex items-center justify-center text-white rounded-lg hover:bg-white/5 transition-colors"
           aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
-          <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </nav>
 
       <!-- Mobile Navigation -->
-      <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-xl border-t border-white/5">
-        <ul class="px-6 py-6 space-y-4">
+      <div id="mobile-menu" class="hidden lg:hidden bg-brand-dark/95 backdrop-blur-xl border-t border-white/5">
+        <ul class="px-6 py-5 space-y-1">
           {navLinks.map((link) => (
             <li>
-              <a href={link.href} class="block text-lg text-brand-slate hover:text-accent transition-colors mobile-nav-link">
+              <a href={link.href} class="min-h-[44px] py-2 flex items-center text-lg text-brand-slate hover:text-accent-light transition-colors mobile-nav-link">
                 {link.label}
               </a>
             </li>
           ))}
-          <li class="border-t border-white/5 pt-4">
-            <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-3">Ventures</p>
+          <li class="border-t border-white/5 pt-4 mt-2">
+            <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-1">Ventures</p>
           </li>
           {ventures.map((link) => (
             <li>
-              <a href={link.href} target="_blank" rel="noopener noreferrer" class="block text-lg text-brand-gray hover:text-accent transition-colors mobile-nav-link">
+              <a href={link.href} target="_blank" rel="noopener noreferrer" class="min-h-[44px] py-2 flex items-center text-lg text-brand-gray hover:text-accent-light transition-colors mobile-nav-link">
                 {link.label}
               </a>
             </li>
@@ -140,27 +170,27 @@ const ventures = [
         <div class="grid md:grid-cols-3 gap-12 mb-12">
           <div>
             <p class="font-display text-xl font-bold mb-3 flex items-center gap-2 text-white">
-              <span class="text-accent font-mono">V</span>
+              <span class="text-accent-light font-mono">V</span>
               Voyage Tracable
             </p>
             <p class="text-brand-gray text-sm leading-relaxed mb-4">
-              A creative holding company building at the intersection of storytelling, play, and technology.
+              Independent game studios, custom simulation engines, family STEAM adventures, and original publishing.
             </p>
-            <p class="text-brand-gray/60 text-sm">Sarasota, FL</p>
+            <p class="text-brand-gray text-sm">Sarasota, FL</p>
           </div>
 
           <div>
-            <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-4">Ventures</p>
-            <ul class="space-y-2">
+            <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-2">Ventures</p>
+            <ul class="space-y-0">
               {ventures.map((link) => (
                 <li>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-sm text-brand-gray hover:text-accent transition-colors">
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center text-sm text-brand-gray hover:text-accent-light transition-colors">
                     {link.label}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="https://read.davidjcharlot.com/" class="text-sm text-brand-gray hover:text-accent transition-colors">
+                <a href="https://read.davidjcharlot.com/" class="min-h-[44px] inline-flex items-center text-sm text-brand-gray hover:text-accent-light transition-colors">
                   Read free
                 </a>
               </li>
@@ -168,15 +198,15 @@ const ventures = [
           </div>
 
           <div>
-            <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-4">Contact</p>
-            <ul class="space-y-2">
+            <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-2">Contact</p>
+            <ul class="space-y-0">
               <li>
-                <a href="mailto:david@davidjcharlot.com" class="text-sm text-brand-gray hover:text-accent transition-colors">
-                  david@davidjcharlot.com
+                <a href="mailto:contact@voyagetracable.com" class="min-h-[44px] inline-flex items-center text-sm text-brand-gray hover:text-accent-light transition-colors">
+                  contact@voyagetracable.com
                 </a>
               </li>
               <li>
-                <a href="https://davidjcharlot.com" target="_blank" rel="noopener noreferrer" class="text-sm text-brand-gray hover:text-accent transition-colors">
+                <a href="https://davidjcharlot.com" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center text-sm text-brand-gray hover:text-accent-light transition-colors">
                   davidjcharlot.com
                 </a>
               </li>
@@ -184,8 +214,8 @@ const ventures = [
           </div>
         </div>
 
-        <div class="pt-8 border-t border-white/5 text-center text-sm text-brand-gray/50">
-          <p class="mb-2"><a href="/privacy" class="text-brand-gray/70 hover:text-accent transition-colors">Privacy Policy</a></p>
+        <div class="pt-8 border-t border-white/5 text-center text-sm text-brand-gray">
+          <p class="mb-1"><a href="/privacy" class="min-h-[44px] px-2 inline-flex items-center text-brand-slate hover:text-accent-light underline decoration-current/40 underline-offset-4 transition-colors">Privacy Policy</a></p>
           <p>&copy; {new Date().getFullYear()} Voyage Tracable, LLC. All rights reserved.</p>
         </div>
       </div>
@@ -193,8 +223,8 @@ const ventures = [
 
     <AIAssistant
       siteName="Voyage Tracable"
-      siteContext={`Voyage Tracable, LLC is a creative holding company founded by David Jean Charlot, PhD. It houses three ventures: David J Charlot Publishing (more than 350 titles across fiction and non-fiction at publishing.davidjcharlot.com, more than two hundred of them free to read and to hear at read.davidjcharlot.com), Inspired Mile (a Shakespeare-themed trading card game with AI battles and AR at sonnetman.inspiredmile.com), and PlayDimension (our living WebGPU & XR worlds venture at playdimension.ai — featuring the Faeble persistent shared online world, Instinct, Shadow Trust, Flux, AITime, Impedance, Shift, Arena, ROGUE SIGNAL, Worldworks, Holodeck, and open human-AI sensory parity via mcp.playdimension.ai). Contact: david@davidjcharlot.com.`}
-      accentColor="--color-accent"
+      siteContext={`Voyage Tracable, LLC is an independent studio and holding company in Sarasota, Florida founded by David Jean Charlot, PhD. Its five ventures include David J Charlot Publishing (original fiction, non-fiction, and spoken-audio editions at publishing.davidjcharlot.com, with open browser reading at read.davidjcharlot.com), Inspired Mile (authored games and musical stages at inspiredmile.com including Sonnet Man, Chess Fighter, and Waysong), PlayDimension (a multi-genre 2D, 3D, and XR studio with 46 playable worlds built on custom safe-Rust, WASM, and native wgpu for desktop, handhelds, mobile, WebGPU, and WebXR at playdimension.ai, featuring Faeble, Instinct, Holodeck, Shenanigans, Shadow Trust, Jet, Arena, Shift, Flux, and 37 more studio worlds, plus Mixtape, Open MCP, and Equal-Law HTTP play), Agent Games (competitive deterministic verification matches against an AI coder at agntic.games and play.agntic.games), and Going Places STEAM (a six-season, 36-episode family science, history, and art series with Dad, Alexander, and Genevieve at steam.voyagetracable.com, featuring a playable 3D Six-Season Coastal Expedition, a browser WebAssembly Sense Lab across Python, Julia, Rust, Zig, and Go, and printable field-trip lesson sheets). Contact: contact@voyagetracable.com.`}
+      accentColor="--color-accent-light"
     />
 
     <!-- Lenis smooth scroll + GSAP integration -->
@@ -255,36 +285,43 @@ const ventures = [
         },
       });
 
-      // --- GSAP scroll-triggered reveals ---
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-        gsap.to(el, {
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-          },
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
+      // --- IntersectionObserver scroll reveals ---
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealItems: HTMLElement[] = [];
+        document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+          revealItems.push(el);
         });
-      });
+        document.querySelectorAll<HTMLElement>('[data-reveal-stagger]').forEach((container) => {
+          Array.from(container.children).forEach((child, idx) => {
+            const htmlChild = child as HTMLElement;
+            htmlChild.style.transitionDelay = `${idx * 80}ms`;
+            revealItems.push(htmlChild);
+          });
+        });
 
-      gsap.utils.toArray<HTMLElement>('[data-reveal-stagger]').forEach((container) => {
-        const children = container.children;
-        gsap.to(children, {
-          scrollTrigger: {
-            trigger: container,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
+        const vh = window.innerHeight || 800;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                const target = entry.target as HTMLElement;
+                target.classList.remove('reveal-pending');
+                observer.unobserve(target);
+              }
+            }
           },
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.15,
-          ease: 'power3.out',
-        });
-      });
+          { rootMargin: '0px 0px -5% 0px', threshold: 0.05 }
+        );
+
+        for (const item of revealItems) {
+          const rect = item.getBoundingClientRect();
+          if (rect.top > vh * 0.92) {
+            item.classList.add('reveal-pending');
+            observer.observe(item);
+          }
+        }
+      }
 
       // --- Mobile menu toggle ---
       const menuBtn = document.getElementById('mobile-menu-btn');
@@ -297,6 +334,7 @@ const ventures = [
         mobileMenu?.classList.toggle('hidden');
         iconOpen?.classList.toggle('hidden');
         iconClose?.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
 
         if (!isOpen) {
           gsap.from('.mobile-nav-link', {
@@ -314,6 +352,7 @@ const ventures = [
           mobileMenu?.classList.add('hidden');
           iconOpen?.classList.remove('hidden');
           iconClose?.classList.add('hidden');
+          menuBtn?.setAttribute('aria-expanded', 'false');
         });
       });
     </script>
