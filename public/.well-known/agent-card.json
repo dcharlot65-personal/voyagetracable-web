@@ -33,7 +33,7 @@
     {
       "id": "going_places_steam",
       "name": "Going Places STEAM",
-      "description": "Six-season, 36-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a full-screen 2.2 km x 2.2 km 3D Archipelago (Rover, Boat & Walk + WebXR VR/AR across 24 coastal physics specimens), an expanded 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies, and 5-language WASM optics in Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.",
+      "description": "Six-season, 48-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a full-screen 2.2 km x 2.2 km 3D Archipelago (Rover, Boat & Walk + WebXR VR/AR across 24 coastal physics specimens), an expanded 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies, and 5-language WASM optics in Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.",
       "tags": ["steam", "science", "family", "3d-archipelago", "webxr", "wasm", "sense-lab"],
       "examples": [
         "https://steam.voyagetracable.com/",

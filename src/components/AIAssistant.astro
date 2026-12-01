@@ -339,9 +339,9 @@ const { siteName, siteContext, accentColor } = Astro.props;
     localStorage.setItem('ai-music-pref', playing ? 'on' : 'off');
   });
 
-  // Restore music preference (but don't autoplay — just show active state)
+  // Restore music preference (but don't autoplay - just show active state)
   if (localStorage.getItem('ai-music-pref') === 'on') {
-    // User previously had music on — show the button as "ready to resume"
+    // User previously had music on - show the button as "ready to resume"
     // Can't autoplay without gesture, so we leave it inactive
   }
 

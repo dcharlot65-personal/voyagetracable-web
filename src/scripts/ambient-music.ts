@@ -30,7 +30,7 @@ export class AmbientMusic {
       type: 'lowpass',
     }).connect(this.reverb);
 
-    // Pad synth — soft evolving chords
+    // Pad synth - soft evolving chords
     const pad = new this.Tone.PolySynth(this.Tone.Synth, {
       oscillator: { type: 'sine' },
       envelope: { attack: 2, decay: 3, sustain: 0.5, release: 4 },
@@ -38,7 +38,7 @@ export class AmbientMusic {
     }).connect(this.filter);
     this.synths.push(pad);
 
-    // Shimmer synth — higher random notes
+    // Shimmer synth - higher random notes
     const shimmer = new this.Tone.PolySynth(this.Tone.Synth, {
       oscillator: { type: 'triangle' },
       envelope: { attack: 0.3, decay: 1.5, sustain: 0, release: 2 },
