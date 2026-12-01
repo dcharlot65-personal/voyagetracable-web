@@ -27,6 +27,11 @@
       "protocolBinding": "https://modelcontextprotocol.io",
       "protocolVersion": "2025-03-26",
       "url": "https://mcp.playdimension.ai/mcp"
+    },
+    {
+      "protocolBinding": "https://modelcontextprotocol.io",
+      "protocolVersion": "2025-06-18",
+      "url": "https://play.agntic.games/mcp"
     }
   ],
   "skills": [
@@ -72,15 +77,19 @@
     },
     {
       "id": "agent_games",
-      "name": "Agent Games (Catch Agent-7)",
-      "description": "Head-to-head deterministic verification matches against an AI coder (Agent-7) across Foundry, Reef, and Archive with a live nanojoule compute meter.",
-      "tags": ["games", "verification", "deterministic", "joule", "agent-7"],
+      "name": "Agent Games (Catch Agent-7 & The Construct)",
+      "description": "Head-to-head deterministic verification matches against Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, plus Reality Layer 02: The Construct (12 Sovereign Tool Cassettes that bust AI-industry masquerades and compile real standalone HTML5, Python 3, Rust, SPECTRA WASM, STL, SVG, PNG, and WAV apps sealed with hybrid Ed25519 + ML-DSA-65 receipts, exposed over Equal-Law MCP, OpenAPI 3.1, and ESM SDK).",
+      "tags": ["games", "verification", "deterministic", "joule", "agent-7", "the-construct", "mcp", "post-quantum"],
       "examples": [
         "https://agntic.games/",
-        "https://play.agntic.games/"
+        "https://play.agntic.games/",
+        "https://play.agntic.games/#construct",
+        "https://play.agntic.games/mcp",
+        "https://play.agntic.games/openapi.json",
+        "https://play.agntic.games/sdk/agent-games.mjs"
       ],
-      "inputModes": ["text/plain"],
-      "outputModes": ["text/html", "text/plain"]
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json", "text/html", "text/plain"]
     },
     {
       "id": "djc_publishing",

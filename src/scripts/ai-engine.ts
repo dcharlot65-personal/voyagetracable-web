@@ -198,8 +198,8 @@ export class AIEngine {
     if (lower.includes('inspired') || lower.includes('sonnet') || lower.includes('chess') || lower.includes('waysong') || lower.includes('voxel')) {
       return 'Inspired Mile builds four authored worlds and musical stages at inspiredmile.com: Sonnet Man, Chess Fighter, Waysong, and VoxelCamp, a walkable 3D open-world creator campus.';
     }
-    if (lower.includes('agent') || lower.includes('agntic')) {
-      return 'Agent Games runs competitive deterministic verification matches against an AI coder across Foundry, Reef, and Archive at agntic.games.';
+    if (lower.includes('agent') || lower.includes('agntic') || lower.includes('construct')) {
+      return 'Agent Games runs deterministic verification matches against Agent-7 across Foundry, Reef, and Archive plus Reality Layer 02: The Construct (12 Sovereign Tool Cassettes that bust AI-industry masquerades and compile real HTML5, Python 3, Rust, SPECTRA WASM, STL, SVG, PNG, and WAV apps sealed with Ed25519 + ML-DSA-65 receipts) at agntic.games and play.agntic.games/#construct, with Equal-Law MCP at play.agntic.games/mcp.';
     }
     if (lower.includes('book') || lower.includes('publish') || lower.includes('read')) {
       return 'David J Charlot Publishing produces original fiction, non-fiction, and audio editions at publishing.davidjcharlot.com, with open browser reading at read.davidjcharlot.com.';

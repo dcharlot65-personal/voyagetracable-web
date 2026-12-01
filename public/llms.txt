@@ -26,7 +26,11 @@
 ### Agent Games
 - URL: https://agntic.games
 - Playable Arena: https://play.agntic.games
-- Summary: Competitive head-to-head deterministic verification matches against an AI coder (Agent-7) across Foundry, Reef, and Archive with a live nanojoule compute meter.
+- Reality Layer 02 (The Construct): https://play.agntic.games/#construct
+- Equal-Law MCP Endpoint: https://play.agntic.games/mcp
+- OpenAPI 3.1 Specification: https://play.agntic.games/openapi.json
+- Browser & Node ESM SDK: https://play.agntic.games/sdk/agent-games.mjs
+- Summary: Competitive head-to-head deterministic verification matches against AI coder Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, paired with Reality Layer 02: The Construct, where players and agents bust 12 AI-industry masquerades ([FORGE-IDE], [SWARM-BUS], [VAULT-DB], [PROOF-GATE], [LOOM-UI], [HOLODECK-3D], [CAD-BENCH], [PRISM-GEN], [PIXEL-SPRITE], [REEL-CUT], [PULSE-DAW], and [STORY-LOOM]) and compile verified standalone HTML5, Python 3, Rust, SPECTRA WASM, STL, SVG, PNG, and WAV apps sealed with hybrid Ed25519 + ML-DSA-65 receipts.
 
 ### David J Charlot Publishing
 - Catalog: https://publishing.davidjcharlot.com
