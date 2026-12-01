@@ -3,6 +3,7 @@
 > Independent game studios, custom simulation engines, family STEAM adventures, and original publishing built in-house in Sarasota, Florida.
 
 - Website: https://voyagetracable.com
+- Agent Card (A2A 1.0): https://voyagetracable.com/.well-known/agent-card.json
 - Founder: David Jean Charlot, PhD (https://davidjcharlot.com)
 - Contact: mailto:contact@voyagetracable.com
 - Privacy Policy: https://voyagetracable.com/privacy
@@ -11,7 +12,7 @@
 
 ### Going Places STEAM
 - URL: https://steam.voyagetracable.com
-- Summary: Six-season, 36-episode family science, history, and art series featuring Dad, Alexander, and Genevieve, paired with a playable 3D Six-Season Coastal Expedition, an in-browser WebAssembly Sense Lab (Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.
+- Summary: Six-season, 36-episode family science, history, and art series featuring Dad, Alexander, and Genevieve, paired with a full-screen 2.2 km x 2.2 km 3D Archipelago (Rover, Boat & Walk + WebXR VR/AR across 24 coastal physics specimens), an expanded 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies, and 5-language WASM optics across Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.
 
 ### PlayDimension
 - URL: https://playdimension.ai
@@ -20,14 +21,14 @@
 
 ### Inspired Mile
 - URL: https://inspiredmile.com
-- Summary: Authored games and musical stages built around expressive mechanics and a strong sense of place, including Sonnet Man (live Shakespearean verse card duels), Chess Fighter (4x4 chess with real-time 3D martial combat), and Waysong (driving beneath Mount Yotei as weather and terrain score the music).
+- Summary: Four authored worlds and musical stages built around expressive mechanics and a strong sense of place: Sonnet Man (live Shakespearean verse card duels at https://sonnetman.inspiredmile.com), Chess Fighter (4x4 chess with real-time 3D martial combat at https://chessfighter.inspiredmile.com), Waysong (driving beneath Mount Yotei as weather and terrain score the music at https://waysong.inspiredmile.com), and VoxelCamp (walkable 3D open-world creator campus at https://voxelcamp.inspiredmile.com).
 
 ### Agent Games
 - URL: https://agntic.games
 - Playable Arena: https://play.agntic.games
-- Summary: Competitive head-to-head deterministic verification matches against an AI coder across Foundry, Reef, and Archive with a live nanojoule compute meter.
+- Summary: Competitive head-to-head deterministic verification matches against an AI coder (Agent-7) across Foundry, Reef, and Archive with a live nanojoule compute meter.
 
 ### David J Charlot Publishing
 - Catalog: https://publishing.davidjcharlot.com
 - Open Reader & Spoken Audio: https://read.davidjcharlot.com
-- Summary: Original science fiction epics, children's adventure series, engineering monographs, philosophy, and patent law written and produced in-house, with more than two hundred pre-release editions open to read and hear free in the browser with no account required.
+- Summary: Original science fiction epics, children's adventure series, engineering monographs, philosophy, and patent law written and produced in-house, with pre-release editions open to read and hear free in the browser with no account required.

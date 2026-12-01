@@ -158,8 +158,8 @@
 }
 
 .ai-panel-close {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 6px;
   border: none;
   background: transparent;
@@ -311,8 +311,8 @@
 
 /* Input buttons */
 .ai-icon-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   border: none;
   background: transparent;
@@ -342,8 +342,8 @@
 }
 
 .ai-send-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   border: none;
   background: var(--ai-accent);

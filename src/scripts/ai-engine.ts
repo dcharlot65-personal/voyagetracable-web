@@ -176,10 +176,14 @@ export class AIEngine {
       lower.includes('kids') ||
       lower.includes('family') ||
       lower.includes('sense lab') ||
+      lower.includes('archipelago') ||
+      lower.includes('chladni') ||
+      lower.includes('kuramoto') ||
+      lower.includes('rover') ||
       lower.includes('alexander') ||
       lower.includes('genevieve')
     ) {
-      return 'Going Places STEAM (steam.voyagetracable.com) is our six-season, 36-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a playable 3D Six-Season Coastal Expedition, an in-browser WebAssembly Sense Lab (Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.';
+      return 'Going Places STEAM (steam.voyagetracable.com) is our six-season, 36-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a full-screen 2.2 km x 2.2 km 3D Archipelago (Rover, Boat & Walk + WebXR VR/AR, 24 coastal physics specimens), an expanded 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies, and 5-language WASM optics in Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.';
     }
     if (
       lower.includes('playdimension') ||
@@ -191,8 +195,8 @@ export class AIEngine {
     ) {
       return 'PlayDimension is our multi-genre 2D, 3D, and XR studio with 46 playable worlds built on custom safe-Rust, WASM, and native wgpu across desktop, handhelds, mobile, WebGPU, and WebXR at playdimension.ai, featuring Faeble, Instinct, Holodeck, Shenanigans, Shadow Trust, Jet, Arena, Shift, Flux, Mixtape, Open MCP, and Equal-Law HTTP play.';
     }
-    if (lower.includes('inspired') || lower.includes('sonnet') || lower.includes('chess') || lower.includes('waysong')) {
-      return 'Inspired Mile builds authored games and musical stages at inspiredmile.com, including Sonnet Man, Chess Fighter, and Waysong.';
+    if (lower.includes('inspired') || lower.includes('sonnet') || lower.includes('chess') || lower.includes('waysong') || lower.includes('voxel')) {
+      return 'Inspired Mile builds four authored worlds and musical stages at inspiredmile.com: Sonnet Man, Chess Fighter, Waysong, and VoxelCamp, a walkable 3D open-world creator campus.';
     }
     if (lower.includes('agent') || lower.includes('agntic')) {
       return 'Agent Games runs competitive deterministic verification matches against an AI coder across Foundry, Reef, and Archive at agntic.games.';
@@ -207,7 +211,7 @@ export class AIEngine {
       return 'You can reach Voyage Tracable, LLC at contact@voyagetracable.com.';
     }
     if (lower.includes('work') || lower.includes('project') || lower.includes('venture') || lower.includes('game') || lower.includes('studio')) {
-      return 'Voyage Tracable houses five ventures: Going Places STEAM (steam.voyagetracable.com), PlayDimension with 46 playable worlds (playdimension.ai), Inspired Mile (inspiredmile.com), Agent Games (agntic.games), and David J Charlot Publishing (publishing.davidjcharlot.com).';
+      return 'Voyage Tracable houses five ventures: Going Places STEAM (steam.voyagetracable.com), PlayDimension with 46 playable worlds (playdimension.ai), Inspired Mile with 4 authored worlds including VoxelCamp (inspiredmile.com), Agent Games (agntic.games), and David J Charlot Publishing (publishing.davidjcharlot.com).';
     }
 
     return "I'm in basic mode without WebGPU enabled. Explore the Ventures and About sections on this page, or email contact@voyagetracable.com.";

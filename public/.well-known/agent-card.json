@@ -1,0 +1,98 @@
+{
+  "name": "Voyage Tracable, LLC",
+  "aliases": ["Voyage Tracable", "Creative Galaxy"],
+  "description": "Independent game studio, simulation engine lab, family STEAM producer, and publishing company in Sarasota, Florida founded by David Jean Charlot, PhD. Indexes all five Creative Galaxy ventures: Going Places STEAM, PlayDimension (46 playable worlds), Inspired Mile (4 authored worlds including VoxelCamp), Agent Games, and David J Charlot Publishing.",
+  "url": "https://voyagetracable.com/",
+  "documentationUrl": "https://voyagetracable.com/llms.txt",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Voyage Tracable, LLC",
+    "url": "https://voyagetracable.com",
+    "contact": "contact@voyagetracable.com"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json", "text/plain", "text/html"],
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "https://voyagetracable.com/llms.txt",
+      "protocolVersion": "1.0",
+      "url": "https://voyagetracable.com/"
+    },
+    {
+      "protocolBinding": "https://modelcontextprotocol.io",
+      "protocolVersion": "2025-03-26",
+      "url": "https://mcp.playdimension.ai/mcp"
+    }
+  ],
+  "skills": [
+    {
+      "id": "going_places_steam",
+      "name": "Going Places STEAM",
+      "description": "Six-season, 36-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a full-screen 2.2 km x 2.2 km 3D Archipelago (Rover, Boat & Walk + WebXR VR/AR across 24 coastal physics specimens), an expanded 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies, and 5-language WASM optics in Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.",
+      "tags": ["steam", "science", "family", "3d-archipelago", "webxr", "wasm", "sense-lab"],
+      "examples": [
+        "https://steam.voyagetracable.com/",
+        "https://steam.voyagetracable.com/llms.txt"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/html", "text/plain"]
+    },
+    {
+      "id": "playdimension",
+      "name": "PlayDimension (46 Playable Worlds)",
+      "description": "Multi-genre 2D, 3D, and XR studio with 46 playable worlds powered by custom safe-Rust, WASM, and native wgpu across desktop, handhelds, mobile, WebGPU, and WebXR, paired with Mixtape, Open MCP, and Equal-Law HTTP play.",
+      "tags": ["games", "rust", "wgpu", "webgpu", "webxr", "mcp", "46-worlds"],
+      "examples": [
+        "https://playdimension.ai/",
+        "https://mcp.playdimension.ai/mcp",
+        "https://instinct.playdimension.ai/api/suite"
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json", "text/plain", "text/html"]
+    },
+    {
+      "id": "inspired_mile",
+      "name": "Inspired Mile (4 Authored Worlds)",
+      "description": "Four authored worlds built around expressive mechanics and a strong sense of place: Sonnet Man (live Shakespearean verse card duels), Chess Fighter (4x4 chess with real-time 3D martial combat), Waysong (driving beneath Mount Yotei as weather and terrain score the music), and VoxelCamp (walkable 3D open-world creator campus).",
+      "tags": ["games", "sonnet-man", "chess-fighter", "waysong", "voxelcamp", "3d"],
+      "examples": [
+        "https://inspiredmile.com/",
+        "https://sonnetman.inspiredmile.com/",
+        "https://chessfighter.inspiredmile.com/",
+        "https://waysong.inspiredmile.com/",
+        "https://voxelcamp.inspiredmile.com/"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/html", "text/plain"]
+    },
+    {
+      "id": "agent_games",
+      "name": "Agent Games (Catch Agent-7)",
+      "description": "Head-to-head deterministic verification matches against an AI coder (Agent-7) across Foundry, Reef, and Archive with a live nanojoule compute meter.",
+      "tags": ["games", "verification", "deterministic", "joule", "agent-7"],
+      "examples": [
+        "https://agntic.games/",
+        "https://play.agntic.games/"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/html", "text/plain"]
+    },
+    {
+      "id": "djc_publishing",
+      "name": "David J Charlot Publishing",
+      "description": "Original science fiction epics, children's adventure series, STEM courses, romance, screenplays, poetry, philosophy, and patent law written and produced in-house, with open browser reading and spoken-audio editions.",
+      "tags": ["publishing", "books", "audiobooks", "reader", "fiction", "non-fiction"],
+      "examples": [
+        "https://publishing.davidjcharlot.com/",
+        "https://read.davidjcharlot.com/"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/html", "text/plain"]
+    }
+  ]
+}

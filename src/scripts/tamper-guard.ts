@@ -20,6 +20,15 @@ const ALLOWED_DOMAINS = new Set([
   'steam.voyagetracable.com',
   'fabric.davidjcharlot.com',
   'lore.davidjcharlot.com',
+  'muse.davidjcharlot.com',
+  'reel.davidjcharlot.com',
+  'cipher.davidjcharlot.com',
+  'voice.davidjcharlot.com',
+  'arc.davidjcharlot.com',
+  'axiom.davidjcharlot.com',
+  'corrected.davidjcharlot.com',
+  'press.davidjcharlot.com',
+  'play.davidjcharlot.com',
   'publishing.davidjcharlot.com',
   'read.davidjcharlot.com',
   // OpenIE ecosystem
@@ -62,6 +71,7 @@ const ALLOWED_DOMAINS = new Set([
   'sonnetman.inspiredmile.com',
   'chessfighter.inspiredmile.com',
   'waysong.inspiredmile.com',
+  'voxelcamp.inspiredmile.com',
   'create.inspiredmile.com',
   // Social & professional
   'linkedin.com', 'www.linkedin.com',
