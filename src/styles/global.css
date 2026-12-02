@@ -331,6 +331,9 @@ img { transition: opacity 0.3s ease; }
 .venture-cyan { border-color: rgba(34, 211, 238, 0.32); }
 .venture-cyan:hover { border-color: rgba(34, 211, 238, 0.55); }
 
+.venture-amber { border-color: rgba(214, 168, 90, 0.32); }
+.venture-amber:hover { border-color: rgba(214, 168, 90, 0.58); }
+
 /* ═══════════════ PROSE INLINE LINKS ═══════════════ */
 .privacy-prose p a {
   text-decoration-line: underline;
