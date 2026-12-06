@@ -1,10 +1,10 @@
 {
   "name": "Voyage Tracable, LLC",
   "aliases": ["Voyage Tracable", "Creative Galaxy"],
-  "description": "Independent game studio, simulation engine lab, family STEAM producer, and publishing company in Sarasota, Florida founded by David Jean Charlot, PhD. Indexes all five Creative Galaxy ventures: Going Places STEAM, PlayDimension (46 playable worlds), Inspired Mile (4 authored worlds including VoxelCamp), Agent Games, and David J Charlot Publishing.",
+  "description": "Independent game studio, simulation engine lab, family STEAM producer, food science company, and publishing house in Sarasota, Florida founded by David Jean Charlot, PhD. Indexes all six Creative Galaxy ventures and open-source GitHub packages at https://github.com/dcharlot65-voyage.",
   "url": "https://voyagetracable.com/",
   "documentationUrl": "https://voyagetracable.com/llms.txt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "provider": {
     "organization": "Voyage Tracable, LLC",
     "url": "https://voyagetracable.com",
@@ -36,6 +36,20 @@
   ],
   "skills": [
     {
+      "id": "open_source_github",
+      "name": "Open Source SDKs, Shaders & Physics Kits",
+      "description": "Public MIT/Apache-2.0 repositories on github.com/dcharlot65-voyage covering cross-subdomain Voyage SDK, Comic Ink & Anime Cel GLSL/WGSL shaders, 60 Hz WASM-SIMD Rapier world kit, Studio 2D state-graph & glTF 2.0 packer, Equal-Law gameplay protocol, and Going Places Sense Lab solvers.",
+      "tags": ["open-source", "github", "rapier3d", "wasm-simd", "shaders", "mcp", "gltf"],
+      "examples": [
+        "https://github.com/dcharlot65-voyage",
+        "https://github.com/dcharlot65-voyage/voyage-sdk",
+        "https://github.com/dcharlot65-voyage/ink-cel-shaders",
+        "https://github.com/dcharlot65-voyage/rapier-world-kit"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/html", "text/plain"]
+    },
+    {
       "id": "going_places_steam",
       "name": "Going Places STEAM",
       "description": "Six-season, 48-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a full-screen 2.2 km x 2.2 km 3D Archipelago (Rover, Boat & Walk + WebXR VR/AR across 24 coastal physics specimens), an expanded 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies, and 5-language WASM optics in Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.",
@@ -49,13 +63,16 @@
     },
     {
       "id": "playdimension",
-      "name": "PlayDimension (46 Playable Worlds)",
-      "description": "Multi-genre 2D, 3D, and XR studio with 46 playable worlds powered by custom safe-Rust, WASM, and native wgpu across desktop, handhelds, mobile, WebGPU, and WebXR, paired with Mixtape, Open MCP, and Equal-Law HTTP play.",
-      "tags": ["games", "rust", "wgpu", "webgpu", "webxr", "mcp", "46-worlds"],
+      "name": "PlayDimension (46 Subdomain Worlds & Studio 3D IDE)",
+      "description": "Multi-genre 2D, 3D, and XR studio with 46 playable worlds served on dedicated {slug}.playdimension.ai subdomains, powered by custom safe-Rust, 60 Hz WASM-SIMD and Rust Rapier physics, Comic Ink and Anime Cel shaders, PlayDimension Studio (/forge), Overture, Faeble, Holodeck, Open MCP, and Equal-Law HTTP play.",
+      "tags": ["games", "rust", "wgpu", "webgpu", "webxr", "mcp", "46-worlds", "rapier3d"],
       "examples": [
         "https://playdimension.ai/",
-        "https://mcp.playdimension.ai/mcp",
-        "https://instinct.playdimension.ai/api/suite"
+        "https://playdimension.ai/forge",
+        "https://overture.playdimension.ai/",
+        "https://faeble.playdimension.ai/",
+        "https://holodeck.playdimension.ai/",
+        "https://mcp.playdimension.ai/mcp"
       ],
       "inputModes": ["text/plain", "application/json"],
       "outputModes": ["application/json", "text/plain", "text/html"]
@@ -78,7 +95,7 @@
     {
       "id": "agent_games",
       "name": "Agent Games (Catch Agent-7 & The Construct)",
-      "description": "Head-to-head deterministic verification matches against Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, plus Reality Layer 02: The Construct (12 Sovereign Tool Cassettes that bust AI-industry masquerades and compile real standalone HTML5, Python 3, Rust, SPECTRA WASM, STL, SVG, PNG, and WAV apps sealed with hybrid Ed25519 + ML-DSA-65 receipts, exposed over Equal-Law MCP, OpenAPI 3.1, and ESM SDK).",
+      "description": "Head-to-head deterministic verification matches against Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, plus Reality Layer 02: The Construct (12 Sovereign Tool Cassettes compiling standalone HTML5, WebGPU, Python 3, Rust, C#, C++, STL, SVG, PNG, and WAV outputs sealed with hybrid Ed25519 + ML-DSA-65 receipts, exposed over Equal-Law MCP, OpenAPI 3.1, and ESM SDK).",
       "tags": ["games", "verification", "deterministic", "joule", "agent-7", "the-construct", "mcp", "post-quantum"],
       "examples": [
         "https://agntic.games/",
@@ -99,6 +116,19 @@
       "examples": [
         "https://publishing.davidjcharlot.com/",
         "https://read.davidjcharlot.com/"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/html", "text/plain"]
+    },
+    {
+      "id": "manna_science",
+      "name": "The Food Science Company",
+      "description": "First-principles culinary science, optical NIR/Raman spectroscopy hardware, Rust-to-WASM 10-D OPFS sommeliers, and controlled-environment cultivation at manna.science, buna.science, and vino.science.",
+      "tags": ["food-science", "spectroscopy", "coffee", "wine", "cea", "wasm"],
+      "examples": [
+        "https://manna.science/",
+        "https://buna.science/",
+        "https://vino.science/"
       ],
       "inputModes": ["text/plain"],
       "outputModes": ["text/html", "text/plain"]

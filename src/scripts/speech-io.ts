@@ -1,5 +1,5 @@
 /**
- * Speech I/O Module — Studio Neural TTS (Zero Browser OS Voice)
+ * Speech I/O Module: Studio Neural TTS (Zero Browser OS Voice)
  * - Primary local endpoint: Kokoro neural TTS (/api/tts/v1/audio/speech) when available
  * - Cloud neural engine: Commons Scholar Live (/api/live/turn + 24 kHz Aoede WSS stream)
  * - Canonical character-name phonetic normalization applied before every synthesis call

@@ -38,13 +38,13 @@
     <line x1="225" y1="0" x2="225" y2="300"/>
   </g>
 
-  <!-- Orbital ring — outer -->
+  <!-- Orbital ring: outer -->
   <ellipse cx="150" cy="150" rx="110" ry="110" fill="none" stroke="#8B5CF6" stroke-width="0.8" opacity="0.15"/>
 
-  <!-- Orbital ring — inner tilted (simulated with path) -->
+  <!-- Orbital ring: inner tilted (simulated with path) -->
   <ellipse cx="150" cy="150" rx="85" ry="40" fill="none" stroke="#8B5CF6" stroke-width="0.8" opacity="0.12" transform="rotate(-25, 150, 150)"/>
 
-  <!-- Orbital ring — second tilt -->
+  <!-- Orbital ring: second tilt -->
   <ellipse cx="150" cy="150" rx="85" ry="40" fill="none" stroke="#8B5CF6" stroke-width="0.8" opacity="0.12" transform="rotate(25, 150, 150)"/>
 
   <!-- Venture constellation dots on outer orbit -->

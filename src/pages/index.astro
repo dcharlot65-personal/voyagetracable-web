@@ -25,6 +25,7 @@ import ReaderSection from "../components/ReaderSection.astro";
       </p>
       <div data-reveal class="flex flex-wrap justify-center gap-4">
         <a href="#ventures" class="btn-primary">Explore Ventures</a>
+        <a href="#open-source" class="btn-secondary">Open Source</a>
         <a href="#about" class="btn-secondary">About Us</a>
       </div>
 
@@ -101,9 +102,9 @@ import ReaderSection from "../components/ReaderSection.astro";
               </svg>
             </div>
             <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-blue transition-colors">PlayDimension</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// 46 Playable Worlds, Native wgpu, WebGPU &amp; XR</p>
+            <p class="text-brand-gray text-sm font-mono mb-3">// 46 Subdomain Worlds, Studio 3D IDE, 60 Hz WASM-SIMD &amp; XR</p>
             <p class="text-brand-slate leading-relaxed mb-6">
-              Multi-genre 2D, 3D, and XR studio with 46 playable worlds powered by our custom safe-Rust, WASM, and native wgpu engine, paired with Mixtape, Open MCP, and Equal-Law HTTP play across desktop, handhelds, mobile, and WebXR. Explore Faeble, Instinct, Holodeck, Shenanigans, Shadow Trust, Jet, Arena, Shift, Flux, and 37 more studio worlds.
+              Multi-genre 2D, 3D, and XR studio with 46 playable worlds served on dedicated <code>&#123;slug&#125;.playdimension.ai</code> subdomains. Powered by custom safe-Rust, native wgpu, 60 Hz WASM-SIMD and Rust Rapier physics, Comic Ink and Anime Cel shaders, PlayDimension Studio (<code>/forge</code>), Overture, Open MCP, and Equal-Law HTTP play across Faeble, Holodeck, Instinct, Shenanigans, Rogue Signal, Tensor, Shadow Trust, Murmuration, and 38 more worlds.
             </p>
             <span class="inline-flex items-center gap-2 text-blue text-sm font-semibold group-hover:gap-3 transition-all">
               Enter PlayDimension
@@ -123,9 +124,9 @@ import ReaderSection from "../components/ReaderSection.astro";
               </svg>
             </div>
             <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">Agent Games</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// Deterministic Verification, Construct &amp; SPECTRA Game Engine</p>
+            <p class="text-brand-gray text-sm font-mono mb-3">// Deterministic Verification, Construct &amp; SPECTRA Engine</p>
             <p class="text-brand-slate leading-relaxed mb-6">
-              Face Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, build real 3D and 2D videogames with visual ComfyUI and Unreal-style Blueprints in SPECTRA Studio (exporting HTML5, PlayCanvas/Three.js, Godot 4, Unity C#, and Unreal C++), and slot 12 Sovereign Tool Cassettes in The Construct with Ed25519 + ML-DSA-65 receipts and 14 Equal-Law MCP tools.
+              Face Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, author real 3D and 2D games with node-based visual shader and logic graphs in SPECTRA Studio (compiling standalone HTML5, WebGPU, C#, C++, Python, and Rust builds), and slot 12 Sovereign Tool Cassettes in The Construct with Ed25519 + ML-DSA-65 receipts and 14 Equal-Law MCP tools.
             </p>
             <span class="inline-flex items-center gap-2 text-accent-light text-sm font-semibold group-hover:gap-3 transition-all">
               Play Agent Games &amp; Launch SPECTRA Studio
@@ -251,7 +252,7 @@ import ReaderSection from "../components/ReaderSection.astro";
               <p class="text-xs font-mono text-gold mb-2">// PHILOSOPHY &amp; OBSERVATORY</p>
               <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-gold transition-colors">Chasing Sophia</h4>
               <p class="text-brand-slate text-sm leading-relaxed mb-5">
-                A Love Letter to Wisdom &mdash; free online edition, musical suite, broadcast essays, stage play, and 1,200-book wisdom canon.
+                A Love Letter to Wisdom: free online edition, musical suite, broadcast essays, stage play, and 1,200-book wisdom canon.
               </p>
             </div>
             <span class="inline-flex items-center gap-1.5 text-gold text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
@@ -287,7 +288,7 @@ import ReaderSection from "../components/ReaderSection.astro";
               <p class="text-xs font-mono text-cyan mb-2">// PATTERNS &amp; CALM</p>
               <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-cyan transition-colors">Natania&rsquo;s World</h4>
               <p class="text-brand-slate text-sm leading-relaxed mb-5">
-                Where a noisy world resolves into quiet patterns &mdash; interactive 5-language tablet communicator, sensory puzzle studio, and illustrated book.
+                Where a noisy world resolves into quiet patterns: interactive 5-language tablet communicator, sensory puzzle studio, and illustrated book.
               </p>
             </div>
             <span class="inline-flex items-center gap-1.5 text-cyan text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
@@ -305,7 +306,7 @@ import ReaderSection from "../components/ReaderSection.astro";
               <p class="text-xs font-mono text-accent-light mb-2">// THE RECIPE SCIENTIST</p>
               <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">Ezi&rsquo;s Adventures</h4>
               <p class="text-brand-slate text-sm leading-relaxed mb-5">
-                Caribbean culinary heritage meets the scientific method &mdash; interactive Kitchen Science Lab, illustrated book, and 5-language audiobooks.
+                Caribbean culinary heritage meets the scientific method: interactive Kitchen Science Lab, illustrated book, and 5-language audiobooks.
               </p>
             </div>
             <span class="inline-flex items-center gap-1.5 text-accent-light text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
@@ -317,6 +318,132 @@ import ReaderSection from "../components/ReaderSection.astro";
 
       <!-- The Reader: the books, free to read and to hear -->
       <ReaderSection />
+    </div>
+  </section>
+
+  <!-- Open Source & Engineering -->
+  <section class="py-20" id="open-source">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="section-divider mb-12 max-w-xs mx-auto border-t border-white/5"></div>
+      <SectionHeading
+        label="OPEN SOURCE"
+        title="Engineered in the Open"
+        subtitle="Core SDKs, stylized Comic Ink and Anime Cel shaders, 60 Hz WASM-SIMD physics harnesses, Equal-Law protocols, and STEAM lab solvers published at github.com/dcharlot65-voyage."
+        align="center"
+      />
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10" data-reveal-stagger>
+        <div class="glass-card p-5 text-center">
+          <p class="font-display text-2xl md:text-3xl font-bold text-white mb-1">46 Worlds</p>
+          <p class="text-xs font-mono text-brand-gray uppercase tracking-wider">Dedicated Subdomains</p>
+        </div>
+        <div class="glass-card p-5 text-center">
+          <p class="font-display text-2xl md:text-3xl font-bold text-blue mb-1">60 Hz SIMD</p>
+          <p class="text-xs font-mono text-brand-gray uppercase tracking-wider">WASM &amp; Rust Physics</p>
+        </div>
+        <div class="glass-card p-5 text-center">
+          <p class="font-display text-2xl md:text-3xl font-bold text-emerald mb-1">Ink &amp; Cel</p>
+          <p class="text-xs font-mono text-brand-gray uppercase tracking-wider">12fps Stepped Shaders</p>
+        </div>
+        <div class="glass-card p-5 text-center">
+          <p class="font-display text-2xl md:text-3xl font-bold text-accent-light mb-1">Equal-Law</p>
+          <p class="text-xs font-mono text-brand-gray uppercase tracking-wider">MCP &amp; A2A 1.0 Parity</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal-stagger>
+        <a href="https://github.com/dcharlot65-voyage/voyage-sdk" target="_blank" rel="noopener noreferrer" class="group glass-card venture-blue p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-mono text-blue mb-2">// SDK &middot; SUBDOMAINS</p>
+            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-blue transition-colors">voyage-sdk</h3>
+            <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              Cross-subdomain Voyage Passport &amp; Party client, canonical <code>&#123;slug&#125;.playdimension.ai</code> manifest resolver, and Universal Hardware Input normalizer.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-blue text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            github.com/dcharlot65-voyage/voyage-sdk &rarr;
+          </span>
+        </a>
+
+        <a href="https://github.com/dcharlot65-voyage/ink-cel-shaders" target="_blank" rel="noopener noreferrer" class="group glass-card venture-emerald p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-mono text-emerald mb-2">// GLSL &middot; WGSL</p>
+            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-emerald transition-colors">ink-cel-shaders</h3>
+            <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              Comic Ink, Anime Cel, rotated CMYK halftone, Sobel silhouette outline passes, and 12fps/8fps stepped-motion timing utilities.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-emerald text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            github.com/dcharlot65-voyage/ink-cel-shaders &rarr;
+          </span>
+        </a>
+
+        <a href="https://github.com/dcharlot65-voyage/rapier-world-kit" target="_blank" rel="noopener noreferrer" class="group glass-card venture-violet p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-mono text-accent-light mb-2">// 60 HZ PHYSICS</p>
+            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">rapier-world-kit</h3>
+            <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              Deterministic fixed-timestep accumulator, quaternion slerp interpolator, Archimedes fluid buoyancy, and 4-wheel suspension math.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-accent-light text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            github.com/dcharlot65-voyage/rapier-world-kit &rarr;
+          </span>
+        </a>
+
+        <a href="https://github.com/dcharlot65-voyage/studio-state-graph" target="_blank" rel="noopener noreferrer" class="group glass-card venture-gold p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-mono text-gold mb-2">// STUDIO IDE &middot; GLTF 2.0</p>
+            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-gold transition-colors">studio-state-graph</h3>
+            <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              2D vector state-machine evaluator, two-bone IK solver, lossless Edit/Play undo-redo command stack, and binary `.glb` mesh packer.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-gold text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            github.com/dcharlot65-voyage/studio-state-graph &rarr;
+          </span>
+        </a>
+
+        <a href="https://github.com/dcharlot65-voyage/equal-law-protocol" target="_blank" rel="noopener noreferrer" class="group glass-card venture-violet p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-mono text-accent-light mb-2">// MCP &middot; A2A 1.0</p>
+            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">equal-law-protocol</h3>
+            <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              Equal-Law human-agent tick validator, A2A 1.0 card checker, Streamable HTTP MCP JSON-RPC builder, and SHA-256 chain receipts.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-accent-light text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            github.com/dcharlot65-voyage/equal-law-protocol &rarr;
+          </span>
+        </a>
+
+        <a href="https://github.com/dcharlot65-voyage/going-places-sense-lab" target="_blank" rel="noopener noreferrer" class="group glass-card venture-cyan p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-mono text-cyan mb-2">// STEAM LAB &middot; OPTICS</p>
+            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-cyan transition-colors">going-places-sense-lab</h3>
+            <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              2D Chladni resonant plate eigenmodes, coupled Kuramoto firefly RK4 synchronization, Snell refraction, and thin-lens optics solvers.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-cyan text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            github.com/dcharlot65-voyage/going-places-sense-lab &rarr;
+          </span>
+        </a>
+      </div>
+
+      <div class="mt-10 text-center" data-reveal>
+        <a
+          href="https://github.com/dcharlot65-voyage"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary inline-flex"
+        >
+          Explore github.com/dcharlot65-voyage
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -332,17 +459,30 @@ import ReaderSection from "../components/ReaderSection.astro";
         <p class="text-brand-slate text-lg leading-relaxed mb-8">
           Every title starts with a clear core mechanic, measured input response, and strict visual constraints before content scales. That discipline lets us ship responsive 2D, 3D, and XR games across desktop, handhelds, mobile, headsets, and the web without losing coherence or frame rate, alongside original books open to read and hear.
         </p>
-        <a
-          href="https://davidjcharlot.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary inline-flex"
-        >
-          Visit davidjcharlot.com
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a
+            href="https://davidjcharlot.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary inline-flex"
+          >
+            Visit davidjcharlot.com
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/dcharlot65-voyage"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary inline-flex"
+          >
+            Voyage Tracable on GitHub
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>

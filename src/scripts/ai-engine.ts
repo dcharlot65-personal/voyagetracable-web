@@ -186,14 +186,27 @@ export class AIEngine {
       return 'Going Places STEAM (steam.voyagetracable.com) is our six-season, 48-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a full-screen 2.2 km x 2.2 km 3D Archipelago (Rover, Boat & Walk + WebXR VR/AR, 24 coastal physics specimens), an expanded 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies, and 5-language WASM optics in Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.';
     }
     if (
+      lower.includes('github') ||
+      lower.includes('open source') ||
+      lower.includes('open-source') ||
+      lower.includes('sdk') ||
+      lower.includes('shader') ||
+      lower.includes('rapier') ||
+      lower.includes('repo')
+    ) {
+      return 'Voyage Tracable publishes open-source SDKs, Comic Ink and Anime Cel GLSL/WGSL shaders, 60 Hz WASM-SIMD Rapier physics kits, Studio state-graph evaluators, Equal-Law protocols, and STEAM optics solvers at https://github.com/dcharlot65-voyage.';
+    }
+    if (
       lower.includes('playdimension') ||
       lower.includes('wgpu') ||
       lower.includes('faeble') ||
       lower.includes('xr') ||
-      lower.includes('mixtape') ||
+      lower.includes('overture') ||
+      lower.includes('studio') ||
+      lower.includes('physics') ||
       lower.includes('mcp')
     ) {
-      return 'PlayDimension is our multi-genre 2D, 3D, and XR studio with 46 playable worlds built on custom safe-Rust, WASM, and native wgpu across desktop, handhelds, mobile, WebGPU, and WebXR at playdimension.ai, featuring Faeble, Instinct, Holodeck, Shenanigans, Shadow Trust, Jet, Arena, Shift, Flux, Mixtape, Open MCP, and Equal-Law HTTP play.';
+      return 'PlayDimension is our multi-genre 2D, 3D, and XR studio with 46 playable worlds served on dedicated {slug}.playdimension.ai subdomains, powered by safe-Rust, 60 Hz WASM-SIMD and Rust Rapier physics, Comic Ink and Anime Cel shaders, and PlayDimension Studio at playdimension.ai/forge, featuring Faeble, Holodeck, Overture, Instinct, Shenanigans, Shadow Trust, Rogue Signal, Tensor, Murmuration, Open MCP, and Equal-Law HTTP play.';
     }
     if (lower.includes('inspired') || lower.includes('sonnet') || lower.includes('chess') || lower.includes('waysong') || lower.includes('voxel')) {
       return 'Inspired Mile builds four authored worlds and musical stages at inspiredmile.com: Sonnet Man, Chess Fighter, Waysong, and VoxelCamp, a walkable 3D open-world creator campus.';
@@ -211,7 +224,7 @@ export class AIEngine {
       return 'You can reach Voyage Tracable, LLC at contact@voyagetracable.com.';
     }
     if (lower.includes('work') || lower.includes('project') || lower.includes('venture') || lower.includes('game') || lower.includes('studio')) {
-      return 'Voyage Tracable houses five ventures: Going Places STEAM (steam.voyagetracable.com), PlayDimension with 46 playable worlds (playdimension.ai), Inspired Mile with 4 authored worlds including VoxelCamp (inspiredmile.com), Agent Games (agntic.games), and David J Charlot Publishing (publishing.davidjcharlot.com).';
+      return 'Voyage Tracable houses six ventures: Going Places STEAM (steam.voyagetracable.com), PlayDimension with 46 subdomain worlds (playdimension.ai), Inspired Mile with 4 authored worlds including VoxelCamp (inspiredmile.com), Agent Games (agntic.games), David J Charlot Publishing (publishing.davidjcharlot.com), and The Food Science Company (manna.science), plus open-source packages at github.com/dcharlot65-voyage.';
     }
 
     return "I'm in basic mode without WebGPU enabled. Explore the Ventures and About sections on this page, or email contact@voyagetracable.com.";

@@ -1,12 +1,22 @@
 # Voyage Tracable, LLC
 
-> Independent game studios, custom simulation engines, family STEAM adventures, and original publishing built in-house in Sarasota, Florida.
+> Independent game studios, custom simulation engines, family STEAM adventures, food science research, and open publishing built in-house in Sarasota, Florida.
 
 - Website: https://voyagetracable.com
+- GitHub: https://github.com/dcharlot65-voyage
 - Agent Card (A2A 1.0): https://voyagetracable.com/.well-known/agent-card.json
 - Founder: David Jean Charlot, PhD (https://davidjcharlot.com)
 - Contact: mailto:contact@voyagetracable.com
 - Privacy Policy: https://voyagetracable.com/privacy
+
+## Open-Source Repositories (github.com/dcharlot65-voyage)
+
+- `voyage-sdk`: Cross-subdomain Voyage Passport & Party sync client, canonical `{slug}.playdimension.ai` manifest resolver, and Universal Hardware Input normalizer (https://github.com/dcharlot65-voyage/voyage-sdk)
+- `ink-cel-shaders`: Comic Ink, Anime Cel, rotated CMYK halftone, Sobel silhouette outline passes, and 12fps/8fps stepped-motion shaders in GLSL and WGSL (https://github.com/dcharlot65-voyage/ink-cel-shaders)
+- `rapier-world-kit`: Deterministic 60 Hz WASM-SIMD physics accumulator, quaternion slerp interpolator, Archimedes buoyancy, and 4-wheel raycast suspension kit (https://github.com/dcharlot65-voyage/rapier-world-kit)
+- `studio-state-graph`: 2D vector state-machine evaluator, two-bone IK solver, lossless undo-redo stack, and binary `.glb` (`glTF 2.0`) mesh packer (https://github.com/dcharlot65-voyage/studio-state-graph)
+- `equal-law-protocol`: Equal-Law human-agent tick validator, A2A 1.0 card verifier, Streamable MCP JSON-RPC helper, and SHA-256 hash-chain receipts (https://github.com/dcharlot65-voyage/equal-law-protocol)
+- `going-places-sense-lab`: 2D Chladni plate eigenmodes, Kuramoto RK4 firefly synchronization solver, Snell refraction, and thin-lens optics solvers (https://github.com/dcharlot65-voyage/going-places-sense-lab)
 
 ## Ventures
 
@@ -16,8 +26,9 @@
 
 ### PlayDimension
 - URL: https://playdimension.ai
+- Studio IDE: https://playdimension.ai/forge
 - Open MCP Endpoint: https://mcp.playdimension.ai
-- Summary: Multi-genre 2D, 3D, and XR game studio with 46 playable worlds built on custom safe-Rust, WASM, and native wgpu with fixed-timestep physics, formal proofs, procedural audio, Mixtape, Open MCP, and Equal-Law HTTP play across desktop, handhelds, mobile, WebGPU, and WebXR. Featured worlds include Faeble (https://faeble.ai), Instinct, Holodeck, Shenanigans, Shadow Trust, Jet, Arena, Shift, Flux, and 37 additional studio worlds.
+- Summary: Multi-genre 2D, 3D, and XR game studio with 46 playable worlds served on dedicated `{slug}.playdimension.ai` subdomains, built on custom safe-Rust, WASM, and native wgpu with 60 Hz WASM-SIMD and Rust Rapier rigid-body physics, Comic Ink and Anime Cel shaders, PlayDimension Studio (`/forge`), Overture (https://overture.playdimension.ai), Open MCP, and Equal-Law HTTP play across desktop, handhelds, mobile, WebGPU, and WebXR. Featured worlds include Faeble (https://faeble.playdimension.ai), Holodeck (https://holodeck.playdimension.ai), Overture (https://overture.playdimension.ai), Instinct (https://instinct.playdimension.ai), Shenanigans (https://shenanigans.playdimension.ai), Rogue Signal (https://jet.playdimension.ai), Tensor (https://tensor.playdimension.ai), Shadow Trust (https://trust.playdimension.ai), Murmuration (https://flock.playdimension.ai), and 37 additional studio worlds.
 
 ### Inspired Mile
 - URL: https://inspiredmile.com
@@ -30,9 +41,14 @@
 - Equal-Law MCP Endpoint: https://play.agntic.games/mcp (11 tools across Foundry, The Construct, Mirror Trial, and Open Sea)
 - OpenAPI 3.1 Specification: https://play.agntic.games/openapi.json
 - Browser & Node ESM SDK: https://play.agntic.games/sdk/agent-games.mjs
-- Summary: Competitive head-to-head deterministic verification matches against AI coder Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, paired with Reality Layer 02: The Construct (12 Sovereign Tool Cassettes), Reality Layer 03: The Mirror Trial (multi-language QuickJS WASI, GDScript, and Pulse sandbox with constructive Turing diagonalization), and Reality Layer 04: The Open Sea (Visual SPECTRA Bot-Stumper Gauntlets emitting HTML5, Three.js, Go Ebitengine, Python Pygame, and SPECTRA games sealed with hybrid Ed25519 + ML-DSA-65 receipts).
+- Summary: Competitive head-to-head deterministic verification matches against AI agent Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, paired with Reality Layer 02: The Construct (12 Sovereign Tool Cassettes compiling standalone HTML5, WebGPU, Python 3, Rust, C#, and C++ outputs), Reality Layer 03: The Mirror Trial (multi-language QuickJS WASI, scene-script, and Pulse sandbox with constructive Turing diagonalization), and Reality Layer 04: The Open Sea (Visual SPECTRA Gauntlets sealed with hybrid Ed25519 + ML-DSA-65 receipts).
 
 ### David J Charlot Publishing
 - Catalog: https://publishing.davidjcharlot.com
 - Open Reader & Spoken Audio: https://read.davidjcharlot.com
-- Summary: Original science fiction epics, children's adventure series, engineering monographs, philosophy, and patent law written and produced in-house, with pre-release editions open to read and hear free in the browser with no account required.
+- Summary: Original science fiction epics, children's adventure series, engineering monographs, philosophy, and patent law written and produced in-house, with 200+ pre-release editions open to read and hear free in the browser with no account required.
+
+### The Food Science Company
+- URL: https://manna.science
+- Precision Coffee & Wine: https://buna.science and https://vino.science
+- Summary: First-principles culinary science, optical NIR/Raman spectroscopy hardware, Rust-to-WASM 10-D OPFS sommeliers, zero-proof enology, and controlled-environment cultivation for low-soil, vertical, and ocean/shipboard systems.
