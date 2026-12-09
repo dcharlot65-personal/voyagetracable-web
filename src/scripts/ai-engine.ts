@@ -32,7 +32,7 @@ export class AIEngine {
       siteContext,
       `RULES:`,
       `- ONLY use the facts above. Do NOT make up information.`,
-      `- If unsure, say "I'd recommend checking the Ventures or About section on this page, or emailing contact@voyagetracable.com."`,
+      `- If unsure, say "I'd recommend checking the Ventures or About section on this page, or emailing hello@voyagetracable.com."`,
       `- Keep answers to 2-3 sentences.`,
       `- Be friendly and professional.`,
     ].join('\n');
@@ -221,13 +221,13 @@ export class AIEngine {
       return 'Voyage Tracable, LLC is an independent studio and holding company in Sarasota, Florida founded by David Jean Charlot, PhD, building original game ecosystems, family STEAM experiences, simulation engines, and books.';
     }
     if (lower.includes('contact') || lower.includes('reach') || lower.includes('email')) {
-      return 'You can reach Voyage Tracable, LLC at contact@voyagetracable.com.';
+      return 'You can reach Voyage Tracable, LLC at hello@voyagetracable.com.';
     }
     if (lower.includes('work') || lower.includes('project') || lower.includes('venture') || lower.includes('game') || lower.includes('studio')) {
       return 'Voyage Tracable houses six ventures: Going Places STEAM (steam.voyagetracable.com), PlayDimension with 46 subdomain worlds (playdimension.ai), Inspired Mile with 4 authored worlds including VoxelCamp (inspiredmile.com), Agent Games (agntic.games), David J Charlot Publishing (publishing.davidjcharlot.com), and The Food Science Company (manna.science), plus open-source packages at github.com/dcharlot65-voyage.';
     }
 
-    return "I'm in basic mode without WebGPU enabled. Explore the Ventures and About sections on this page, or email contact@voyagetracable.com.";
+    return "I'm in basic mode without WebGPU enabled. Explore the Ventures and About sections on this page, or email hello@voyagetracable.com.";
   }
 
   private notify(p: EngineProgress): void {

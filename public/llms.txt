@@ -6,7 +6,8 @@
 - GitHub: https://github.com/dcharlot65-voyage
 - Agent Card (A2A 1.0): https://voyagetracable.com/.well-known/agent-card.json
 - Founder: David Jean Charlot, PhD (https://davidjcharlot.com)
-- Contact: mailto:contact@voyagetracable.com
+- YouTube Main Channel: https://www.youtube.com/channel/UCK2qT6Hu-dEhp9-gD3NYZSA
+- Contact: mailto:hello@voyagetracable.com
 - Privacy Policy: https://voyagetracable.com/privacy
 
 ## Open-Source Repositories (github.com/dcharlot65-voyage)
