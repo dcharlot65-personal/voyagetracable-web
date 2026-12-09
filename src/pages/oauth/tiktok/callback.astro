@@ -1,0 +1,83 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="TikTok OAuth Callback" description="TikTok OAuth redirect handler for Voyage Tracable Studio.">
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-2xl mx-auto">
+      <p class="section-label mb-4">// VOYAGE TRACABLE STUDIO</p>
+      <h1 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">TikTok Authorization Callback</h1>
+      <p id="status-msg" class="text-brand-slate text-base leading-relaxed mb-6">
+        Checking redirect parameters&hellip;
+      </p>
+
+      <div id="code-panel" class="hidden glass-card p-6 space-y-4">
+        <p class="text-sm text-brand-slate">
+          Copy the full URL below and paste it into the CLI prompt (<code class="text-accent-light">--code "..."</code>) to finish connecting your TikTok account:
+        </p>
+        <label for="redirect-url-box" class="sr-only">Full TikTok OAuth redirect URL</label>
+        <input
+          id="redirect-url-box"
+          type="text"
+          readonly
+          class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-2.5 text-xs font-mono text-white select-all"
+          value=""
+        />
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="copy-url-btn"
+            type="button"
+            class="btn-primary text-sm"
+          >
+            Copy Full Redirect URL
+          </button>
+          <span id="copy-feedback" class="text-xs font-mono text-accent-light"></span>
+        </div>
+      </div>
+
+      <div id="error-panel" class="hidden glass-card p-6 border border-red-400/30">
+        <p class="text-sm font-semibold text-red-300 mb-2">Authorization did not complete</p>
+        <p id="error-detail" class="text-sm text-brand-slate font-mono break-all"></p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code');
+      var err = params.get('error');
+      var errDesc = params.get('error_description');
+      var statusEl = document.getElementById('status-msg');
+      var codePanel = document.getElementById('code-panel');
+      var errorPanel = document.getElementById('error-panel');
+      var errorDetail = document.getElementById('error-detail');
+      var urlBox = document.getElementById('redirect-url-box');
+      var copyBtn = document.getElementById('copy-url-btn');
+      var copyFeedback = document.getElementById('copy-feedback');
+
+      if (code) {
+        statusEl.textContent = 'Authorization code received from TikTok.';
+        urlBox.value = window.location.href;
+        codePanel.classList.remove('hidden');
+        copyBtn.addEventListener('click', function () {
+          urlBox.select();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(urlBox.value).then(function () {
+              copyFeedback.textContent = 'Copied!';
+            });
+          } else {
+            document.execCommand('copy');
+            copyFeedback.textContent = 'Copied!';
+          }
+        });
+      } else if (err) {
+        statusEl.textContent = 'TikTok returned an authorization error.';
+        errorDetail.textContent = err + (errDesc ? ': ' + errDesc : '');
+        errorPanel.classList.remove('hidden');
+      } else {
+        statusEl.textContent = 'Ready for TikTok Login Kit OAuth redirects from Voyage Tracable Studio.';
+      }
+    })();
+  </script>
+</Layout>

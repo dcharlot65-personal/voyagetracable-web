@@ -290,7 +290,11 @@ const ventures = [
         </div>
 
         <div class="pt-8 border-t border-white/5 text-center text-sm text-brand-gray">
-          <p class="mb-1"><a href="/privacy" class="min-h-[44px] px-2 inline-flex items-center text-brand-slate hover:text-accent-light underline decoration-current/40 underline-offset-4 transition-colors">Privacy Policy</a></p>
+          <p class="mb-1 flex items-center justify-center gap-4">
+            <a href="/privacy" class="min-h-[44px] px-2 inline-flex items-center text-brand-slate hover:text-accent-light underline decoration-current/40 underline-offset-4 transition-colors">Privacy Policy</a>
+            <span class="text-white/20" aria-hidden="true">&middot;</span>
+            <a href="/terms" class="min-h-[44px] px-2 inline-flex items-center text-brand-slate hover:text-accent-light underline decoration-current/40 underline-offset-4 transition-colors">Terms of Service</a>
+          </p>
           <p>&copy; {new Date().getFullYear()} Voyage Tracable, LLC. All rights reserved.</p>
         </div>
       </div>
