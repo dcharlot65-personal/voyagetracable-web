@@ -1,261 +1,485 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import GlassCard from "../components/GlassCard.astro";
 import ReaderSection from "../components/ReaderSection.astro";
 ---
 
 <Layout>
-  <!-- Hero -->
-  <section class="relative overflow-hidden min-h-screen flex items-center justify-center" id="hero">
-    <canvas id="galaxy-canvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
-
-    <!-- Glow orbs -->
-    <div class="absolute top-1/4 left-1/3 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-accent-dark/5 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="relative max-w-4xl mx-auto px-6 text-center pt-24 pb-28">
-      <p data-reveal class="section-label mb-6">// VOYAGE TRACABLE</p>
-      <h1 data-reveal class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight text-white">
-        Where Ideas Become<br />
-        <span class="gradient-violet">Worlds</span>
-      </h1>
-      <p data-reveal class="text-brand-slate text-xl md:text-2xl max-w-2xl mx-auto leading-relaxed mb-10">
-        Independent game studios, custom simulation engines, family STEAM adventures, and original books built in-house.
-      </p>
-      <div data-reveal class="flex flex-wrap justify-center gap-4">
-        <a href="#ventures" class="btn-primary">Explore Ventures</a>
-        <a href="#open-source" class="btn-secondary">Open Source</a>
-        <a href="#about" class="btn-secondary">About Us</a>
+  <div class="overflow-x-clip">
+    <!-- Stage 1: Grammar 2.6 Gallery / Catalog on Warm Passport Vellum -->
+    <section
+      data-sc-act="flow"
+      data-sc-device="layered-monograph-hero"
+      class="vt-stage vt-vellum-band relative overflow-hidden min-h-[88dvh] flex items-center border-b border-[#14213d]/15"
+      id="hero"
+    >
+      {/* Layered Atlas Backdrop */}
+      <div class="vt-atlas-stage pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img
+          src="/hero-layers/atlas/poster.webp"
+          alt=""
+          class="vt-atlas-layer vt-atlas-layer--poster"
+          width="1200"
+          height="800"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <img
+          src="/hero-layers/atlas/bg.webp"
+          alt=""
+          data-sc-parallax="-0.10"
+          class="vt-atlas-layer vt-atlas-layer--bg"
+          width="1200"
+          height="800"
+          decoding="async"
+        />
+        <img
+          src="/hero-layers/atlas/mid.webp"
+          alt=""
+          data-sc-parallax="-0.20"
+          class="vt-atlas-layer vt-atlas-layer--mid"
+          width="1200"
+          height="800"
+          decoding="async"
+        />
+        <img
+          src="/hero-layers/atlas/fg.webp"
+          alt=""
+          data-sc-parallax="-0.30"
+          class="vt-atlas-layer vt-atlas-layer--fg"
+          width="1200"
+          height="800"
+          decoding="async"
+        />
+        <div class="vt-atlas-scrim"></div>
       </div>
 
-      <!-- Scroll cue -->
-      <div class="mt-16 scroll-cue">
-        <svg class="w-6 h-6 mx-auto text-accent/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
-      </div>
-    </div>
-  </section>
+      {/* Architectural Coordinate Frame */}
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-5 sm:inset-8 rounded-3xl border border-[#14213d]/15"
+      ></div>
 
-  <!-- Ventures -->
-  <section class="py-20" id="ventures">
-    <div class="max-w-6xl mx-auto px-6">
-      <SectionHeading
-        label="VENTURES"
-        title="The Creative Galaxy"
-        subtitle="Original game ecosystems, family science adventures, and publishing built in-house, from custom engine code to finished worlds."
-        align="center"
-      />
-
-      <div class="grid md:grid-cols-2 gap-8" data-reveal-stagger>
-        <!-- Publishing -->
-        <a href="https://publishing.davidjcharlot.com" target="_blank" rel="noopener noreferrer" class="group glass-card venture-gold overflow-hidden block">
-          <div class="p-8">
-            <div class="w-14 h-14 mb-5 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center">
-              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.331 0 4.471.89 6.07 2.35.1.08.2.15.31.21a.75.75 0 00.69-.01c.1-.06.2-.13.3-.21A8.968 8.968 0 0118 18c1.052 0 2.062.18 3 .512V4.262A8.958 8.958 0 0018 3.75a8.967 8.967 0 00-6 2.292z" />
-              </svg>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-gold transition-colors">David J Charlot Publishing</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// Fiction, Non-Fiction &amp; Audio Editions</p>
-            <p class="text-brand-slate leading-relaxed mb-6">
-              Original science fiction epics, children&rsquo;s adventure series, engineering monographs, philosophy, and patent law written and produced in-house. Every release pairs clean digital typography with open browser reading and natural spoken-audio editions.
+      <div class="relative z-10 max-w-6xl mx-auto px-6 pt-28 pb-16 w-full">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          {/* Left Gallery Monograph Column */}
+          <div class="lg:col-span-7 text-left">
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-[#9f2328] font-semibold mb-4">
+              Catalogue Folio 01 &middot; Voyage Tracable &middot; Sarasota, Florida
             </p>
-            <span class="inline-flex items-center gap-2 text-gold text-sm font-semibold group-hover:gap-3 transition-all">
-              Explore the Catalog
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </span>
-          </div>
-        </a>
-
-        <!-- Inspired Mile -->
-        <a href="https://inspiredmile.com" target="_blank" rel="noopener noreferrer" class="group glass-card venture-emerald overflow-hidden block">
-          <div class="p-8">
-            <div class="w-14 h-14 mb-5 rounded-full bg-emerald/10 border border-emerald/20 flex items-center justify-center">
-              <svg class="w-7 h-7 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-              </svg>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-emerald transition-colors">Inspired Mile</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// 4 Authored Worlds, Musical Stages &amp; Creator Campus</p>
-            <p class="text-brand-slate leading-relaxed mb-6">
-              Four authored worlds built around expressive mechanics and a strong sense of place. Compose live verse in Sonnet Man card duels, turn every capture on a 4&times;4 board into a real-time 3D martial fight in Chess Fighter, drive beneath Mount Y&#333;tei in Waysong as weather and terrain score the music, or explore VoxelCamp&rsquo;s walkable 3D open-world creator campus.
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-[1.04] text-[#14213d]">
+              Where Ideas Become<br />
+              <span class="text-[#9f2328] italic font-semibold" style="font-family: 'Playfair Display', Georgia, serif;">Worlds</span>
+            </h1>
+            <p class="text-[#243452] text-lg md:text-xl max-w-2xl leading-relaxed mb-7">
+              Independent game studios, custom safe-Rust &amp; Rapier simulation engines, family STEAM adventures, and original books built from the engine up.
             </p>
-            <span class="inline-flex items-center gap-2 text-emerald text-sm font-semibold group-hover:gap-3 transition-all">
-              Walk the Mile
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </span>
-          </div>
-        </a>
 
-        <!-- PlayDimension -->
-        <a href="https://playdimension.ai" target="_blank" rel="noopener noreferrer" class="group glass-card venture-blue overflow-hidden block">
-          <div class="p-8">
-            <div class="w-14 h-14 mb-5 rounded-full bg-blue/10 border border-blue/20 flex items-center justify-center">
-              <svg class="w-7 h-7 text-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 01-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 00-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 01-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 00.657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 01-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 005.427-.63 48.05 48.05 0 00.582-4.717.532.532 0 00-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 00.657-.663 48.422 48.422 0 00-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 01-.61-.58v0z" />
-              </svg>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-blue transition-colors">PlayDimension</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// 46 Subdomain Worlds, Studio 3D IDE, 60 Hz WASM-SIMD &amp; XR</p>
-            <p class="text-brand-slate leading-relaxed mb-6">
-              Multi-genre 2D, 3D, and XR studio with 46 playable worlds served on dedicated <code>&#123;slug&#125;.playdimension.ai</code> subdomains. Powered by custom safe-Rust, native wgpu, 60 Hz WASM-SIMD and Rust Rapier physics, Comic Ink and Anime Cel shaders, PlayDimension Studio (<code>/forge</code>), Overture, Open MCP, and Equal-Law HTTP play across Faeble, Holodeck, Instinct, Shenanigans, Rogue Signal, Tensor, Shadow Trust, Murmuration, and 38 more worlds.
-            </p>
-            <span class="inline-flex items-center gap-2 text-blue text-sm font-semibold group-hover:gap-3 transition-all">
-              Enter PlayDimension
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </span>
-          </div>
-        </a>
-
-        <!-- Agent Games -->
-        <a href="https://agntic.games" target="_blank" rel="noopener noreferrer" class="group glass-card venture-violet overflow-hidden block">
-          <div class="p-8">
-            <div class="w-14 h-14 mb-5 rounded-full bg-accent/10 border border-accent/25 flex items-center justify-center">
-              <svg class="w-7 h-7 text-accent-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-              </svg>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">Agent Games</h3>
-            <p class="text-brand-gray text-sm font-mono mb-3">// Deterministic Verification, Construct &amp; SPECTRA Engine</p>
-            <p class="text-brand-slate leading-relaxed mb-6">
-              Face Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, author real 3D and 2D games with node-based visual shader and logic graphs in SPECTRA Studio (compiling standalone HTML5, WebGPU, C#, C++, Python, and Rust builds), and slot 12 Sovereign Tool Cassettes in The Construct with Ed25519 + ML-DSA-65 receipts and 14 Equal-Law MCP tools.
-            </p>
-            <span class="inline-flex items-center gap-2 text-accent-light text-sm font-semibold group-hover:gap-3 transition-all">
-              Play Agent Games &amp; Launch SPECTRA Studio
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </span>
-          </div>
-        </a>
-
-        <!-- Going Places STEAM -->
-        <a href="https://steam.voyagetracable.com" target="_blank" rel="noopener noreferrer" class="group glass-card venture-cyan overflow-hidden block md:col-span-2">
-          <div class="p-8 md:p-10 grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7">
-              <div class="w-14 h-14 mb-5 rounded-full bg-cyan/10 border border-cyan/25 flex items-center justify-center">
-                <svg class="w-7 h-7 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
-                </svg>
-              </div>
-              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-cyan transition-colors">Going Places STEAM</h3>
-              <p class="text-brand-gray text-sm font-mono mb-3">// Family Science Series, 2.2 km &times; 2.2 km 3D Archipelago &amp; Sense Lab</p>
-              <p class="text-brand-slate leading-relaxed mb-6">
-                A six-season, 48-episode family science, history, and art series with Dad, Alexander, and Genevieve, paired with a full-screen 2.2 km &times; 2.2 km 3D Archipelago (Rover, Boat &amp; Walk + WebXR VR/AR across 24 coastal physics specimens), an expanded 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies &amp; 5-language WASM optics in Python, Julia, Rust, Zig, and Go), and printable field-trip lesson sheets.
-              </p>
-              <span class="inline-flex items-center gap-2 text-cyan text-sm font-semibold group-hover:gap-3 transition-all">
-                Explore Going Places
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </span>
+            <div class="flex flex-wrap gap-2.5 mb-8 font-mono text-xs text-[#14213d]">
+              <span class="px-3.5 py-1.5 rounded-full border border-[#14213d]/20 bg-[#faf5eb]/95 font-medium">Custom Rust + WebGPU + WASM-SIMD</span>
+              <span class="px-3.5 py-1.5 rounded-full border border-[#14213d]/20 bg-[#faf5eb]/95 font-medium">Equal-Law Human &amp; AI Systems</span>
+              <span class="px-3.5 py-1.5 rounded-full border border-[#14213d]/20 bg-[#faf5eb]/95 font-medium">Zero Login &middot; Open Browser Delivery</span>
             </div>
 
-            <div class="lg:col-span-5 grid sm:grid-cols-2 gap-3">
-              <div class="rounded-xl bg-cyan/[0.06] border border-cyan/20 px-4 py-3.5">
-                <p class="text-white text-sm font-semibold mb-1">6 Seasons &middot; 48 Episodes</p>
-                <p class="text-brand-slate text-xs font-mono">Science, history, art &amp; field guides</p>
-              </div>
-              <div class="rounded-xl bg-cyan/[0.06] border border-cyan/20 px-4 py-3.5">
-                <p class="text-white text-sm font-semibold mb-1">2.2 km &times; 2.2 km 3D Archipelago</p>
-                <p class="text-brand-slate text-xs font-mono">Rover, Boat &amp; Walk + WebXR VR/AR</p>
-              </div>
-              <div class="rounded-xl bg-cyan/[0.06] border border-cyan/20 px-4 py-3.5">
-                <p class="text-white text-sm font-semibold mb-1">24 Coastal Physics Specimens</p>
-                <p class="text-brand-slate text-xs font-mono">Full-screen six-season island world</p>
-              </div>
-              <div class="rounded-xl bg-cyan/[0.06] border border-cyan/20 px-4 py-3.5">
-                <p class="text-white text-sm font-semibold mb-1">Expanded 6-Season Sense Lab</p>
-                <p class="text-brand-slate text-xs font-mono">Chladni, Kuramoto &amp; 5-lang WASM optics</p>
-              </div>
+            <div class="flex flex-wrap gap-3.5">
+              <a
+                href="#ventures"
+                class="min-h-[48px] px-7 py-3 rounded-xl inline-flex items-center justify-center font-semibold bg-[#14213d] text-[#faf5eb] hover:bg-[#1e3159] transition-colors shadow-md"
+              >
+                Explore Ventures
+              </a>
+              <a
+                href="#open-source"
+                class="min-h-[48px] px-6 py-3 rounded-xl inline-flex items-center justify-center font-semibold border border-[#14213d]/35 bg-[#faf5eb]/95 text-[#14213d] hover:border-[#9f2328] hover:text-[#9f2328] transition-colors"
+              >
+                Open Source
+              </a>
+              <a
+                href="#about"
+                class="min-h-[48px] px-6 py-3 rounded-xl inline-flex items-center justify-center font-semibold border border-[#14213d]/35 bg-[#faf5eb]/95 text-[#14213d] hover:border-[#9f2328] hover:text-[#9f2328] transition-colors"
+              >
+                About Us
+              </a>
             </div>
           </div>
-        </a>
 
-        <!-- The Food Science Company (manna.science) -->
-        <a href="https://manna.science" target="_blank" rel="noopener noreferrer" class="group glass-card venture-amber overflow-hidden block md:col-span-2">
-          <div class="p-8 md:p-10 grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7">
-              <div class="w-14 h-14 mb-5 rounded-full bg-gold/10 border border-gold/25 flex items-center justify-center">
-                <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-                </svg>
-              </div>
-              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-gold transition-colors">The Food Science Company</h3>
-              <p class="text-brand-gray text-sm font-mono mb-3">// Manna Science, Buna (Coffee), Vino (Wine) &amp; Frontier Agronomy</p>
-              <p class="text-brand-slate leading-relaxed mb-6">
-                First-principles culinary science, optical spectroscopy hardware, local Rust-to-WASM sommeliers, and controlled-environment cultivation built for arid low-soil regions, vertical farms, floating ocean biospheres, and ships at sea. Home to <strong>Buna Science</strong> (83 coffee origins &amp; NIR spectral roasting) and <strong>Vino Science</strong> (88 wine terroirs, <em>VvGAI1</em> microvines, 26&deg;C zero-proof enology &amp; 4-bar sea cellars).
-              </p>
-              <span class="inline-flex items-center gap-2 text-gold text-sm font-semibold group-hover:gap-3 transition-all">
-                Enter Manna Science
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </span>
-            </div>
-
-            <div class="lg:col-span-5 grid sm:grid-cols-2 gap-3">
-              <div class="rounded-xl bg-gold/[0.06] border border-gold/20 px-4 py-3.5">
-                <p class="text-white text-sm font-semibold mb-1">01 &middot; Buna Science</p>
-                <p class="text-brand-slate text-xs font-mono">83 coffee origins &amp; NIR roasting</p>
-              </div>
-              <div class="rounded-xl bg-gold/[0.06] border border-gold/20 px-4 py-3.5">
-                <p class="text-white text-sm font-semibold mb-1">02 &middot; Vino Science</p>
-                <p class="text-brand-slate text-xs font-mono">88 wine terroirs &amp; Argon service</p>
-              </div>
-              <div class="rounded-xl bg-gold/[0.06] border border-gold/20 px-4 py-3.5">
-                <p class="text-white text-sm font-semibold mb-1">Vertical &amp; Ocean CEA</p>
-                <p class="text-brand-slate text-xs font-mono">Hydroponic, shipboard &amp; sea cellars</p>
-              </div>
-              <div class="rounded-xl bg-gold/[0.06] border border-gold/20 px-4 py-3.5">
-                <p class="text-white text-sm font-semibold mb-1">WASM Som + Beyond</p>
-                <p class="text-brand-slate text-xs font-mono">10-D OPFS palate &amp; 0.0% enology</p>
-              </div>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <!-- Interactive Story Worlds -->
-      <div class="mt-12" data-reveal>
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
-          <div>
-            <p class="section-label mb-1">// INTERACTIVE WORLDS &amp; STORYBOOKS</p>
-            <h3 class="font-display text-2xl md:text-3xl font-bold text-white">Story Worlds</h3>
-          </div>
-          <a
-            href="https://steam.voyagetracable.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-cyan hover:text-white transition-colors"
+          {/* Right Signature Move: Scroll Passport Stamp Rail */}
+          <aside
+            id="vt-passport-rail"
+            aria-label="Voyage Passport Stamp Rail across six original series"
+            class="lg:col-span-5 rounded-2xl border border-[#14213d]/20 bg-[#faf5eb]/95 shadow-[0_20px_50px_rgba(20,33,61,0.14)] p-5 sm:p-6"
           >
-            Going Places 3D Archipelago: steam.voyagetracable.com &rarr;
-          </a>
+            <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-[#14213d]/15">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9f2328] font-semibold">
+                  Voyage Passport &middot; Live Visa Rail
+                </p>
+                <p class="font-display text-lg font-bold text-[#14213d]">
+                  6 Series Stamps
+                </p>
+              </div>
+              <span
+                id="vt-stamp-count"
+                class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full border border-[#9f2328]/40 bg-[#9f2328]/10 text-[#9f2328]"
+              >
+                2 / 6 STAMPED
+              </span>
+            </div>
+
+            <div class="h-1.5 w-full rounded-full bg-[#14213d]/10 overflow-hidden mb-4" aria-hidden="true">
+              <div id="vt-passport-progress" class="h-full bg-[#d64045] transition-[width] duration-200" style="width: 34%;"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              <a
+                href="https://steam.voyagetracable.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-vt-stamp-idx="0"
+                class="vt-visa-card is-stamped group"
+              >
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-bold text-[#14213d] group-hover:text-[#9f2328] truncate">Going Places STEAM</p>
+                  <p class="font-mono text-[11px] text-[#243452] truncate">48 Episodes &middot; 3D Archipelago</p>
+                </div>
+                <span class="vt-visa-seal" aria-label="Visa 01 stamped">VISA 01</span>
+              </a>
+
+              <a
+                href="https://mateosgoes.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-vt-stamp-idx="1"
+                class="vt-visa-card is-stamped group"
+              >
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-bold text-[#14213d] group-hover:text-[#9f2328] truncate">Mateos Goes</p>
+                  <p class="font-mono text-[11px] text-[#243452] truncate">16 Episodes &middot; 53-Stamp Lab</p>
+                </div>
+                <span class="vt-visa-seal" aria-label="Visa 02 stamped">VISA 02</span>
+              </a>
+
+              <a
+                href="https://nataniasworld.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-vt-stamp-idx="2"
+                class="vt-visa-card group"
+              >
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-bold text-[#14213d] group-hover:text-[#9f2328] truncate">Natania&rsquo;s World</p>
+                  <p class="font-mono text-[11px] text-[#243452] truncate">6-Lang AAC &middot; 17 Quiet Rooms</p>
+                </div>
+                <span class="vt-visa-seal" aria-label="Visa 03">VISA 03</span>
+              </a>
+
+              <a
+                href="https://ezisadventures.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-vt-stamp-idx="3"
+                class="vt-visa-card group"
+              >
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-bold text-[#14213d] group-hover:text-[#9f2328] truncate">Ezi&rsquo;s Adventures</p>
+                  <p class="font-mono text-[11px] text-[#243452] truncate">Kitchen Science &middot; 5 Languages</p>
+                </div>
+                <span class="vt-visa-seal" aria-label="Visa 04">VISA 04</span>
+              </a>
+
+              <a
+                href="https://inspiredmile.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-vt-stamp-idx="4"
+                class="vt-visa-card group"
+              >
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-bold text-[#14213d] group-hover:text-[#9f2328] truncate">Inspired Mile</p>
+                  <p class="font-mono text-[11px] text-[#243452] truncate">Sonnet Man &middot; Waysong &middot; VoxelCamp</p>
+                </div>
+                <span class="vt-visa-seal" aria-label="Visa 05">VISA 05</span>
+              </a>
+
+              <a
+                href="https://chasingsophia.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-vt-stamp-idx="5"
+                class="vt-visa-card group"
+              >
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-bold text-[#14213d] group-hover:text-[#9f2328] truncate">Chasing Sophia</p>
+                  <p class="font-mono text-[11px] text-[#243452] truncate">1,200-Book Wisdom Canon</p>
+                </div>
+                <span class="vt-visa-seal" aria-label="Visa 06">VISA 06</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Pinned Venture Dossier -->
+    <section
+      data-sc-device="pinned-dossier"
+      class="vt-stage py-20 border-b border-white/[0.06]"
+      id="ventures"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          {/* Left Sticky Monograph Rail */}
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#C4B5FD] mb-2">
+                // VENTURES &middot; ECOSYSTEM INDEX
+              </p>
+              <h2 class="font-display text-3xl md:text-4xl font-bold text-white leading-tight">
+                The Creative Galaxy
+              </h2>
+              <p class="mt-3 text-sm text-[#CBD5E1] leading-relaxed">
+                Six focused ventures uniting original fiction &amp; technical monographs, musical 3D worlds, verifiable human-agent games, family STEAM islands, and culinary optical science.
+              </p>
+            </div>
+
+            <nav aria-label="Venture dossier index" class="hidden lg:flex flex-col gap-1.5 border-l border-white/12 pl-4">
+              <a href="#dossier-publishing" data-vt-dossier-nav="publishing" class="py-1.5 text-xs font-mono text-[#F5C451] hover:text-white transition-colors">
+                01 &middot; David J Charlot Publishing
+              </a>
+              <a href="#dossier-inspiredmile" data-vt-dossier-nav="inspiredmile" class="py-1.5 text-xs font-mono text-[#CBD5E1] hover:text-white transition-colors">
+                02 &middot; Inspired Mile
+              </a>
+              <a href="#dossier-playdimension" data-vt-dossier-nav="playdimension" class="py-1.5 text-xs font-mono text-[#CBD5E1] hover:text-white transition-colors">
+                03 &middot; PlayDimension
+              </a>
+              <a href="#dossier-agntic" data-vt-dossier-nav="agntic" class="py-1.5 text-xs font-mono text-[#CBD5E1] hover:text-white transition-colors">
+                04 &middot; Agent Games
+              </a>
+              <a href="#dossier-steam" data-vt-dossier-nav="steam" class="py-1.5 text-xs font-mono text-[#CBD5E1] hover:text-white transition-colors">
+                05 &middot; Going Places STEAM
+              </a>
+              <a href="#dossier-manna" data-vt-dossier-nav="manna" class="py-1.5 text-xs font-mono text-[#CBD5E1] hover:text-white transition-colors">
+                06 &middot; The Food Science Company
+              </a>
+            </nav>
+          </aside>
+
+          {/* Right Scrolling Dossiers */}
+          <div class="lg:col-span-8 space-y-6">
+            {/* 01 Publishing */}
+            <a
+              id="dossier-publishing"
+              data-vt-dossier="publishing"
+              href="https://publishing.davidjcharlot.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group glass-card venture-gold p-7 sm:p-8 block"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-[#F5C451]">01 // FICTION, NON-FICTION &amp; AUDIO EDITIONS</span>
+                <span class="font-mono text-xs text-[#CBD5E1]">publishing.davidjcharlot.com</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-[#F5C451] transition-colors">
+                David J Charlot Publishing
+              </h3>
+              <p class="text-[#CBD5E1] leading-relaxed mb-5">
+                Original science fiction epics, children&rsquo;s adventure series, engineering monographs, philosophy, and patent law written and produced in-house. Every release pairs clean digital typography with open browser reading and natural spoken-audio editions.
+              </p>
+              <span class="inline-flex items-center gap-2 text-[#F5C451] text-sm font-semibold group-hover:gap-3 transition-all">
+                Explore the Catalog &rarr;
+              </span>
+            </a>
+
+            {/* 02 Inspired Mile */}
+            <a
+              id="dossier-inspiredmile"
+              data-vt-dossier="inspiredmile"
+              href="https://inspiredmile.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group glass-card venture-emerald p-7 sm:p-8 block"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-[#34D399]">02 // AUTHORED WORLDS &amp; CREATOR CAMPUS</span>
+                <span class="font-mono text-xs text-[#CBD5E1]">inspiredmile.com</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-[#34D399] transition-colors">
+                Inspired Mile
+              </h3>
+              <p class="text-[#CBD5E1] leading-relaxed mb-5">
+                Authored worlds built around expressive mechanics and a strong sense of place. Compose live verse in Sonnet Man card duels, turn every capture on a 4&times;4 board into a real-time 3D martial fight in Chess Fighter, drive beneath Mount Y&#333;tei in Waysong as weather and terrain score the music, or explore VoxelCamp&rsquo;s walkable 3D open-world creator campus.
+              </p>
+              <span class="inline-flex items-center gap-2 text-[#34D399] text-sm font-semibold group-hover:gap-3 transition-all">
+                Walk the Mile &rarr;
+              </span>
+            </a>
+
+            {/* 03 PlayDimension */}
+            <a
+              id="dossier-playdimension"
+              data-vt-dossier="playdimension"
+              href="https://playdimension.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group glass-card venture-blue p-7 sm:p-8 block"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-[#93C5FD]">03 // SUBDOMAIN WORLDS, STUDIO IDE &amp; RAPIER 3D</span>
+                <span class="font-mono text-xs text-[#CBD5E1]">playdimension.ai</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-[#93C5FD] transition-colors">
+                PlayDimension
+              </h3>
+              <p class="text-[#CBD5E1] leading-relaxed mb-5">
+                Multi-genre 2D, 3D, and XR studio spanning dedicated <code class="text-[#93C5FD]">&#123;slug&#125;.playdimension.ai</code> worlds: Overture&rsquo;s 10-rideable 4-stem musical stories with 1-of-N AI companions and body-cam steering, Venture&rsquo;s <code>mission.md</code>-driven Rapier 3D city, Meadow&rsquo;s 6,800-blade tactile bluff and AI Motion Coach, and PlayDimension Studio (<code>/forge</code>) with stateful vector rigging, Mission Architect, and standalone HTML5 / <code>.glb</code> export.
+              </p>
+              <span class="inline-flex items-center gap-2 text-[#93C5FD] text-sm font-semibold group-hover:gap-3 transition-all">
+                Enter PlayDimension &rarr;
+              </span>
+            </a>
+
+            {/* 04 Agent Games */}
+            <a
+              id="dossier-agntic"
+              data-vt-dossier="agntic"
+              href="https://agntic.games"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group glass-card venture-violet p-7 sm:p-8 block"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-[#C4B5FD]">04 // DETERMINISTIC VERIFICATION &amp; SPECTRA ENGINE</span>
+                <span class="font-mono text-xs text-[#CBD5E1]">agntic.games</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-[#C4B5FD] transition-colors">
+                Agent Games
+              </h3>
+              <p class="text-[#CBD5E1] leading-relaxed mb-5">
+                Face Agent-7 across Foundry, Reef, and Archive under a live nanojoule compute meter, author real 3D and 2D games with node-based visual shader and logic graphs in SPECTRA Studio (compiling standalone HTML5, WebGPU, C#, C++, Python, and Rust builds), and slot Sovereign Tool Cassettes in The Construct with Ed25519 + ML-DSA-65 receipts.
+              </p>
+              <span class="inline-flex items-center gap-2 text-[#C4B5FD] text-sm font-semibold group-hover:gap-3 transition-all">
+                Play Agent Games &amp; Launch SPECTRA Studio &rarr;
+              </span>
+            </a>
+
+            {/* 05 Going Places STEAM */}
+            <a
+              id="dossier-steam"
+              data-vt-dossier="steam"
+              href="https://steam.voyagetracable.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group glass-card venture-cyan p-7 sm:p-8 block"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-[#67E8F9]">05 // FAMILY SCIENCE SERIES &amp; 3D ARCHIPELAGO</span>
+                <span class="font-mono text-xs text-[#CBD5E1]">steam.voyagetracable.com</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-[#67E8F9] transition-colors">
+                Going Places STEAM
+              </h3>
+              <p class="text-[#CBD5E1] leading-relaxed mb-5">
+                A six-season, 48-episode family science, history, and art series paired with a 2.2 km &times; 2.2 km 3D Archipelago (Rover, Boat &amp; Walk + WebXR across 24 coastal physics specimens) and a 6-Season Sense Lab (Chladni acoustics, Kuramoto fireflies &amp; 5-language WASM optics in Python, Julia, Rust, Zig, and Go).
+              </p>
+              <div class="grid sm:grid-cols-2 gap-3 mb-5">
+                <div class="rounded-xl bg-[#0B1C26] border border-[#22D3EE]/25 px-4 py-3">
+                  <p class="text-white text-sm font-semibold">6 Seasons &middot; 48 Episodes</p>
+                  <p class="text-[#CBD5E1] text-xs font-mono">Science, history, art &amp; field guides</p>
+                </div>
+                <div class="rounded-xl bg-[#0B1C26] border border-[#22D3EE]/25 px-4 py-3">
+                  <p class="text-white text-sm font-semibold">5-Lang WASM Sense Lab</p>
+                  <p class="text-[#CBD5E1] text-xs font-mono">Chladni, Kuramoto &amp; Snell optics</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-2 text-[#67E8F9] text-sm font-semibold group-hover:gap-3 transition-all">
+                Explore Going Places &rarr;
+              </span>
+            </a>
+
+            {/* 06 The Food Science Company */}
+            <a
+              id="dossier-manna"
+              data-vt-dossier="manna"
+              href="https://manna.science"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group glass-card venture-amber p-7 sm:p-8 block"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-[#F5C451]">06 // MANNA SCIENCE, BUNA, VINO &amp; AGRONOMY</span>
+                <span class="font-mono text-xs text-[#CBD5E1]">manna.science</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-[#F5C451] transition-colors">
+                The Food Science Company
+              </h3>
+              <p class="text-[#CBD5E1] leading-relaxed mb-5">
+                First-principles culinary science, optical spectroscopy hardware, local Rust-to-WASM sommeliers, and controlled-environment cultivation built for arid regions, vertical farms, ocean biospheres, and ships at sea. Home to <strong>Buna Science</strong> (83 coffee origins) and <strong>Vino Science</strong> (88 wine terroirs &amp; 4-bar sea cellars).
+              </p>
+              <span class="inline-flex items-center gap-2 text-[#F5C451] text-sm font-semibold group-hover:gap-3 transition-all">
+                Enter Manna Science &rarr;
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Horizontal Folio Rail (Story Worlds + Reader) -->
+    <section
+      data-sc-device="horizontal-folio"
+      class="vt-stage py-20 border-b border-white/[0.06]"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#C4B5FD] mb-2">
+              // INTERACTIVE WORLDS &amp; STORYBOOKS
+            </p>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-white">Story Worlds Folio</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href="https://steam.voyagetracable.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[44px] inline-flex items-center px-3 text-xs font-mono text-[#67E8F9] hover:text-white transition-colors"
+            >
+              3D Archipelago &rarr;
+            </a>
+            <button
+              type="button"
+              data-vt-folio-prev
+              aria-label="Scroll Story Worlds left"
+              class="min-h-[44px] min-w-[44px] rounded-full border border-white/20 bg-[#12121A] text-white hover:border-[#C4B5FD] cursor-pointer"
+            >
+              &larr;
+            </button>
+            <button
+              type="button"
+              data-vt-folio-next
+              aria-label="Scroll Story Worlds right"
+              class="min-h-[44px] min-w-[44px] rounded-full border border-white/20 bg-[#12121A] text-white hover:border-[#C4B5FD] cursor-pointer"
+            >
+              &rarr;
+            </button>
+          </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" data-reveal-stagger>
+        <div id="vt-story-rail" class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
           <a
             href="https://chasingsophia.ai"
             target="_blank"
             rel="noopener noreferrer"
-            class="group glass-card venture-gold p-6 flex flex-col justify-between"
+            class="snap-start shrink-0 w-[85vw] sm:w-[300px] group glass-card venture-gold p-6 flex flex-col justify-between"
           >
             <div>
-              <p class="text-xs font-mono text-gold mb-2">// PHILOSOPHY &amp; OBSERVATORY</p>
-              <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-gold transition-colors">Chasing Sophia</h4>
-              <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              <p class="text-xs font-mono text-[#F5C451] mb-2">// PHILOSOPHY &amp; OBSERVATORY</p>
+              <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-[#F5C451] transition-colors">Chasing Sophia</h3>
+              <p class="text-[#CBD5E1] text-sm leading-relaxed mb-5">
                 A Love Letter to Wisdom: free online edition, musical suite, broadcast essays, stage play, and 1,200-book wisdom canon.
               </p>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-gold text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            <span class="inline-flex items-center gap-1.5 text-[#F5C451] text-xs font-mono font-semibold">
               chasingsophia.ai &rarr;
             </span>
           </a>
@@ -264,16 +488,16 @@ import ReaderSection from "../components/ReaderSection.astro";
             href="https://mateosgoes.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="group glass-card venture-amber p-6 flex flex-col justify-between"
+            class="snap-start shrink-0 w-[85vw] sm:w-[300px] group glass-card venture-amber p-6 flex flex-col justify-between"
           >
             <div>
-              <p class="text-xs font-mono text-gold mb-2">// CURIOSITY &amp; DISCOVERY</p>
-              <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-gold transition-colors">Mateos Goes</h4>
-              <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              <p class="text-xs font-mono text-[#F5C451] mb-2">// CURIOSITY &amp; DISCOVERY</p>
+              <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-[#F5C451] transition-colors">Mateos Goes</h3>
+              <p class="text-[#CBD5E1] text-sm leading-relaxed mb-5">
                 16 illustrated episodes &amp; comics (Complete Seasons 1 &amp; 2), Dual Omnibuses, 5 Podcasting 2.0 feeds, K&ndash;5 SCORM curriculum, and the 18-mode Play Lab with shared 53-stamp Voyage Passport.
               </p>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-gold text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            <span class="inline-flex items-center gap-1.5 text-[#F5C451] text-xs font-mono font-semibold">
               mateosgoes.com &rarr;
             </span>
           </a>
@@ -282,16 +506,16 @@ import ReaderSection from "../components/ReaderSection.astro";
             href="https://nataniasworld.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="group glass-card venture-cyan p-6 flex flex-col justify-between"
+            class="snap-start shrink-0 w-[85vw] sm:w-[300px] group glass-card venture-cyan p-6 flex flex-col justify-between"
           >
             <div>
-              <p class="text-xs font-mono text-cyan mb-2">// PATTERNS &amp; CALM</p>
-              <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-cyan transition-colors">Natania&rsquo;s World</h4>
-              <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              <p class="text-xs font-mono text-[#67E8F9] mb-2">// PATTERNS &amp; CALM</p>
+              <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-[#67E8F9] transition-colors">Natania&rsquo;s World</h3>
+              <p class="text-[#CBD5E1] text-sm leading-relaxed mb-5">
                 16 episodes &amp; comics (Seasons 1 &amp; 2), 6-language AAC tablet communicator (with Haitian Krey&ograve;l), 17 Quiet Rooms, 66-scene Point-Along studio, Dual Omnibuses, and 53-stamp Voyage Passport.
               </p>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-cyan text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            <span class="inline-flex items-center gap-1.5 text-[#67E8F9] text-xs font-mono font-semibold">
               nataniasworld.com &rarr;
             </span>
           </a>
@@ -300,201 +524,344 @@ import ReaderSection from "../components/ReaderSection.astro";
             href="https://ezisadventures.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="group glass-card venture-violet p-6 flex flex-col justify-between"
+            class="snap-start shrink-0 w-[85vw] sm:w-[300px] group glass-card venture-violet p-6 flex flex-col justify-between"
           >
             <div>
-              <p class="text-xs font-mono text-accent-light mb-2">// THE RECIPE SCIENTIST</p>
-              <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">Ezi&rsquo;s Adventures</h4>
-              <p class="text-brand-slate text-sm leading-relaxed mb-5">
+              <p class="text-xs font-mono text-[#C4B5FD] mb-2">// THE RECIPE SCIENTIST</p>
+              <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-[#C4B5FD] transition-colors">Ezi&rsquo;s Adventures</h3>
+              <p class="text-[#CBD5E1] text-sm leading-relaxed mb-5">
                 16 culinary science episodes &amp; comics (Seasons 1 &amp; 2), 18-experiment Kitchen Science Lab, Dual Omnibuses, 5-language Podcasts, and the 53-stamp Voyage Passport.
               </p>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-accent-light text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
+            <span class="inline-flex items-center gap-1.5 text-[#C4B5FD] text-xs font-mono font-semibold">
               ezisadventures.com &rarr;
             </span>
           </a>
         </div>
+
+        <ReaderSection />
       </div>
+    </section>
 
-      <!-- The Reader: the books, free to read and to hear -->
-      <ReaderSection />
-    </div>
-  </section>
+    <!-- Stage 4: Architectural Matrix (Open Source & Engineering) -->
+    <section
+      data-sc-device="architectural-matrix"
+      class="vt-stage py-20 border-b border-white/[0.06]"
+      id="open-source"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <SectionHeading
+          label="OPEN SOURCE"
+          title="Engineered in the Open"
+          subtitle="Core SDKs, stylized Comic Ink and Anime Cel shaders, 60 Hz WASM-SIMD physics harnesses, Equal-Law protocols, and STEAM lab solvers published at github.com/dcharlot65-voyage."
+          align="center"
+        />
 
-  <!-- Open Source & Engineering -->
-  <section class="py-20" id="open-source">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="section-divider mb-12 max-w-xs mx-auto border-t border-white/5"></div>
-      <SectionHeading
-        label="OPEN SOURCE"
-        title="Engineered in the Open"
-        subtitle="Core SDKs, stylized Comic Ink and Anime Cel shaders, 60 Hz WASM-SIMD physics harnesses, Equal-Law protocols, and STEAM lab solvers published at github.com/dcharlot65-voyage."
-        align="center"
-      />
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10" data-reveal-stagger>
-        <div class="glass-card p-5 text-center">
-          <p class="font-display text-2xl md:text-3xl font-bold text-white mb-1">46 Worlds</p>
-          <p class="text-xs font-mono text-brand-gray uppercase tracking-wider">Dedicated Subdomains</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div class="glass-card p-5 text-center">
+            <p class="font-display text-2xl md:text-3xl font-bold text-white mb-1">46 Worlds</p>
+            <p class="text-xs font-mono text-[#CBD5E1] uppercase tracking-wider">Dedicated Subdomains</p>
+          </div>
+          <div class="glass-card p-5 text-center">
+            <p class="font-display text-2xl md:text-3xl font-bold text-[#93C5FD] mb-1">60 Hz SIMD</p>
+            <p class="text-xs font-mono text-[#CBD5E1] uppercase tracking-wider">WASM &amp; Rust Physics</p>
+          </div>
+          <div class="glass-card p-5 text-center">
+            <p class="font-display text-2xl md:text-3xl font-bold text-[#34D399] mb-1">Ink &amp; Cel</p>
+            <p class="text-xs font-mono text-[#CBD5E1] uppercase tracking-wider">12fps Stepped Shaders</p>
+          </div>
+          <div class="glass-card p-5 text-center">
+            <p class="font-display text-2xl md:text-3xl font-bold text-[#C4B5FD] mb-1">Equal-Law</p>
+            <p class="text-xs font-mono text-[#CBD5E1] uppercase tracking-wider">MCP &amp; A2A 1.0 Parity</p>
+          </div>
         </div>
-        <div class="glass-card p-5 text-center">
-          <p class="font-display text-2xl md:text-3xl font-bold text-blue mb-1">60 Hz SIMD</p>
-          <p class="text-xs font-mono text-brand-gray uppercase tracking-wider">WASM &amp; Rust Physics</p>
-        </div>
-        <div class="glass-card p-5 text-center">
-          <p class="font-display text-2xl md:text-3xl font-bold text-emerald mb-1">Ink &amp; Cel</p>
-          <p class="text-xs font-mono text-brand-gray uppercase tracking-wider">12fps Stepped Shaders</p>
-        </div>
-        <div class="glass-card p-5 text-center">
-          <p class="font-display text-2xl md:text-3xl font-bold text-accent-light mb-1">Equal-Law</p>
-          <p class="text-xs font-mono text-brand-gray uppercase tracking-wider">MCP &amp; A2A 1.0 Parity</p>
-        </div>
-      </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal-stagger>
-        <a href="https://github.com/dcharlot65-voyage/voyage-sdk" target="_blank" rel="noopener noreferrer" class="group glass-card venture-blue p-6 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-mono text-blue mb-2">// SDK &middot; SUBDOMAINS</p>
-            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-blue transition-colors">voyage-sdk</h3>
-            <p class="text-brand-slate text-sm leading-relaxed mb-5">
-              Cross-subdomain Voyage Passport &amp; Party client, canonical <code>&#123;slug&#125;.playdimension.ai</code> manifest resolver, and Universal Hardware Input normalizer.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-blue text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
-            github.com/dcharlot65-voyage/voyage-sdk &rarr;
-          </span>
-        </a>
-
-        <a href="https://github.com/dcharlot65-voyage/ink-cel-shaders" target="_blank" rel="noopener noreferrer" class="group glass-card venture-emerald p-6 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-mono text-emerald mb-2">// GLSL &middot; WGSL</p>
-            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-emerald transition-colors">ink-cel-shaders</h3>
-            <p class="text-brand-slate text-sm leading-relaxed mb-5">
-              Comic Ink, Anime Cel, rotated CMYK halftone, Sobel silhouette outline passes, and 12fps/8fps stepped-motion timing utilities.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-emerald text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
-            github.com/dcharlot65-voyage/ink-cel-shaders &rarr;
-          </span>
-        </a>
-
-        <a href="https://github.com/dcharlot65-voyage/rapier-world-kit" target="_blank" rel="noopener noreferrer" class="group glass-card venture-violet p-6 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-mono text-accent-light mb-2">// 60 HZ PHYSICS</p>
-            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">rapier-world-kit</h3>
-            <p class="text-brand-slate text-sm leading-relaxed mb-5">
-              Deterministic fixed-timestep accumulator, quaternion slerp interpolator, Archimedes fluid buoyancy, and 4-wheel suspension math.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-accent-light text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
-            github.com/dcharlot65-voyage/rapier-world-kit &rarr;
-          </span>
-        </a>
-
-        <a href="https://github.com/dcharlot65-voyage/studio-state-graph" target="_blank" rel="noopener noreferrer" class="group glass-card venture-gold p-6 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-mono text-gold mb-2">// STUDIO IDE &middot; GLTF 2.0</p>
-            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-gold transition-colors">studio-state-graph</h3>
-            <p class="text-brand-slate text-sm leading-relaxed mb-5">
-              2D vector state-machine evaluator, two-bone IK solver, lossless Edit/Play undo-redo command stack, and binary <code>.glb</code> mesh packer.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-gold text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
-            github.com/dcharlot65-voyage/studio-state-graph &rarr;
-          </span>
-        </a>
-
-        <a href="https://github.com/dcharlot65-voyage/equal-law-protocol" target="_blank" rel="noopener noreferrer" class="group glass-card venture-violet p-6 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-mono text-accent-light mb-2">// MCP &middot; A2A 1.0</p>
-            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-accent-light transition-colors">equal-law-protocol</h3>
-            <p class="text-brand-slate text-sm leading-relaxed mb-5">
-              Equal-Law human-agent tick validator, A2A 1.0 card checker, Streamable HTTP MCP JSON-RPC builder, and SHA-256 chain receipts.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-accent-light text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
-            github.com/dcharlot65-voyage/equal-law-protocol &rarr;
-          </span>
-        </a>
-
-        <a href="https://github.com/dcharlot65-voyage/going-places-sense-lab" target="_blank" rel="noopener noreferrer" class="group glass-card venture-cyan p-6 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-mono text-cyan mb-2">// STEAM LAB &middot; OPTICS</p>
-            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-cyan transition-colors">going-places-sense-lab</h3>
-            <p class="text-brand-slate text-sm leading-relaxed mb-5">
-              2D Chladni resonant plate eigenmodes, coupled Kuramoto firefly RK4 synchronization, Snell refraction, and thin-lens optics solvers.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-cyan text-xs font-mono font-semibold group-hover:gap-2.5 transition-all">
-            github.com/dcharlot65-voyage/going-places-sense-lab &rarr;
-          </span>
-        </a>
-      </div>
-
-      <div class="mt-10 text-center" data-reveal>
-        <a
-          href="https://github.com/dcharlot65-voyage"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary inline-flex"
-        >
-          Explore github.com/dcharlot65-voyage
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="py-20" id="about">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <div class="section-divider mb-12 max-w-xs mx-auto border-t border-white/5"></div>
-      <SectionHeading label="ABOUT" title="Built From the Engine Up" align="center" />
-      <div data-reveal class="glass-card specular-border p-8 md:p-10">
-        <p class="text-brand-slate text-lg leading-relaxed mb-6">
-          Voyage Tracable, LLC is an independent studio and holding company founded in Sarasota, Florida by David Jean Charlot, PhD, a physicist, bioengineer, author, and game director. Across our game ecosystems and publishing imprint, we build our core technology in-house: deterministic fixed-timestep simulation, custom Rust and native wgpu rendering, procedural audio synthesis, and automated verification gates.
-        </p>
-        <p class="text-brand-slate text-lg leading-relaxed mb-8">
-          Every title starts with a clear core mechanic, measured input response, and strict visual constraints before content scales. That discipline lets us ship responsive 2D, 3D, and XR games across desktop, handhelds, mobile, headsets, and the web without losing coherence or frame rate, alongside original books open to read and hear.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a
-            href="https://davidjcharlot.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary inline-flex"
-          >
-            Visit davidjcharlot.com
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
+        <div class="divide-y divide-white/10 rounded-2xl border border-white/12 bg-[#10111B]/85 overflow-hidden">
+          <a href="https://github.com/dcharlot65-voyage/voyage-sdk" target="_blank" rel="noopener noreferrer" class="group p-6 grid md:grid-cols-12 gap-4 items-center hover:bg-white/[0.03] transition-colors">
+            <div class="md:col-span-3 font-mono text-xs text-[#93C5FD]">01 // SDK &middot; SUBDOMAINS</div>
+            <div class="md:col-span-3 font-display text-xl font-bold text-white group-hover:text-[#93C5FD]">voyage-sdk</div>
+            <div class="md:col-span-4 text-sm text-[#CBD5E1]">Cross-subdomain Voyage Passport client, manifest resolver, and hardware input normalizer.</div>
+            <div class="md:col-span-2 text-right font-mono text-xs text-[#93C5FD]">Repository &rarr;</div>
           </a>
+
+          <a href="https://github.com/dcharlot65-voyage/ink-cel-shaders" target="_blank" rel="noopener noreferrer" class="group p-6 grid md:grid-cols-12 gap-4 items-center hover:bg-white/[0.03] transition-colors">
+            <div class="md:col-span-3 font-mono text-xs text-[#34D399]">02 // GLSL &middot; WGSL</div>
+            <div class="md:col-span-3 font-display text-xl font-bold text-white group-hover:text-[#34D399]">ink-cel-shaders</div>
+            <div class="md:col-span-4 text-sm text-[#CBD5E1]">Comic Ink, Anime Cel, CMYK halftone, Sobel silhouettes, and stepped-motion timing helpers.</div>
+            <div class="md:col-span-2 text-right font-mono text-xs text-[#34D399]">Repository &rarr;</div>
+          </a>
+
+          <a href="https://github.com/dcharlot65-voyage/rapier-world-kit" target="_blank" rel="noopener noreferrer" class="group p-6 grid md:grid-cols-12 gap-4 items-center hover:bg-white/[0.03] transition-colors">
+            <div class="md:col-span-3 font-mono text-xs text-[#C4B5FD]">03 // 60 HZ PHYSICS</div>
+            <div class="md:col-span-3 font-display text-xl font-bold text-white group-hover:text-[#C4B5FD]">rapier-world-kit</div>
+            <div class="md:col-span-4 text-sm text-[#CBD5E1]">Deterministic fixed-timestep accumulator, Archimedes wave buoyancy, and 4-wheel suspension math.</div>
+            <div class="md:col-span-2 text-right font-mono text-xs text-[#C4B5FD]">Repository &rarr;</div>
+          </a>
+
+          <a href="https://github.com/dcharlot65-voyage/studio-state-graph" target="_blank" rel="noopener noreferrer" class="group p-6 grid md:grid-cols-12 gap-4 items-center hover:bg-white/[0.03] transition-colors">
+            <div class="md:col-span-3 font-mono text-xs text-[#F5C451]">04 // STUDIO IDE &middot; GLTF</div>
+            <div class="md:col-span-3 font-display text-xl font-bold text-white group-hover:text-[#F5C451]">studio-state-graph</div>
+            <div class="md:col-span-4 text-sm text-[#CBD5E1]">2D vector state-machine evaluator, two-bone IK solver, undo/redo command stack, and binary .glb packer.</div>
+            <div class="md:col-span-2 text-right font-mono text-xs text-[#F5C451]">Repository &rarr;</div>
+          </a>
+
+          <a href="https://github.com/dcharlot65-voyage/equal-law-protocol" target="_blank" rel="noopener noreferrer" class="group p-6 grid md:grid-cols-12 gap-4 items-center hover:bg-white/[0.03] transition-colors">
+            <div class="md:col-span-3 font-mono text-xs text-[#C4B5FD]">05 // MCP &middot; A2A 1.0</div>
+            <div class="md:col-span-3 font-display text-xl font-bold text-white group-hover:text-[#C4B5FD]">equal-law-protocol</div>
+            <div class="md:col-span-4 text-sm text-[#CBD5E1]">Equal-Law human-agent tick validator, A2A 1.0 card checker, Streamable HTTP MCP builder, and hash receipts.</div>
+            <div class="md:col-span-2 text-right font-mono text-xs text-[#C4B5FD]">Repository &rarr;</div>
+          </a>
+
+          <a href="https://github.com/dcharlot65-voyage/going-places-sense-lab" target="_blank" rel="noopener noreferrer" class="group p-6 grid md:grid-cols-12 gap-4 items-center hover:bg-white/[0.03] transition-colors">
+            <div class="md:col-span-3 font-mono text-xs text-[#67E8F9]">06 // STEAM LAB &middot; OPTICS</div>
+            <div class="md:col-span-3 font-display text-xl font-bold text-white group-hover:text-[#67E8F9]">going-places-sense-lab</div>
+            <div class="md:col-span-4 text-sm text-[#CBD5E1]">2D Chladni resonant eigenmodes, coupled Kuramoto firefly RK4 sync, Snell refraction, and thin-lens optics solvers.</div>
+            <div class="md:col-span-2 text-right font-mono text-xs text-[#67E8F9]">Repository &rarr;</div>
+          </a>
+        </div>
+
+        <div class="mt-10 text-center">
           <a
             href="https://github.com/dcharlot65-voyage"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-secondary inline-flex"
+            class="btn-primary inline-flex min-h-[48px]"
           >
-            Voyage Tracable on GitHub
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
+            Explore github.com/dcharlot65-voyage &rarr;
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Stage 5: Colophon Close (About) -->
+    <section
+      data-sc-device="colophon-close"
+      class="vt-stage py-20"
+      id="about"
+    >
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <SectionHeading label="ABOUT" title="Built From the Engine Up" align="center" />
+        <div class="glass-card specular-border p-8 md:p-10">
+          <p class="text-[#CBD5E1] text-lg leading-relaxed mb-6">
+            Voyage Tracable, LLC is an independent studio and holding company founded in Sarasota, Florida by David Jean Charlot, PhD, a physicist, bioengineer, author, and game director. Across our game ecosystems and publishing imprint, we build our core technology in-house: deterministic fixed-timestep simulation, custom Rust and native wgpu rendering, procedural audio synthesis, and automated verification gates.
+          </p>
+          <p class="text-[#CBD5E1] text-lg leading-relaxed mb-8">
+            Every title starts with a clear core mechanic, measured input response, and strict visual constraints before content scales. That discipline lets us ship responsive 2D, 3D, and XR games across desktop, handhelds, mobile, headsets, and the web without losing coherence or frame rate, alongside original books open to read and hear.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a
+              href="https://davidjcharlot.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary inline-flex min-h-[48px]"
+            >
+              Visit davidjcharlot.com &rarr;
+            </a>
+            <a
+              href="https://github.com/dcharlot65-voyage"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary inline-flex min-h-[48px]"
+            >
+              Voyage Tracable on GitHub &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </Layout>
 
-<script>
-  import { initNeuralGalaxy } from '../scripts/neural-galaxy';
-
-  const canvas = document.getElementById('galaxy-canvas') as HTMLCanvasElement;
-  const hero = document.getElementById('hero')!;
-
-  if (canvas && hero) {
-    initNeuralGalaxy(canvas, hero);
+<style>
+  .vt-stage {
+    --sc-p: 0.5;
+    --hero-scroll: 0;
   }
+  .vt-atlas-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -8%;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+  }
+  .vt-atlas-layer--poster {
+    top: 0;
+    height: 100%;
+    opacity: 0.48;
+    z-index: 0;
+  }
+  .vt-atlas-layer--bg {
+    opacity: 0.42;
+    z-index: 1;
+  }
+  .vt-atlas-layer--mid {
+    opacity: 0.54;
+    z-index: 2;
+  }
+  .vt-atlas-layer--fg {
+    opacity: 0.36;
+    z-index: 3;
+  }
+  .vt-atlas-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background:
+      linear-gradient(105deg, rgba(250, 245, 235, 0.94) 0%, rgba(250, 245, 235, 0.86) 54%, rgba(250, 245, 235, 0.72) 100%),
+      linear-gradient(180deg, rgba(250, 245, 235, 0.75) 0%, rgba(250, 245, 235, 0.25) 45%, rgba(250, 245, 235, 0.88) 100%);
+  }
+  .vt-visa-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(20, 33, 61, 0.14);
+    background: rgba(255, 252, 246, 0.85);
+    transition: border-color 0.2s ease, transform 0.25s ease, background-color 0.2s ease;
+  }
+  .vt-visa-card:hover {
+    border-color: rgba(159, 35, 40, 0.55);
+    background: #ffffff;
+  }
+  .vt-visa-seal {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    border: 1.5px dashed rgba(20, 33, 61, 0.32);
+    color: #243452;
+    opacity: 0.68;
+    transform: rotate(-3deg) scale(0.95);
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+  }
+  .vt-visa-card.is-stamped .vt-visa-seal {
+    border-style: solid;
+    border-color: #d64045;
+    background: rgba(214, 64, 69, 0.12);
+    color: #9f2328;
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vt-atlas-layer--bg,
+    .vt-atlas-layer--mid,
+    .vt-atlas-layer--fg {
+      display: none !important;
+    }
+    .vt-atlas-layer--poster {
+      opacity: 0.48;
+      transform: none !important;
+    }
+    .vt-visa-seal {
+      transition: none;
+      transform: rotate(-4deg) scale(1);
+    }
+  }
+</style>
+
+<script>
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.dataset.reducedMotion = prefersReduced ? 'true' : 'false';
+
+  const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-sc-device]'));
+  const targets = stages.map(() => 0.5);
+  const current = stages.map(() => 0.5);
+
+  const computeP = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    const vh = Math.max(1, window.innerHeight || 900);
+    return Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, vh + r.height)));
+  };
+
+  if (prefersReduced) {
+    stages.forEach((el) => el.style.setProperty('--sc-p', '0.5000'));
+  } else {
+    const step = () => {
+      for (let i = 0; i < stages.length; i++) {
+        targets[i] = computeP(stages[i]);
+        current[i] += (targets[i] - current[i]) * 0.14;
+        stages[i].style.setProperty('--sc-p', current[i].toFixed(4));
+        if (stages[i].dataset.scDevice === 'layered-monograph-hero') {
+          const hs = Math.max(0, Math.min(1, window.scrollY / Math.max(400, stages[i].offsetHeight * 0.7)));
+          stages[i].style.setProperty('--hero-scroll', hs.toFixed(4));
+        }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Scroll Passport Stamp Rail: live visa marks across all 6 series
+  const stampCards = Array.from(document.querySelectorAll<HTMLElement>('[data-vt-stamp-idx]'));
+  const stampCountEl = document.getElementById('vt-stamp-count');
+  const passportBar = document.getElementById('vt-passport-progress');
+  const heroEl = document.getElementById('hero');
+
+  const updatePassportRail = () => {
+    if (!stampCards.length) return;
+    let stampedCount = stampCards.length;
+    if (!prefersReduced && heroEl) {
+      const span = Math.max(320, heroEl.offsetHeight * 0.72);
+      const progress = Math.max(0, Math.min(1, window.scrollY / span));
+      stampedCount = Math.max(2, Math.min(stampCards.length, Math.round(2 + progress * (stampCards.length - 2))));
+    }
+    stampCards.forEach((card, idx) => {
+      const stamped = idx < stampedCount;
+      card.classList.toggle('is-stamped', stamped);
+      const seal = card.querySelector('.vt-visa-seal');
+      if (seal) {
+        seal.textContent = `VISA 0${idx + 1}`;
+        seal.setAttribute('aria-label', stamped ? `Visa 0${idx + 1} stamped` : `Visa 0${idx + 1}`);
+      }
+    });
+    if (stampCountEl) stampCountEl.textContent = `${stampedCount} / ${stampCards.length} STAMPED`;
+    if (passportBar) passportBar.style.width = `${Math.round((stampedCount / stampCards.length) * 100)}%`;
+  };
+
+  updatePassportRail();
+  if (!prefersReduced) {
+    window.addEventListener('scroll', updatePassportRail, { passive: true });
+  }
+
+  // Highlight active sticky dossier index item
+  const dossiers = Array.from(document.querySelectorAll<HTMLElement>('[data-vt-dossier]'));
+  const navLinks = Array.from(document.querySelectorAll<HTMLElement>('[data-vt-dossier-nav]'));
+  if (typeof IntersectionObserver !== 'undefined' && dossiers.length > 0) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = (entry.target as HTMLElement).dataset.vtDossier;
+            navLinks.forEach((link) => {
+              const active = link.dataset.vtDossierNav === id;
+              link.classList.toggle('text-[#F5C451]', active);
+              link.classList.toggle('text-[#CBD5E1]', !active);
+            });
+          }
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px' },
+    );
+    dossiers.forEach((d) => io.observe(d));
+  }
+
+  // Horizontal story folio controls
+  const rail = document.getElementById('vt-story-rail');
+  document.querySelector('[data-vt-folio-prev]')?.addEventListener('click', () => {
+    rail?.scrollBy({ left: -320, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+  document.querySelector('[data-vt-folio-next]')?.addEventListener('click', () => {
+    rail?.scrollBy({ left: 320, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
 </script>

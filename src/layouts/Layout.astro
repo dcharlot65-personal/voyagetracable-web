@@ -37,9 +37,48 @@ const ventures = [
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/scrollcraft/scrollcraft.css" />
+    <script src="/scrollcraft/scrollcraft.js" defer></script>
     <link rel="dns-prefetch" href="https://huggingface.co" />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
     <title>{title} | Voyage Tracable</title>
+    <style is:global>
+      :root {
+        --sc-canvas: #0b0d14;
+        --sc-surface: #faf5eb;
+        --sc-ink: #f4f2eb;
+        --sc-ink-soft: #cbd5e1;
+        --sc-accent: #d64045;
+        --sc-accent-ink: #faf5eb;
+        --sc-font-display: 'Space Grotesk', system-ui, sans-serif;
+        --sc-font-text: 'Inter', system-ui, sans-serif;
+        --sc-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--sc-canvas);
+        color: var(--color-brand-slate);
+      }
+
+      .vt-vellum-band {
+        background: #faf5eb;
+        color: #14213d;
+      }
+
+      .vt-vellum-band h1,
+      .vt-vellum-band h2,
+      .vt-vellum-band h3,
+      .vt-vellum-band strong {
+        color: #14213d;
+      }
+
+      .vt-vellum-band a:focus-visible,
+      .vt-vellum-band button:focus-visible {
+        outline: 2px solid #9f2328;
+        outline-offset: 3px;
+      }
+    </style>
 
     <meta property="og:title" content={`${title} | Voyage Tracable`} />
     <meta property="og:description" content={description} />
@@ -434,6 +473,15 @@ const ventures = [
           menuBtn?.setAttribute('aria-expanded', 'false');
         });
       });
+
+      const mountScrollCraft = () => {
+        (window as any).ScrollCraft?.mount(document.body);
+      };
+      if ((window as any).ScrollCraft) {
+        mountScrollCraft();
+      } else {
+        document.addEventListener('DOMContentLoaded', mountScrollCraft, { once: true });
+      }
     </script>
     <!-- Tamper Guard -->
     <script>
