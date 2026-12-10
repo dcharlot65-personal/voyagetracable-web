@@ -124,7 +124,7 @@ const ventures = [
       ]
     })} />
   </head>
-  <body class="min-h-screen flex flex-col noise-overlay">
+  <body class="min-h-screen flex flex-col noise-overlay overflow-x-clip">
     <!-- Grid background pattern -->
     <div class="grid-bg"></div>
 
@@ -241,8 +241,8 @@ const ventures = [
     <!-- Footer -->
     <footer class="relative z-1 border-t border-white/5 py-16">
       <div class="max-w-6xl mx-auto px-6">
-        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
-          <div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-12">
+          <div class="min-w-0">
             <p class="font-display text-xl font-bold mb-3 flex items-center gap-2 text-white">
               <span class="text-accent-light font-mono">V</span>
               Voyage Tracable
@@ -253,7 +253,7 @@ const ventures = [
             <p class="text-brand-gray text-sm">Sarasota, FL</p>
           </div>
 
-          <div>
+          <div class="min-w-0">
             <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-2">Ventures</p>
             <ul class="space-y-0">
               {ventures.map((link) => (
@@ -271,7 +271,7 @@ const ventures = [
             </ul>
           </div>
 
-          <div>
+          <div class="min-w-0">
             <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-2">Story Worlds</p>
             <ul class="space-y-0">
               <li>
@@ -302,7 +302,7 @@ const ventures = [
             </ul>
           </div>
 
-          <div>
+          <div class="min-w-0">
             <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-2">Contact &amp; Code</p>
             <ul class="space-y-0">
               <li>

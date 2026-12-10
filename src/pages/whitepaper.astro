@@ -119,7 +119,15 @@ import SectionHeading from '../components/SectionHeading.astro';
           title="End-to-End Deterministic Pipeline"
           subtitle="From zero-import WebAssembly procedural synthesis to verified runtime playback and Previs conditioning."
         />
-        <div class="rounded-3xl border border-white/12 bg-[#0D1020] p-6 overflow-x-auto">
+        <div class="rounded-3xl border border-white/12 bg-[#0D1020] p-4 sm:p-6 space-y-5 overflow-x-auto">
+          <img
+            src="/diagrams/voyage-deterministic-pipeline.svg"
+            alt="Voyage five-stage deterministic pipeline from zero-import GGC v0 WASM to canonical GLB, Layer A gate, rx ratchet ledger, and T-1058 Previs"
+            width="1120"
+            height="310"
+            class="w-full h-auto rounded-2xl border border-white/10 bg-[#080B16]"
+            loading="eager"
+          />
           <div class="min-w-[740px] grid grid-cols-5 gap-3 items-stretch text-xs font-mono">
             <div class="rounded-xl border border-[#34D399]/40 bg-[#071513] p-4 space-y-1.5">
               <div class="text-[#34D399] font-bold">1. GGC v0 Module</div>
