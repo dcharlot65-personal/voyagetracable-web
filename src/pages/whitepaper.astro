@@ -1,0 +1,287 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+
+<Layout
+  title="Technical Whitepaper (December 2026) | Deterministic Generative Gaming Ecosystem"
+  description="Voyage: Designing a State-of-the-Art Deterministic Generative Gaming Ecosystem by David Charlot (December 2026). Full engineering specification for GGC v0, asset-manifest/0 Layer A gates, rx Ratchet harnesses, T-1058 deterministic Previs, and Equal-Law PQC verification."
+>
+  <article class="pt-28 pb-24 px-6 bg-[#070911] text-[#E2E8F0]">
+    <div class="max-w-5xl mx-auto space-y-14">
+      {/* Header & Interactive Links */}
+      <header class="rounded-3xl border border-[#8B5CF6]/35 bg-[#0D1020] p-6 sm:p-10 space-y-5">
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C4B5FD]">
+          <span>Voyage Tracable Technical Monograph</span>
+          <span>&middot;</span>
+          <span>David Charlot</span>
+          <span>&middot;</span>
+          <span>December 2026</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+          Voyage: Designing a State-of-the-Art Deterministic Generative Gaming Ecosystem
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-3xl">
+          Generative gaming reaches production reliability only when probabilistic synthesis sits outside a strict, content-addressed, replayable engineering boundary. This monograph documents the open wire formats, zero-import WebAssembly sandboxes, declared geometry gates, append-only verification ledgers, and hybrid human-agent parity rules powering Voyage Tracable and PlayDimension.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href="https://playdimension.ai/proof#ggc-conformance"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#34D399] text-[#04120d] font-bold text-sm inline-flex items-center hover:brightness-110 transition-all"
+          >
+            Run Live Browser WASM Proof &rarr;
+          </a>
+          <a
+            href="https://playdimension.ai/forge?ws=ggc"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#93C5FD]/15 border border-[#93C5FD]/50 text-[#93C5FD] font-semibold text-sm inline-flex items-center hover:bg-[#93C5FD]/25 transition-colors"
+          >
+            Open Studio GGC &amp; Previs &rarr;
+          </a>
+          <a
+            href="https://github.com/dcharlot65-voyage"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] px-5 py-2.5 rounded-xl border border-white/20 bg-white/[0.04] text-white font-mono text-xs inline-flex items-center hover:border-[#C4B5FD] transition-colors"
+          >
+            github.com/dcharlot65-voyage &rarr;
+          </a>
+        </div>
+
+        <nav aria-label="Whitepaper Sections" class="pt-4 border-t border-white/10 flex flex-wrap gap-2 text-xs font-mono">
+          <a href="#sec-thesis" class="px-3 py-1.5 rounded-lg bg-[#070911] border border-white/12 text-[#CBD5E1] hover:text-white">01 Thesis &amp; Rules</a>
+          <a href="#sec-arch" class="px-3 py-1.5 rounded-lg bg-[#070911] border border-white/12 text-[#CBD5E1] hover:text-white">02 Architecture Map</a>
+          <a href="#sec-ggc" class="px-3 py-1.5 rounded-lg bg-[#070911] border border-white/12 text-[#CBD5E1] hover:text-white">03 GGC v0 Wire Contract</a>
+          <a href="#sec-gate" class="px-3 py-1.5 rounded-lg bg-[#070911] border border-white/12 text-[#CBD5E1] hover:text-white">04 Layer A Gate &amp; Repair</a>
+          <a href="#sec-ratchet" class="px-3 py-1.5 rounded-lg bg-[#070911] border border-white/12 text-[#CBD5E1] hover:text-white">05 Ratchet &amp; R1-R5</a>
+          <a href="#sec-previs" class="px-3 py-1.5 rounded-lg bg-[#070911] border border-white/12 text-[#CBD5E1] hover:text-white">06 T-1058 Previs</a>
+          <a href="#sec-equallaw" class="px-3 py-1.5 rounded-lg bg-[#070911] border border-white/12 text-[#CBD5E1] hover:text-white">07 Equal-Law &amp; D-093 PQC</a>
+          <a href="#sec-caveats" class="px-3 py-1.5 rounded-lg bg-[#070911] border border-white/12 text-[#CBD5E1] hover:text-white">08 Honest Limits</a>
+        </nav>
+      </header>
+
+      {/* Section 1 & 2: Five Design Rules */}
+      <section id="sec-thesis" class="space-y-6">
+        <SectionHeading
+          label="SECTIONS 01 - 03"
+          title="Thesis &amp; Five Founding Design Rules"
+          subtitle="Probabilistic generation suggests; deterministic contracts decide. Every artifact enters runtime only through inspectable, repeatable gates."
+        />
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-5 space-y-2">
+            <p class="font-mono text-xs text-[#34D399]">Rule 1 &middot; Honest Numbers (D-100 / D-101)</p>
+            <h2 class="font-display font-bold text-lg text-white">No Estimated Claims</h2>
+            <p class="text-[#CBD5E1] leading-relaxed">
+              Every field without real hardware instrumentation remains strictly null (<code class="text-[#34D399]">energy: &#123; joules: null, provenance: &quot;none&quot; &#125;</code>). Simulated scores never impersonate physical telemetry.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-5 space-y-2">
+            <p class="font-mono text-xs text-[#93C5FD]">Rule 2 &middot; Determinism by Construction</p>
+            <h2 class="font-display font-bold text-lg text-white">Zero Host Entropy</h2>
+            <p class="text-[#CBD5E1] leading-relaxed">
+              Generators ship as zero-import WebAssembly 2.0 modules with no wall clock, no random syscalls, no threads, and no relaxed SIMD, reproducing identical SHA-256 outputs across Linux, macOS, and browser engines.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-5 space-y-2">
+            <p class="font-mono text-xs text-[#F5C451]">Rule 3 &middot; Contracts Before Code</p>
+            <h2 class="font-display font-bold text-lg text-white">76 Fixtures Before Runtimes</h2>
+            <p class="text-[#CBD5E1] leading-relaxed">
+              Every binary wire header, manifest reject reason, and part declaration ships with CC0 conformance bytes before host implementations are admitted.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-5 space-y-2">
+            <p class="font-mono text-xs text-[#C4B5FD]">Rule 4 &middot; Generation vs. Authority</p>
+            <h2 class="font-display font-bold text-lg text-white">Two-Log Separation</h2>
+            <p class="text-[#CBD5E1] leading-relaxed">
+              Authoring Edits (checked with optimistic revisions and inverse undo) and 60 Hz deterministic Play logs stay isolated from upstream AI synthesis proposals.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-5 space-y-2 md:col-span-2 lg:col-span-2">
+            <p class="font-mono text-xs text-[#93C5FD]">Rule 5 &middot; Durable Open Exit &amp; Oracle Verification</p>
+            <h2 class="font-display font-bold text-lg text-white">Standards Outlive Any Single Studio Tool</h2>
+            <p class="text-[#CBD5E1] leading-relaxed">
+              Assets bake cleanly to standard binary glTF 2.0 (<code class="text-white">.glb</code>), Previs exports standard <code class="text-[#93C5FD]">YUV4MPEG2</code> + JSONL, and every WASM module is verified against the <code class="text-[#F5C451]">wasmi</code> reference oracle alongside a second browser V8 host.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: End-to-End Architecture Flow Diagram */}
+      <section id="sec-arch" class="space-y-5">
+        <SectionHeading
+          label="SECTIONS 04 - 05"
+          title="End-to-End Deterministic Pipeline"
+          subtitle="From zero-import WebAssembly procedural synthesis to verified runtime playback and Previs conditioning."
+        />
+        <div class="rounded-3xl border border-white/12 bg-[#0D1020] p-6 overflow-x-auto">
+          <div class="min-w-[740px] grid grid-cols-5 gap-3 items-stretch text-xs font-mono">
+            <div class="rounded-xl border border-[#34D399]/40 bg-[#071513] p-4 space-y-1.5">
+              <div class="text-[#34D399] font-bold">1. GGC v0 Module</div>
+              <div class="text-white">Zero-import WASM 2.0</div>
+              <div class="text-[#CBD5E1]">GGRQ &rarr; GGRS + PART + BNDS; 72B address probe across 3 heaps.</div>
+            </div>
+            <div class="rounded-xl border border-[#93C5FD]/40 bg-[#081326] p-4 space-y-1.5">
+              <div class="text-[#93C5FD] font-bold">2. Deterministic Bake</div>
+              <div class="text-white">Canonical GLB + Sidecar</div>
+              <div class="text-[#CBD5E1]">Sorted JSON keys, 4-byte padded BIN chunks, pivot-subtracted vertices, extras.ggc.</div>
+            </div>
+            <div class="rounded-xl border border-[#F5C451]/40 bg-[#1a1407] p-4 space-y-1.5">
+              <div class="text-[#F5C451] font-bold">3. Layer A Gate &amp; Fix</div>
+              <div class="text-white">T-01..T-07 + D-048</div>
+              <div class="text-[#CBD5E1]">Revolute sweep checks, dimensions, joints, bounded assets.set_pivot repair.</div>
+            </div>
+            <div class="rounded-xl border border-[#C4B5FD]/40 bg-[#140d24] p-4 space-y-1.5">
+              <div class="text-[#C4B5FD] font-bold">4. rx Ratchet &amp; Ledger</div>
+              <div class="text-white">Hash-Chained JSONL</div>
+              <div class="text-[#CBD5E1]">R1-R5 promotion, 3-miss saturation, null energy provenance honesty.</div>
+            </div>
+            <div class="rounded-xl border border-white/25 bg-[#090d18] p-4 space-y-1.5">
+              <div class="text-white font-bold">5. T-1058 Previs &amp; Game</div>
+              <div class="text-white">Y4M + Cmono16 + Rapier</div>
+              <div class="text-[#CBD5E1]">Taylor-LUT CPU depth/guide rasterizer and 60 Hz Equal-Law play.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4 & 5: GGC v0 Binary Wire Format */}
+      <section id="sec-ggc" class="space-y-5">
+        <SectionHeading
+          label="SECTIONS 06 - 08"
+          title="GGC v0 Wire Contract &amp; Content Addressing"
+          subtitle="Exact byte layout enforced in browsers, Node workers, and Rust servers without host float-format drift."
+        />
+        <div class="overflow-x-auto rounded-2xl border border-white/12 bg-[#0D1020]">
+          <table class="w-full min-w-[640px] text-left text-xs font-mono">
+            <thead class="bg-[#12172c] text-[#94A3B8] border-b border-white/10 uppercase">
+              <tr>
+                <th class="px-4 py-3">Artifact / Section</th>
+                <th class="px-4 py-3">Magic / Format</th>
+                <th class="px-4 py-3">Invariants &amp; Reject Conditions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.08] text-[#CBD5E1]">
+              <tr>
+                <td class="px-4 py-3 text-white font-semibold">Content Identifier</td>
+                <td class="px-4 py-3 text-[#34D399]">sha256(raw_mod_digest || GGRQ)</td>
+                <td class="px-4 py-3">Worked vector: 0061736d01000000 + request-mixed &rarr; sha256:0e038df1...74ae.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-white font-semibold">GGRQ Request Header</td>
+                <td class="px-4 py-3 text-[#93C5FD]">24B + N * 8B parameter slots</td>
+                <td class="px-4 py-3">Rejects -0.0, NaN/Inf, non-zero upper slot bytes, out-of-range detail, trailing bytes.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-white font-semibold">GGRS Response Mesh</td>
+                <td class="px-4 py-3 text-[#F5C451]">BNDS + POSI + INDX + PRIM [+ PART]</td>
+                <td class="px-4 py-3">8-byte aligned sections, zero-byte padding, vertex budget by detail tier, winding checks.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-white font-semibold">PART Records (40B+)</td>
+                <td class="px-4 py-3 text-[#C4B5FD]">Parent + Pivot[3] + Axis[3] + Name</td>
+                <td class="px-4 py-3">Hierarchical part names matching asset-manifest/0 for articulated simulation and Previs blocking.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Section 6 & 7: Asset Manifest & Layer A Gate */}
+      <section id="sec-gate" class="space-y-5">
+        <SectionHeading
+          label="SECTIONS 09 - 10"
+          title="Asset-Manifest/0, Layer A Gate &amp; Bounded Repair"
+          subtitle="Mechanical verification checks (T-01 to T-07 + D-048) catch structural flaws before humans ever inspect a frame."
+        />
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-5 space-y-3">
+            <h2 class="font-display font-bold text-lg text-white">Seven Layer A Checks</h2>
+            <ul class="space-y-2 text-xs font-mono text-[#CBD5E1]">
+              <li><span class="text-[#34D399]">manifest.valid (T-01):</span> Schema, unit axes, parent DAG, and LOD monotonic distance.</li>
+              <li><span class="text-[#34D399]">parts.separation (T-02):</span> Each declared part maps to distinct primitive ranges without NaN.</li>
+              <li><span class="text-[#34D399]">pivot.sweep (T-05):</span> Revolute parts stay bounded when swept around declared pivot and axis.</li>
+              <li><span class="text-[#34D399]">dims.declared (T-03):</span> Unit node scales and world AABB match bounds within tolerance.</li>
+              <li><span class="text-[#34D399]">hierarchy.joints (T-04):</span> GLTF parent-child graph matches manifest and extras.ggc_joint.</li>
+              <li><span class="text-[#34D399]">collision.coverage (T-07):</span> Hull proxy piece count and surface coverage &ge; 0.98.</li>
+              <li><span class="text-[#34D399]">budget.d048 (D-048):</span> Runtime ceiling &le; 200,000 triangles and &le; 100 draw calls per frame.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-5 space-y-3">
+            <h2 class="font-display font-bold text-lg text-white">Bounded Topological Repairs</h2>
+            <p class="text-[#CBD5E1] leading-relaxed">
+              When <code class="text-[#F5C451]">pivot.sweep</code> fails because vertices sit off-center relative to a rotor or door hinge, <code class="text-[#34D399]">assets.set_pivot</code> shifts the node translation and subtracts the identical local delta from vertex positions, keeping world-space vertex positions mathematically invariant.
+            </p>
+            <p class="text-[#CBD5E1] leading-relaxed">
+              When a composite node conflates independent articulated sub-assemblies, <code class="text-[#93C5FD]">assets.split_part</code> partitions triangles along a coordinate axis without introducing new materials or mutating unaffected geometry.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 8 & 9: Ratchet & Previs */}
+      <section id="sec-ratchet" class="space-y-5">
+        <SectionHeading
+          label="SECTIONS 11 - 12"
+          title="The rx Ratchet Loop &amp; Five-Rung Promotion Ladder"
+          subtitle="Twelve Rust crates unify build digests, candidate evaluation, saturation control, and tamper-evident JSONL accounting."
+        />
+        <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-6 space-y-3 text-sm text-[#CBD5E1]">
+          <p>
+            Candidates enter the <code class="text-[#C4B5FD]">RatchetCheckpointStore</code> across rungs <strong class="text-white">R1</strong> (Static/Manifest), <strong class="text-white">R2</strong> (Address &amp; Repeatability), <strong class="text-white">R3</strong> (Layer A Gate), <strong class="text-white">R4</strong> (Headless Simulation &amp; Previs), and <strong class="text-white">R5</strong> (Human Playtest). Non-improving proposals increment an explicit counter and halt optimization cleanly after three misses (<code class="text-[#F5C451]">saturated: true</code>).
+          </p>
+          <p>
+            Every record links <code class="text-[#34D399]">prev_hash</code> to <code class="text-[#34D399]">sha256(canonical_json(record))</code> and enforces <code class="text-white">energy: &#123; joules: null, provenance: &quot;none&quot; &#125;</code> until physical power rails (RAPL/NVML/IOReport) attach real measurements.
+          </p>
+        </div>
+      </section>
+
+      <section id="sec-previs" class="space-y-5">
+        <SectionHeading
+          label="SECTIONS 13 - 14"
+          title="T-1058 Shot-List-to-Previs &amp; Video Model Conditioning"
+          subtitle="Byte-identical multi-shot rough cuts using a pure-CPU Taylor-LUT software rasterizer with zero libm drift."
+        />
+        <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-6 space-y-3 text-sm text-[#CBD5E1]">
+          <p>
+            A declarative <code class="text-[#93C5FD]">previs-shotlist/0</code> JSON document specifies actors by GGC content ID, camera keyframes (<code class="text-white">hold</code>, <code class="text-white">linear</code>, <code class="text-white">ease</code>), and joint-angle blocking. For every shot, the rasterizer emits:
+          </p>
+          <ul class="grid sm:grid-cols-2 gap-2 font-mono text-xs text-[#E2E8F0]">
+            <li class="p-3 rounded-xl bg-[#070911] border border-white/10">guide.y4m (YUV4MPEG2 C444 flat-shaded color guide)</li>
+            <li class="p-3 rounded-xl bg-[#070911] border border-white/10">depth.y4m (YUV4MPEG2 Cmono16 little-endian millimeter depth)</li>
+            <li class="p-3 rounded-xl bg-[#070911] border border-white/10">pose.jsonl &amp; camera.jsonl (per-frame joint &amp; extrinsics)</li>
+            <li class="p-3 rounded-xl bg-[#070911] border border-white/10">previs-handoff-0.json (downstream video conditioning bundle)</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Section 10 & 11: Equal-Law, PQC & Caveats */}
+      <section id="sec-equallaw" class="space-y-5">
+        <SectionHeading
+          label="SECTIONS 15 - 16"
+          title="Equal-Law Parity, D-093 Post-Quantum Signing &amp; Public Repositories"
+          subtitle="Humans and agents share identical tick budgets and sensory limits; cryptographic manifests transition cleanly to hybrid PQC."
+        />
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-2xl border border-white/12 bg-[#0D1020] p-5 space-y-2">
+            <h2 class="font-display font-bold text-lg text-white">Equal-Law + D-093 Hybrid Signatures</h2>
+            <p class="text-[#CBD5E1] leading-relaxed">
+              Whether piloted by a human gamepad or an MCP / A2A 1.0 agent, actors run inside fixed 60 Hz physics frames with unit-circle input bounds. Registry manifests pair classical <code class="text-[#93C5FD]">Ed25519</code> + <code class="text-[#34D399]">BLAKE3</code> receipts with FIPS 204 <code class="text-[#C4B5FD]">ML-DSA-65</code> hybrid signatures (<code class="text-white">D-093</code>).
+            </p>
+          </div>
+          <div id="sec-caveats" class="rounded-2xl border border-[#F5C451]/35 bg-[#120f08] p-5 space-y-2">
+            <h2 class="font-display font-bold text-lg text-[#F5C451]">Empirical Scope &amp; Honest Limits</h2>
+            <p class="text-[#E2E8F0] leading-relaxed">
+              GGC v0 covers deterministic procedural mesh generators and Layer A declared-geometry verification. Neural stylization passes driven from <code class="text-white">previs-handoff-0.json</code> remain downstream generative consumers and inherit model-specific non-determinism outside the Previs guide contract.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </article>
+</Layout>
