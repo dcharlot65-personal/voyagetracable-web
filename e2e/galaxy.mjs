@@ -39,6 +39,12 @@ try{
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.querySelector('#nightfall').naturalWidth>1200))
   assert.equal(await p.locator('#hero a:not(.down)').count(),0)
   assert.deepEqual(await p.locator('.doors a').evaluateAll(as=>as.map(a=>a.hostname)),['inspiredmile.com','steam.voyagetracable.com','mateosgoes.com'])
+  for (const href of ['https://publishos.ai/','https://library.publishos.ai/','https://create.publishos.ai/dashboard']) {
+    assert.equal(await p.locator('footer a[href="'+href+'"]').count(),1,href)
+  }
+  assert.equal(await p.locator('#mobile-menu a[href="#dossier-publishos"]').count(),1)
+  assert.equal(await p.locator('#ventures > :first-child h2 a[href="https://publishos.ai/"]').count(),1)
+  assert.equal(await p.locator('#dossier-publishos nav a').count(),2)
   assert(await p.evaluate(()=>{
     const im=document.querySelector('#nightfall'),{width,height}=im.getBoundingClientRect()
     const s=Math.max(width/im.naturalWidth,height/im.naturalHeight)
@@ -59,7 +65,17 @@ try{
    await p.waitForTimeout(3000)
    await p.screenshot({path:'doors-'+width+'.jpg',quality:86})
    assert.equal(await p.locator('#tamper-guard-warning').count(),0)
-   assert(await p.evaluate(()=>[...document.querySelectorAll('.doors img')].every(i=>i.naturalWidth>0)))
+   await p.locator('#dossier-publishos').scrollIntoViewIfNeeded()
+   await p.locator('#dossier-publishos img').evaluate(i=>i.decode())
+   if(width===390)await p.screenshot({path:'publish-390.jpg',quality:90})
+   await p.locator('.doors').scrollIntoViewIfNeeded()
+   await p.evaluate(()=>Promise.all([...document.querySelectorAll('.doors img')].map(i=>i.decode())))
+   for(const label of ['Games','Family','Listen','Books','Discover','Featured']){
+     await p.locator('.categories').getByRole('button',{name:label,exact:true}).click()
+     const active=await p.locator('#world-list a:visible').evaluateAll(as=>as.map(a=>a.dataset.category))
+     assert(active.length>0 && (label==='Featured'?active.length===6:active.every(k=>k===label)))
+   }
+   if(width===1440)await p.screenshot({path:'catalog.jpg',quality:90})
   }
   assert.equal(await p.locator('a[href="https://comedy.voyagetracable.com"]').count(),1)
   console.log('Passed',width)
@@ -69,6 +85,11 @@ try{
    const p=await browser.newPage()
    const r=await p.goto(base+'/'+path+'/')
    assert.equal(r.status(),200,path)
+   for(const width of [1024,1280,1400,1440]) {
+     await p.setViewportSize({width,height:900})
+     const n=await p.locator('#main-nav').evaluate(nav=>[nav.scrollWidth,window.innerWidth])
+     assert(n[0]<=n[1]+1,'Navigation overflow '+path+' '+n.join('/'))
+   }
    await p.waitForTimeout(3300)
    assert.equal(await p.locator('#tamper-guard-warning').count(),0,path)
    await p.close()

@@ -15,6 +15,8 @@ const ALLOWED_DOMAINS = new Set([
   // DJC & Voyage Tracable ecosystem
   'davidjcharlot.com', 'www.davidjcharlot.com',
   'atelier.davidjcharlot.com',
+  'voxelcamp.io', 'games.askdavidc.ai',
+  'publishos.ai', 'library.publishos.ai', 'create.publishos.ai',
   'davidjpublishing.com', 'www.davidjpublishing.com',
   'voyagetracable.com', 'www.voyagetracable.com',
   'steam.voyagetracable.com', 'gin.voyagetracable.com', 'comedy.voyagetracable.com',
