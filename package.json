@@ -7,8 +7,10 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node e2e/galaxy.mjs"
   },
+  "devDependencies": { "playwright": "1.61.1" },
   "dependencies": {
     "@mlc-ai/web-llm": "^0.2.80",
     "@tailwindcss/vite": "^4.1.18",

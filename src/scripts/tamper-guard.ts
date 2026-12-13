@@ -17,7 +17,7 @@ const ALLOWED_DOMAINS = new Set([
   'atelier.davidjcharlot.com',
   'davidjpublishing.com', 'www.davidjpublishing.com',
   'voyagetracable.com', 'www.voyagetracable.com',
-  'steam.voyagetracable.com',
+  'steam.voyagetracable.com', 'gin.voyagetracable.com', 'comedy.voyagetracable.com',
   'manna.science', 'www.manna.science',
   'buna.science', 'www.buna.science',
   'vino.science', 'www.vino.science',

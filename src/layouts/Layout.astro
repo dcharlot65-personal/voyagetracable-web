@@ -11,7 +11,11 @@ const { title = 'Where Ideas Become Worlds', description = "Voyage Tracable, LLC
 
 const isHome = Astro.url.pathname === '/';
 
-const navLinks = [
+const navLinks = isHome ? [
+  {label:'Discover',href:'#ventures'},
+  {label:'About us',href:'#about'},
+  {label:'Behind the scenes',href:'#open-source'},
+] : [
   { label: 'Ventures', href: isHome ? '#ventures' : '/#ventures' },
   { label: 'Whitepaper', href: '/whitepaper' },
   { label: 'Open Source', href: isHome ? '#open-source' : '/#open-source' },
@@ -38,8 +42,8 @@ const ventures = [
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <style is:inline>@layer theme, base, components, utilities; @import url("/scrollcraft/scrollcraft.css") layer(components);</style>
-    <script src="/scrollcraft/scrollcraft.js" defer></script>
+    {!isHome && <style is:inline>@layer theme, base, components, utilities; @import url("/scrollcraft/scrollcraft.css") layer(components);</style>}
+    {!isHome && <script is:inline src="/scrollcraft/scrollcraft.js" defer></script>}
     <link rel="dns-prefetch" href="https://huggingface.co" />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
     <title>{title} | Voyage Tracable</title>
@@ -123,8 +127,25 @@ const ventures = [
         "https://vino.science"
       ]
     })} />
+    <style is:global>
+      [data-home] #main-nav:not(.scrolled){background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+      [data-home] #main-nav nav{max-width:none;padding:clamp(16px,2vw,30px) clamp(18px,3.5vw,68px);text-shadow:0 2px 16px #0009}
+      [data-home] #main-nav.scrolled nav{padding-block:10px}
+      [data-home] #main-nav nav>ul,[data-home] #main-nav nav>a>span:first-child,[data-home] .grid-bg,[data-home] .scroll-progress,[data-home].noise-overlay:after{display:none}
+      [data-home] #main-nav nav>a{font-size:24px;letter-spacing:-.03em}
+      [data-home] #main-nav nav>a:before{content:'';width:30px;height:32px;background:center/contain no-repeat url('/favicon.svg')}
+      [data-home] #main-nav nav>a span{font-size:clamp(18px,1.4vw,24px)}
+      [data-home] #mobile-menu-btn{display:flex;justify-content:center;align-items:center;background:#0713264d;border-radius:50%;border:1px solid #fff5;cursor:pointer}
+      [data-home] #mobile-menu:not(.hidden){display:block}
+      [data-home] #mobile-menu{position:absolute;right:3.5vw;max-height:calc(100dvh - 112px);overflow:auto;overscroll-behavior:contain;width:min(92vw,370px);border:1px solid #fff2;border-radius:20px;background:#071326f5}
+      [data-home] .ai-fab:not(.open){background:#0713267d;color:white;box-shadow:none;width:46px;height:46px;border:1px solid #fff5}
+      [data-home] .ai-music-btn{color:white;background:#0713267d;border-color:#fff5}
+      [data-home] .ai-music-btn.active{color:#ffe4b1}
+      [data-home] .ai-assistant{right:clamp(18px,3vw,58px);bottom:max(env(safe-area-inset-bottom),24px)}
+      [data-home] .ai-fab-ring{display:none}
+    </style>
   </head>
-  <body class="min-h-screen flex flex-col noise-overlay overflow-x-clip">
+  <body data-home={isHome ? "true" : undefined} class="min-h-screen flex flex-col noise-overlay overflow-x-clip">
     <!-- Grid background pattern -->
     <div class="grid-bg"></div>
 
@@ -205,7 +226,7 @@ const ventures = [
       </nav>
 
       <!-- Mobile Navigation -->
-      <div id="mobile-menu" class="hidden lg:hidden bg-brand-dark/95 backdrop-blur-xl border-t border-white/5">
+      <div id="mobile-menu" data-lenis-prevent class="hidden lg:hidden bg-brand-dark/95 backdrop-blur-xl border-t border-white/5">
         <ul class="px-6 py-5 space-y-1">
           {navLinks.map((link) => (
             <li>
@@ -248,7 +269,7 @@ const ventures = [
               Voyage Tracable
             </p>
             <p class="text-brand-gray text-sm leading-relaxed mb-4">
-              Independent game studios, custom simulation engines, family STEAM adventures, and original publishing.
+              Games, books and adventures for curious people.
             </p>
             <p class="text-brand-gray text-sm">Sarasota, FL</p>
           </div>
@@ -307,7 +328,7 @@ const ventures = [
             <ul class="space-y-0">
               <li>
                 <a href="/whitepaper" class="min-h-[44px] inline-flex items-center text-sm text-brand-gray hover:text-accent-light transition-colors">
-                  Technical Monograph (Dec 2026)
+                  How we make games
                 </a>
               </li>
               <li>
@@ -453,6 +474,12 @@ const ventures = [
       const iconOpen = document.getElementById('menu-icon-open');
       const iconClose = document.getElementById('menu-icon-close');
 
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape' && menuBtn?.getAttribute('aria-expanded')==='true'){
+          menuBtn.click()
+          menuBtn.focus()
+        }
+      })
       menuBtn?.addEventListener('click', () => {
         const isOpen = !mobileMenu?.classList.contains('hidden');
         mobileMenu?.classList.toggle('hidden');
@@ -460,7 +487,7 @@ const ventures = [
         iconClose?.classList.toggle('hidden');
         menuBtn.setAttribute('aria-expanded', String(!isOpen));
 
-        if (!isOpen) {
+        if (!isOpen && !prefersReducedMotion) {
           gsap.from('.mobile-nav-link', {
             x: -20,
             opacity: 0,
