@@ -1,0 +1,365 @@
+{
+  "version": 2,
+  "template": "sky-course",
+  "look": "anime",
+  "cadence": 12,
+  "shader": {
+    "inkWeight": 1.2,
+    "halftoneScale": 1,
+    "printOffset": 0.8,
+    "celBands": 4,
+    "speedLines": 0.65
+  },
+  "entities": [
+    {
+      "id": "Dawn-rider",
+      "kind": "hero",
+      "name": "Dawn rider",
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#14b8a6",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "player",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "First-light",
+      "kind": "coin",
+      "name": "First light",
+      "position": [
+        0,
+        0,
+        5
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ffd166",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "collectible",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Solar-flare",
+      "kind": "crystal",
+      "name": "Solar flare",
+      "position": [
+        -2.5,
+        0,
+        4
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ffd166",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "collectible",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Cinder",
+      "kind": "pillar",
+      "name": "Cinder",
+      "position": [
+        1.9,
+        0,
+        4
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#94a3b8",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "none",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Cloud-ramp",
+      "kind": "ramp",
+      "name": "Cloud ramp",
+      "position": [
+        0,
+        0,
+        3
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#f59e0b",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "none",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Reef",
+      "kind": "block",
+      "name": "Reef",
+      "position": [
+        0,
+        0,
+        2
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#e7c697",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "none",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Sun-gate",
+      "kind": "portal",
+      "name": "Sun gate",
+      "position": [
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#56e2ff",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "portal_warp",
+      "behaviorSpeed": 1,
+      "portalPairId": "Moon-gate"
+    },
+    {
+      "id": "Outer-light",
+      "kind": "coin",
+      "name": "Outer light",
+      "position": [
+        2.5,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ffd166",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "collectible",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Moon-gate",
+      "kind": "portal",
+      "name": "Moon gate",
+      "position": [
+        -1,
+        0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#56e2ff",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "portal_warp",
+      "behaviorSpeed": 1,
+      "portalPairId": "Sun-gate"
+    },
+    {
+      "id": "Sky-spark",
+      "kind": "coin",
+      "name": "Sky spark",
+      "position": [
+        -1,
+        0,
+        -2
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ffd166",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "collectible",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Dusk",
+      "kind": "pillar",
+      "name": "Dusk",
+      "position": [
+        1.4,
+        0,
+        -3
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#94a3b8",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "none",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Last-light",
+      "kind": "crystal",
+      "name": "Last light",
+      "position": [
+        -1,
+        0,
+        -4
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ffd166",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "collectible",
+      "behaviorSpeed": 1
+    },
+    {
+      "id": "Nightfall",
+      "kind": "goal",
+      "name": "Nightfall",
+      "position": [
+        -1,
+        0,
+        -6
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ffd166",
+      "visible": true,
+      "emissive": 0.12,
+      "roughness": 0.6,
+      "behavior": "goal_beacon",
+      "behaviorSpeed": 1
+    }
+  ],
+  "relay": {
+    "title": "Sunwake",
+    "layout": "spread",
+    "mode": 1,
+    "target": 4,
+    "tuning": {
+      "moveSpeed": 10,
+      "jumpImpulse": 12
+    }
+  }
+}

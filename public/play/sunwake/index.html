@@ -1,0 +1,512 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Sunwake · Forge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1121;color:#eef5ff;font:14px/1.45 system-ui,sans-serif;color-scheme:dark}
+main{margin:auto;max-width:1430px;padding:22px}header,.bar,.run,.tools,.tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:17px}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.045em;line-height:1.2;overflow-wrap:anywhere}
+small,.label{font:600 11px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:#69edda}
+h2{font-size:17px;letter-spacing:-.025em}label{display:flex;align-items:center;gap:7px;color:#b7c3d8}
+button,input,select,a{border:1px solid #4b5877;padding:9px 13px;color:#eff7ff;background:#18233b;border-radius:8px;font:600 13px system-ui;min-height:40px;max-width:100%}
+button,a,select,summary{cursor:pointer}button:hover,a:hover{border-color:#88f3dd;color:#88f3dd}a{text-decoration:none;display:inline-flex;align-items:center}
+button.primary{background:#70f4cd;color:#041e20;border-color:transparent}button.primary:hover{background:#b6ffe6;color:#06211f}
+button:disabled,a[aria-disabled=true]{opacity:.45;pointer-events:none}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #fbd999}
+input[type=checkbox]{accent-color:#77f7d4;width:17px;margin:0;min-height:20px}input[type=text]{width:230px}
+.bar{border-block:1px solid #263450;padding:12px 0;margin-bottom:16px}.spacer{flex:1}.grid{display:grid;grid-template-columns:0.85fr 1.6fr;gap:16px}
+.panel{border:1px solid #303c59;border-radius:15px;overflow:hidden;background:#101b31;min-width:0}
+.panel .run{padding:12px 15px;justify-content:space-between}.panel small{color:#b4c2dc}
+canvas{display:block;width:100%;background:#0c152b}#course{aspect-ratio:2;touch-action:none}#map{aspect-ratio:1.78}
+.tags{gap:7px;margin:16px 0}.tags span{color:#bfd1eb;border:1px solid #344569;border-radius:6px;padding:5px 10px;font:12px ui-monospace,monospace}
+#meter{font:600 13px ui-monospace,monospace;color:#a6f7e4}
+#result{color:#aaf4e1}#status{color:#ffd28d;max-width:100%;overflow-wrap:anywhere}
+#play{min-width:105px}#left,#right{width:60px;touch-action:none;user-select:none;font-size:17px}
+#left.on,#right.on{background:#306b6a}.hint{color:#acbdd4;font-size:13px;margin:6px 0}
+.pad{padding:10px 15px}.bottom{border-top:1px solid #2c3b5a;margin-top:15px;padding-top:15px}
+details{margin:12px 0}summary{font-weight:600;color:#c5e6ff;padding:5px 0}
+.entry{display:grid;grid-template-columns:32px 1.2fr 1fr 1fr;gap:8px;border-top:1px solid #293854;padding:8px 0;font-size:13px;color:#d3ddf0;overflow-wrap:anywhere}.entry b{font-weight:500;color:#8ff4e0}.entry i{color:#ffc881;font-style:normal}
+#traces{padding:13px 16px;margin:15px 0;background:linear-gradient(105deg,#10293a,#161d36);border-radius:13px;border:1px solid #31506a}
+#traces .tools{margin-top:10px}
+#trace-msg{font-weight:600;overflow-wrap:anywhere}
+#trace-strip{display:flex;gap:1px;height:15px;margin:10px 0}
+#trace-strip[hidden]{display:none}
+#trace-strip i{flex:1;background:#6adec3;border-radius:2px}
+#trace-strip .different{background:#ff9f75}#trace-strip .gap{background:#556278}
+#changes{max-height:230px;overflow:auto}
+#note{flex:1;width:240px;min-width:150px}#ghostfile{display:none}#ghostmsg{overflow-wrap:anywhere}
+@media(max-width:820px){main{padding:13px}.grid{grid-template-columns:1fr}.ride{grid-row:1}#map{aspect-ratio:2.4}.bar label{width:100%;justify-content:space-between}.bar input,.bar select{max-width:72%}.panel .run{padding:9px;gap:7px}.panel .run span{font-size:11px}#meter{font-size:11px}.entry{grid-template-columns:22px 1fr 1fr} .entry>:last-child{grid-column:2/-1}.bar{gap:8px}.tools>*{flex-grow:1;justify-content:center}#left,#right{min-height:44px}#left,#right{width:48px}#play{min-width:88px}.run .keys{display:none}button,a{min-height:44px;padding:8px 10px}#course{aspect-ratio:1.42}}
+</style></head>
+<body>
+<main>
+<header><div><small>PlayDimension &nbsp; / &nbsp; Forge</small><h1 id="game-title">Sunwake</h1></div><span id="revision" class="label">Source · a3ca2d8641</span></header>
+<div class="bar">
+<label>Title <input id="title" type="text" spellcheck="false"></label>
+<label>Movement <select id="mode"><option value="0">Skateboard</option><option value="1">BMX</option><option value="4">Snowboard</option></select></label>
+<label>Layout <select id="layout"><option value="spread">Spread in scene order</option><option value="direct">Keep positions in bounds</option></select></label>
+<label>Gem goal <input id="target" style="width:72px" type="number" min="0" max="32" step="1"></label>
+<button id="undo" disabled="">Undo</button><button id="redo" disabled="">Redo</button></div>
+<div class="grid">
+<section class="panel"><div class="run"><h2>Forge original</h2><small id="objects">13 objects</small></div><canvas id="map" width="650" height="370" aria-label="Source plan with numbered objects"></canvas>
+<div class="pad"><p class="hint">Top view · Gold rings link portal pairs. Gray marks stay in the source file. Numbers follow scene order.</p>
+<p id="status" role="status">The original stays intact. Ride heights, scale and rotations follow the track. Custom scripts and goals stay in Forge.</p></div></section>
+<section class="panel ride"><div class="run"><h2>Practice ride</h2><span id="meter">0 / 134 m · 0.00 s · 0 / 4 gems</span></div>
+<div id="mission" style="padding:8px 15px;background:#203456;color:#ffe9aa;font-weight:600">Collect 4 of 5 gems before the finish. Steer into gold rings to warp.</div>
+<canvas id="course" width="1100" height="550" aria-label="Steer through the warp rings. Use arrows, drag or a controller."></canvas>
+<div class="run"><button id="play" class="primary">Start ride</button><span id="result" aria-live="polite">Ready</span><span class="spacer"></span><small class="keys">A / D or drag</small><button id="left" aria-label="Left">←</button><button id="right" aria-label="Right">→</button></div></section>
+</div>
+<div id="tags" class="tags"></div>
+<details><summary>Inspect every object and position</summary><div id="changes"></div></details>
+<p class="hint">Ride the center of a gold ring to reach its partner. Collect mint gems, follow rails for speed and avoid the coral blocks. The practice ride uses simplified lane physics. Overture adds its own scenery and obstacles. Both runs are unranked.</p>
+<section id="traces" aria-label="Local ride comparison">
+<div class="tools"><small>Ride comparison · 60 ticks/s</small><span class="spacer"></span><a href="https://gin.voyagetracable.com/lab" target="_blank" rel="noopener noreferrer">GIN Media Lab ↗</a></div>
+<p id="trace-msg" role="status">Finish a ride to set your reference. Ride again to compare.</p>
+<div id="trace-strip" aria-hidden="true" hidden=""></div>
+<p class="hint" id="trace-stats"></p>
+<div class="tools">
+<button id="save-reference" disabled="">Save reference JSON</button><button id="save-latest" disabled="">Save comparison JSON</button>
+<button id="pin-latest" disabled="">Use latest as reference</button><button id="clear-traces" disabled="">Clear rides</button>
+</div>
+<p class="hint">Choose both files together in Media Lab. Only timing summaries and state hashes leave this tab when you save. No title, scene, notes or controls are included. Samples are a quarter second apart, so changes between them may go unseen.</p>
+</section>
+<div class="bottom">
+<label><input id="ack" type="checkbox">I reviewed the substitutions and omissions. Share this preview.</label>
+<div class="tools" style="margin-top:12px"><button id="share" class="primary">Save playable HTML</button><button id="copy">Copy Overture link</button><a id="ride" target="_blank" rel="noopener noreferrer" aria-disabled="false">Open Overture ↗</a><button id="source">Save original JSON</button></div>
+<p class="hint">Open this HTML or its JSON in Forge to edit the built-in objects, visuals and course settings. Review embedded project metadata before sharing. Model files stay separate. The Overture link carries projected features only.</p>
+<p id="notice" role="status"></p>
+</div>
+<details><summary>Race a ghost &amp; suggest an edit</summary>
+<p class="hint">Finish a ride, then send the run file back with a suggested change. Ghosts replay only against the exact same source and preview settings.</p>
+<div class="tools"><input id="note" maxlength="180" placeholder="Suggest one change" aria-label="Suggested change" spellcheck="false"><button id="export" disabled="">Save run</button><button id="import">Load ghost</button><input id="ghostfile" type="file" accept=".json"></div><p id="ghostmsg" role="status"></p></details>
+</main>
+<script id="payload" type="application/json">{"scene":{"version":2,"template":"sky-course","look":"anime","cadence":12,"shader":{"inkWeight":1.2,"halftoneScale":1,"printOffset":0.8,"celBands":4,"speedLines":0.65},"entities":[{"id":"Dawn-rider","kind":"hero","name":"Dawn rider","position":[0,0,6],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#14b8a6","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"player","behaviorSpeed":1},{"id":"First-light","kind":"coin","name":"First light","position":[0,0,5],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#ffd166","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"collectible","behaviorSpeed":1},{"id":"Solar-flare","kind":"crystal","name":"Solar flare","position":[-2.5,0,4],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#ffd166","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"collectible","behaviorSpeed":1},{"id":"Cinder","kind":"pillar","name":"Cinder","position":[1.9,0,4],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#94a3b8","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"none","behaviorSpeed":1},{"id":"Cloud-ramp","kind":"ramp","name":"Cloud ramp","position":[0,0,3],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#f59e0b","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"none","behaviorSpeed":1},{"id":"Reef","kind":"block","name":"Reef","position":[0,0,2],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#e7c697","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"none","behaviorSpeed":1},{"id":"Sun-gate","kind":"portal","name":"Sun gate","position":[0,0,1],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#56e2ff","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"portal_warp","behaviorSpeed":1,"portalPairId":"Moon-gate"},{"id":"Outer-light","kind":"coin","name":"Outer light","position":[2.5,0,0],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#ffd166","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"collectible","behaviorSpeed":1},{"id":"Moon-gate","kind":"portal","name":"Moon gate","position":[-1,0,-1],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#56e2ff","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"portal_warp","behaviorSpeed":1,"portalPairId":"Sun-gate"},{"id":"Sky-spark","kind":"coin","name":"Sky spark","position":[-1,0,-2],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#ffd166","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"collectible","behaviorSpeed":1},{"id":"Dusk","kind":"pillar","name":"Dusk","position":[1.4,0,-3],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#94a3b8","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"none","behaviorSpeed":1},{"id":"Last-light","kind":"crystal","name":"Last light","position":[-1,0,-4],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#ffd166","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"collectible","behaviorSpeed":1},{"id":"Nightfall","kind":"goal","name":"Nightfall","position":[-1,0,-6],"scale":[1,1,1],"rotationDeg":[0,0,0],"color":"#ffd166","visible":true,"emissive":0.12,"roughness":0.6,"behavior":"goal_beacon","behaviorSpeed":1}]},"hash":"a3ca2d8641587d69d960846fbd9faa77315ca5d819798451fbd0115b7934bc87","options":{"title":"Sunwake","layout":"spread","mode":1,"target":4,"tuning":{"moveSpeed":10,"jumpImpulse":12}},"routes":{"spread":{"0":{"stage":{"v":2,"title":"Sunwake","movementIndex":0,"tempoScale":0.96,"gravityScale":1.1,"features":[{"kind":"orb","laneX":0,"z":-16},{"kind":"orb","laneX":-2.5,"z":-26},{"kind":"pillar","laneX":1.9,"z":-36},{"kind":"kicker","laneX":0,"z":-46},{"kind":"pillar","laneX":0,"z":-56},{"kind":"portal","laneX":0,"z":-66,"pair":7},{"kind":"orb","laneX":2.5,"z":-76},{"kind":"portal","laneX":-1,"z":-86,"pair":5},{"kind":"orb","laneX":-1,"z":-96},{"kind":"pillar","laneX":1.4,"z":-106},{"kind":"orb","laneX":-1,"z":-116}]},"decisions":[{"index":0,"original":"hero","moved":false,"renamed":false,"reason":"Source only"},{"index":1,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":0},{"index":2,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":1},{"index":3,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":2},{"index":4,"original":"ramp","moved":true,"renamed":true,"reason":"Launch ramp","feature":3},{"index":5,"original":"block","moved":true,"renamed":true,"reason":"Movable obstacle","feature":4},{"index":6,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #9","feature":5},{"index":7,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":6},{"index":8,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #7","feature":7},{"index":9,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":8},{"index":10,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":9},{"index":11,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":10},{"index":12,"original":"goal","moved":false,"renamed":false,"reason":"Source only"}],"errors":[]},"1":{"stage":{"v":2,"title":"Sunwake","movementIndex":1,"tempoScale":0.96,"gravityScale":1.1,"features":[{"kind":"orb","laneX":0,"z":-16},{"kind":"orb","laneX":-2.5,"z":-26},{"kind":"pillar","laneX":1.9,"z":-36},{"kind":"kicker","laneX":0,"z":-46},{"kind":"pillar","laneX":0,"z":-56},{"kind":"portal","laneX":0,"z":-66,"pair":7},{"kind":"orb","laneX":2.5,"z":-76},{"kind":"portal","laneX":-1,"z":-86,"pair":5},{"kind":"orb","laneX":-1,"z":-96},{"kind":"pillar","laneX":1.4,"z":-106},{"kind":"orb","laneX":-1,"z":-116}]},"decisions":[{"index":0,"original":"hero","moved":false,"renamed":false,"reason":"Source only"},{"index":1,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":0},{"index":2,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":1},{"index":3,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":2},{"index":4,"original":"ramp","moved":true,"renamed":true,"reason":"Launch ramp","feature":3},{"index":5,"original":"block","moved":true,"renamed":true,"reason":"Movable obstacle","feature":4},{"index":6,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #9","feature":5},{"index":7,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":6},{"index":8,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #7","feature":7},{"index":9,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":8},{"index":10,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":9},{"index":11,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":10},{"index":12,"original":"goal","moved":false,"renamed":false,"reason":"Source only"}],"errors":[]},"4":{"stage":{"v":2,"title":"Sunwake","movementIndex":4,"tempoScale":0.96,"gravityScale":1.1,"features":[{"kind":"orb","laneX":0,"z":-16},{"kind":"orb","laneX":-2.5,"z":-26},{"kind":"pillar","laneX":1.9,"z":-36},{"kind":"kicker","laneX":0,"z":-46},{"kind":"pillar","laneX":0,"z":-56},{"kind":"portal","laneX":0,"z":-66,"pair":7},{"kind":"orb","laneX":2.5,"z":-76},{"kind":"portal","laneX":-1,"z":-86,"pair":5},{"kind":"orb","laneX":-1,"z":-96},{"kind":"pillar","laneX":1.4,"z":-106},{"kind":"orb","laneX":-1,"z":-116}]},"decisions":[{"index":0,"original":"hero","moved":false,"renamed":false,"reason":"Source only"},{"index":1,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":0},{"index":2,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":1},{"index":3,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":2},{"index":4,"original":"ramp","moved":true,"renamed":true,"reason":"Launch ramp","feature":3},{"index":5,"original":"block","moved":true,"renamed":true,"reason":"Movable obstacle","feature":4},{"index":6,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #9","feature":5},{"index":7,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":6},{"index":8,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #7","feature":7},{"index":9,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":8},{"index":10,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":9},{"index":11,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":10},{"index":12,"original":"goal","moved":false,"renamed":false,"reason":"Source only"}],"errors":[]}},"direct":{"0":{"stage":{"v":2,"title":"Sunwake","movementIndex":0,"tempoScale":0.96,"gravityScale":1.1,"features":[{"kind":"orb","laneX":0,"z":-10},{"kind":"orb","laneX":-2.5,"z":-10},{"kind":"pillar","laneX":1.9,"z":-10},{"kind":"kicker","laneX":0,"z":-10},{"kind":"pillar","laneX":0,"z":-10},{"kind":"portal","laneX":0,"z":-10,"pair":7},{"kind":"orb","laneX":2.5,"z":-10},{"kind":"portal","laneX":-1,"z":-10,"pair":5},{"kind":"orb","laneX":-1,"z":-10},{"kind":"pillar","laneX":1.4,"z":-10},{"kind":"orb","laneX":-1,"z":-10}]},"decisions":[{"index":0,"original":"hero","moved":false,"renamed":false,"reason":"Source only"},{"index":1,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":0},{"index":2,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":1},{"index":3,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":2},{"index":4,"original":"ramp","moved":true,"renamed":true,"reason":"Launch ramp","feature":3},{"index":5,"original":"block","moved":true,"renamed":true,"reason":"Movable obstacle","feature":4},{"index":6,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #9","feature":5},{"index":7,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":6},{"index":8,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #7","feature":7},{"index":9,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":8},{"index":10,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":9},{"index":11,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":10},{"index":12,"original":"goal","moved":false,"renamed":false,"reason":"Source only"}],"errors":["Space the warp rings at least 3 m apart.","Features overlap. Spread the course or adjust their positions in Forge."]},"1":{"stage":{"v":2,"title":"Sunwake","movementIndex":1,"tempoScale":0.96,"gravityScale":1.1,"features":[{"kind":"orb","laneX":0,"z":-10},{"kind":"orb","laneX":-2.5,"z":-10},{"kind":"pillar","laneX":1.9,"z":-10},{"kind":"kicker","laneX":0,"z":-10},{"kind":"pillar","laneX":0,"z":-10},{"kind":"portal","laneX":0,"z":-10,"pair":7},{"kind":"orb","laneX":2.5,"z":-10},{"kind":"portal","laneX":-1,"z":-10,"pair":5},{"kind":"orb","laneX":-1,"z":-10},{"kind":"pillar","laneX":1.4,"z":-10},{"kind":"orb","laneX":-1,"z":-10}]},"decisions":[{"index":0,"original":"hero","moved":false,"renamed":false,"reason":"Source only"},{"index":1,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":0},{"index":2,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":1},{"index":3,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":2},{"index":4,"original":"ramp","moved":true,"renamed":true,"reason":"Launch ramp","feature":3},{"index":5,"original":"block","moved":true,"renamed":true,"reason":"Movable obstacle","feature":4},{"index":6,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #9","feature":5},{"index":7,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":6},{"index":8,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #7","feature":7},{"index":9,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":8},{"index":10,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":9},{"index":11,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":10},{"index":12,"original":"goal","moved":false,"renamed":false,"reason":"Source only"}],"errors":["Space the warp rings at least 3 m apart.","Features overlap. Spread the course or adjust their positions in Forge."]},"4":{"stage":{"v":2,"title":"Sunwake","movementIndex":4,"tempoScale":0.96,"gravityScale":1.1,"features":[{"kind":"orb","laneX":0,"z":-10},{"kind":"orb","laneX":-2.5,"z":-10},{"kind":"pillar","laneX":1.9,"z":-10},{"kind":"kicker","laneX":0,"z":-10},{"kind":"pillar","laneX":0,"z":-10},{"kind":"portal","laneX":0,"z":-10,"pair":7},{"kind":"orb","laneX":2.5,"z":-10},{"kind":"portal","laneX":-1,"z":-10,"pair":5},{"kind":"orb","laneX":-1,"z":-10},{"kind":"pillar","laneX":1.4,"z":-10},{"kind":"orb","laneX":-1,"z":-10}]},"decisions":[{"index":0,"original":"hero","moved":false,"renamed":false,"reason":"Source only"},{"index":1,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":0},{"index":2,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":1},{"index":3,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":2},{"index":4,"original":"ramp","moved":true,"renamed":true,"reason":"Launch ramp","feature":3},{"index":5,"original":"block","moved":true,"renamed":true,"reason":"Movable obstacle","feature":4},{"index":6,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #9","feature":5},{"index":7,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":6},{"index":8,"original":"portal","moved":true,"renamed":false,"reason":"Warp to #7","feature":7},{"index":9,"original":"coin","moved":true,"renamed":true,"reason":"Collectible","feature":8},{"index":10,"original":"pillar","moved":true,"renamed":false,"reason":"Movable obstacle","feature":9},{"index":11,"original":"crystal","moved":true,"renamed":true,"reason":"Collectible","feature":10},{"index":12,"original":"goal","moved":false,"renamed":false,"reason":"Source only"}],"errors":["Space the warp rings at least 3 m apart.","Features overlap. Spread the course or adjust their positions in Forge."]}}}}</script>
+<script type="module">
+/** Local timing and deterministic replay probes. No listeners, persistence or uploads. */
+const LIMIT=8192
+const MAX_CHECKPOINTS=256
+
+function samples(){
+ const values=new Float64Array(LIMIT)
+ let count=0,cursor=0
+ return {
+  push(value){
+   values[cursor]=value
+   cursor=(cursor+1)%LIMIT
+   if(count<LIMIT)count++
+  },
+  stats(){
+   if(count===0)return {count:0,p50Ms:null,p95Ms:null,maxMs:null}
+   const ordered=values.slice(0,count).sort()
+   const percentile=p=>Number(ordered[Math.ceil(count*p/100)-1].toFixed(2))
+   return {count,p50Ms:percentile(50),p95Ms:percentile(95),maxMs:percentile(100)}
+  }
+ }
+}
+
+export function createTrace({now=()=>performance.now()}={}){
+ if(typeof now!=='function')throw new TypeError('Expected a monotonic clock')
+ const frames=samples(),input=samples(),queued=new Float64Array(LIMIT)
+ const points=[]
+ let last=null,baseline=null,pending=0,queueHead=0,waiting=0
+ function clock(){
+  const time=now()
+  if(!Number.isFinite(time)||time<0||(last!==null&&time<last))throw new RangeError('Clock must be monotonic in milliseconds')
+  last=time
+  return time
+ }
+ function pause(){
+  baseline=null
+  pending=0
+  queueHead=0
+ }
+ async function checkpoint(tick,state){
+  if(!Number.isSafeInteger(tick)||tick<0||tick<=(points.at(-1)?.tick??-1))throw new RangeError('Checkpoint ticks must be increasing nonnegative integers')
+  if(points.length>=MAX_CHECKPOINTS)throw new RangeError('Checkpoint limit reached')
+  if(typeof state!=='string')throw new TypeError('Expected a canonical state string')
+  const bytes=new TextEncoder().encode(state)
+  const point={tick,sha256:null}
+  // Reserve the tick first. Digest completion order may differ from simulation order.
+  points.push(point)
+  waiting++
+  try{
+   const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes)
+   point.sha256=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')
+   return point.sha256
+  }catch(error){
+   points.splice(points.indexOf(point),1)
+   throw error
+  }finally{
+   waiting--
+  }
+ }
+ function summary(){
+  if(waiting)throw new Error('Await pending checkpoints before exporting')
+  return {schema:'gin.trace.v1',frames:frames.stats(),input:input.stats(),checkpoints:points.map(p=>({...p}))}
+ }
+ return {
+  input(){
+   const time=clock()
+   queued[queueHead]=time
+   queueHead=(queueHead+1)%LIMIT
+   if(pending<LIMIT)pending++
+  },
+  frame(){
+   const time=clock()
+   if(baseline!==null)frames.push(time-baseline)
+   baseline=time
+   for(let i=pending;i>0;i--)input.push(time-queued[(queueHead-i+LIMIT)%LIMIT])
+   pending=0
+  },
+  pause,
+  checkpoint,
+  summary,
+  download(){
+   const blob=new Blob([JSON.stringify(summary())],{type:'application/json'})
+   const anchor=document.createElement('a')
+   const url=URL.createObjectURL(blob)
+   try{
+    anchor.href=url
+    anchor.download='gin-trace.json'
+    anchor.click()
+   }finally{
+    setTimeout(()=>URL.revokeObjectURL(url),1000)
+   }
+  }
+ }
+}
+
+
+const $=id=>document.getElementById(id),say=(id,value)=>$(id).textContent=value
+const data=JSON.parse($('payload').textContent),original=data.scene.entities,canvas=$('course'),ctx=canvas.getContext('2d')
+const past=[],future=[],modes=[0,1,4],keys=new Set()
+let raf=0;let opts=data.options,review,features,end,game,record=[],best=null,ghost=null,running=false,tickAt=0,acc=0,ready=false,drag=null
+const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
+function newRun(){return {x:0,d:0,t:0,gems:0,air:0,boost:0,slow:0,warps:0}}
+function advance(state,axis){
+ const was=state.d
+ const speed=({0:13,1:15,4:16})[opts.mode]*review.stage.tempoScale
+ state.t++;state.x=clamp(state.x+axis*0.1,-3.15,3.15)
+ state.d+=speed*(state.slow>0?.42:state.boost>0?1.55:1)/60
+ state.boost--;state.slow--;state.air--
+ for(const f of features){
+  if(was>=-f.z||state.d< -f.z||Math.abs(f.laneX-state.x)>(f.kind==='portal'?1.15:.88))continue
+  if(f.kind==='portal'){
+   const to=features[f.pair];state.d=-to.z+1.4;state.x=to.laneX;state.warps++;break
+  }
+  if(f.kind==='orb')state.gems++
+  if(f.kind==='kicker')state.air=Math.round(48/review.stage.gravityScale)
+  if(f.kind==='pillar'&&state.air<=0)state.slow=42
+  if(f.kind==='rail')state.boost=42
+ }
+}
+// Each attempt owns its own digest promises. Resetting or clearing cancels delivery.
+const blankTraces=$('traces').cloneNode(true)
+let attempt=null,reference=null,latest=null
+function startTrace(){
+ if(!globalThis.crypto?.subtle){
+  say('trace-msg','Recording needs a secure browser context. The ride still works.')
+  return
+ }
+ attempt={probe:createTrace(),jobs:[],axis:0,stamp:-1,
+  label:$('mode').selectedOptions[0].textContent+' · '+opts.layout}
+ sample()
+}
+function sample(){
+ const a=attempt
+ if(!a||a.stamp===game.t)return
+ a.stamp=game.t
+ // Fixed field order. Deliberately exclude course metadata, controls and wall time.
+ const {t,x,d,gems,air,boost,slow,warps}=game
+ a.jobs.push(a.probe.checkpoint(t,JSON.stringify(['relay-state-1',t,x,d,gems,air,boost,slow,warps])).catch(()=>null))
+}
+function refreshTrace(){
+ $('save-reference').disabled=$('clear-traces').disabled=!reference
+ $('save-latest').disabled=$('pin-latest').disabled=!latest
+ const strip=$('trace-strip')
+ strip.replaceChildren();strip.hidden=!latest
+ say('trace-stats','')
+ if(!reference){
+  say('trace-msg','Finish a ride to set your reference. Ride again to compare.')
+  return
+ }
+ const summary=a=>a.label+' · '+(a.tick/60).toFixed(2)+' s · '+a.summary.checkpoints.length+' samples'+(a.complete?'':' · time limit')
+ if(!latest){
+  say('trace-msg','Reference saved in this tab. Ride again to compare.')
+  say('trace-stats',summary(reference))
+  return
+ }
+ const map=a=>new Map(a.summary.checkpoints.map(p=>[p.tick,p.sha256]))
+ const left=map(reference),right=map(latest)
+ const ticks=[...new Set([...left.keys(),...right.keys()])].sort((a,b)=>a-b)
+ let shared=0,changed=0,first=null
+ for(const tick of ticks){
+  const bar=document.createElement('i')
+  if(!left.has(tick)||!right.has(tick))bar.className='gap'
+  else{
+   shared++
+   if(left.get(tick)!==right.get(tick)){
+    first??=tick;changed++;bar.className='different'
+   }
+  }
+  strip.append(bar)
+ }
+ say('trace-msg',first===null?'All '+shared+' shared samples match.':
+  'First difference at tick '+first+' ('+(first/60).toFixed(2)+' s). '+changed+' of '+shared+' shared samples differ.')
+ say('trace-stats','Reference · '+summary(reference)+' / Latest · '+summary(latest)+
+  '. Mint matches, coral differs, gray has no partner ('+(ticks.length-shared)+').')
+}
+async function finishTrace(){
+ const a=attempt
+ if(!a)return
+ sample()
+ const tick=game.t,complete=game.d>=end
+ const hashes=await Promise.all(a.jobs)
+ if(a!==attempt)return
+ attempt=null
+ if(hashes.includes(null)){
+  say('trace-msg','A state sample failed. The previous traces are unchanged. Try a new ride.')
+  return
+ }
+ const result={summary:a.probe.summary(),tick,complete,label:a.label}
+ if(!reference)reference=result
+ else latest=result
+ refreshTrace()
+}
+$('save-reference').onclick=()=>save('Forge-reference.json',JSON.stringify(reference.summary))
+$('save-latest').onclick=()=>save('Forge-comparison.json',JSON.stringify(latest.summary))
+$('pin-latest').onclick=()=>{reference=latest;latest=null;refreshTrace()}
+$('clear-traces').onclick=()=>{attempt=reference=latest=null;refreshTrace()}
+document.addEventListener('visibilitychange',()=>{
+ if(!running)return
+ attempt?.probe.pause()
+ keys.clear();drag=null
+ tickAt=performance.now();acc=0
+})
+function createMap(){
+ const c=$('map'),g=c.getContext('2d'),w=c.width,h=c.height
+ g.fillStyle='#0d192b';g.fillRect(0,0,w,h)
+ g.strokeStyle='#20334c';g.lineWidth=1
+ for(let x=0;x<=w;x+=26){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
+ for(let y=0;y<=h;y+=26){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ const bounds=i=>{const a=original.map(o=>o.position[i]);return [Math.min(0,...a),Math.max(0,...a)]}
+ const px=bounds(0),pz=bounds(2)
+ const xy=o=>[38+(o.position[0]-px[0])*(w-76)/(px[1]-px[0]||1),38+(o.position[2]-pz[0])*(h-76)/(pz[1]-pz[0]||1)]
+ g.strokeStyle='#f9c36c';g.lineWidth=3;g.setLineDash([6,8])
+ for(const o of original){const t=original.find(v=>v.id===o.portalPairId);if(t){g.beginPath();g.moveTo(...xy(o));g.lineTo(...xy(t));g.stroke()}}
+ g.setLineDash([]);g.textAlign='center';g.font='bold 17px monospace'
+ const placed=[]
+ original.forEach((o,i)=>{
+  const [ox,oy]=xy(o),f=features[review.decisions[i].feature]
+  let x=ox,y=oy
+  for(let j=0;j<64&&placed.some(p=>Math.hypot(p[0]-x,p[1]-y)<33);j++){
+   const r=36+Math.floor(j/8)*22
+   x=clamp(ox+r*Math.cos(j*2.4),17,w-17);y=clamp(oy+r*Math.sin(j*2.4),17,h-17)
+  }
+  if(x!==ox||y!==oy){g.beginPath();g.moveTo(ox,oy);g.lineTo(x,y);g.lineWidth=1;g.strokeStyle='#b4c2dc';g.stroke()}
+  placed.push([x,y])
+  g.fillStyle=f?.kind==='portal'?'#ffcc70':f?'#7cf0d9':'#576985';g.beginPath();g.arc(x,y,15,0,Math.PI*2);g.fill()
+  g.fillStyle='#071326';g.fillText(i+1,x,y+6)
+ })
+}
+function draw(){
+ const g=ctx,W=1100,H=550,at=game.d
+ const sky=g.createLinearGradient(0,0,0,260)
+ sky.addColorStop(0,'#1d2057');sky.addColorStop(.65,'#9c598b');sky.addColorStop(1,'#fea975')
+ g.fillStyle=sky;g.fillRect(0,0,W,H)
+ const ball=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()}
+ function shape(c,...pts){g.fillStyle=c;g.beginPath();for(const p of pts)g.lineTo(...p);g.closePath();g.fill()}
+ ball(786,151,74,'#ffde92')
+ for(let i=0;i<84;i++)ball((i*379)%W,(i*i*137)%134,i%3*.62,'#fff8ecaa')
+ for(let i=0;i<3;i++){
+  const pts=[]
+  for(let j=-1;j<40;j++){
+   const x=j*34-at*.18*i
+   pts.push([x,137+i*44+Math.sin(j*.92+i)*32+Math.cos(j*1.94+i)*23])
+  }
+  shape(['#684576','#3d386c','#222949'][i],[0,H],...pts,[W,H])
+ }
+ const proj=(x,z)=>{const k=1/(1+Math.max(-3,z-at)*.078);return [550+x*101*k,166+312*k,k]}
+ const pt=(x,z)=>proj(x,z).slice(0,2)
+ function band(x1,x2,c){shape(c,pt(x1,at-3),pt(x1,at+150),pt(x2,at+150),pt(x2,at-3))}
+ band(-4,4,'#17203e')
+ for(const x of [-4,4])band(x-.04,x+.04,'#75ecd8')
+ for(let j=0;j<130;j+=4){
+  const z=Math.floor(at/4)*4+j
+  shape('#2c3551',pt(-4,z),pt(4,z),pt(4,z+.075),pt(-4,z+.075))
+  for(const x of [-1.15,1.15])shape('#7588b6',pt(x,z),pt(x+.035,z),pt(x+.035,z+1.9),pt(x,z+1.9))
+  for(const side of [-1,1]){
+   const [x,y,k]=proj(4.45*side,z)
+   g.fillStyle='#556598';g.fillRect(x-4*k,y-56*k,8*k,56*k)
+   ball(x,y-53*k,8*k,'#ffbd8d')
+  }
+ }
+ for(let j=0;j<16;j++)shape(j%2?'#f2ffff':'#434b79',pt(j*.5-4,end),pt(j*.5-3.5,end),pt(j*.5-3.5,end+.55),pt(j*.5-4,end+.55))
+ for(let i=features.length-1;i>=0;i--){
+  const f=features[i];if(-f.z<at)continue
+  const [x,y,k]=proj(f.laneX,-f.z)
+  g.save();g.translate(x,y);g.scale(k,k)
+  if(f.kind==='portal'){
+   g.strokeStyle='#ffce76';g.lineWidth=10;g.shadowBlur=20;g.shadowColor='#ffa85f'
+   g.beginPath();g.ellipse(0,-99,114,104,0,0,2*Math.PI);g.stroke()
+   g.lineWidth=4;g.setLineDash([36,20]);g.beginPath();g.ellipse(0,-99,128,117,0,0,2*Math.PI);g.stroke()
+  }else if(f.kind==='orb'){
+   shape('#57f8cc',[0,-130],[42,-75],[0,-22],[-42,-75]);shape('#c8fff1',[0,-130],[42,-75],[0,-75])
+  }else if(f.kind==='pillar'){
+   shape('#ff805c',[-63,-102],[44,-102],[44,0],[-63,0]);shape('#ffb19a',[-63,-102],[-37,-125],[68,-125],[44,-102]);shape('#c4555d',[44,0],[44,-102],[68,-125],[68,-23])
+  }else if(f.kind==='rail'){
+   g.fillStyle='#ffca7c';g.fillRect(-9,-92,18,92);g.fillRect(-34,-108,68,21)
+  }else{
+   shape('#a090ff',[-94,0],[94,0],[69,-80],[-69,-80]);shape('#f2f0ff',[0,-68],[40,-29],[0,-43],[-40,-29])
+  }
+  g.restore()
+ }
+ function rider(s,color){
+  const [x,y,k]=proj(s.x,s.d)
+  g.save();g.translate(x,y);g.scale(k,k)
+  g.fillStyle='#0006';g.beginPath();g.ellipse(0,4,60,14,0,0,2*Math.PI);g.fill()
+  if(s.air>0)g.translate(0,-85*Math.sin(Math.PI*s.air/Math.round(48/review.stage.gravityScale)))
+  shape(color,[0,-65],[-58,6],[0,-7],[58,6]);shape('#eef8ff',[0,-49],[-13,-7],[15,-7]);ball(0,-45,13,'#233157')
+  g.restore()
+ }
+ if(ghost&&ghost.positions[game.t])rider(ghost.positions[game.t],'#e7dfffaa')
+ rider(game,game.slow>0?'#ff775f':'#65ffdb')
+ say('meter',Math.min(Math.floor(game.d),end)+' / '+end+' m · '+(game.t/60).toFixed(2)+' s · '+game.gems+(opts.target?' / '+opts.target:'')+' gems')
+}
+function stop(){cancelAnimationFrame(raf);running=false;keys.clear();drag=null;say('play','Start ride')}
+function reset(){attempt=null;stop();game=newRun();record=[];draw();say('result','Ready')}
+function frame(now){
+ if(!running)return
+ if(document.hidden){raf=requestAnimationFrame(frame);return}
+ acc+=Math.min(100,now-tickAt);tickAt=now
+ const stick=navigator.getGamepads?.()?.[0]?.axes[0]||0
+ while(acc>=1000/60){
+  acc-=1000/60
+  const axis=drag!==null?Math.abs(drag-game.x)<.06?0:Math.sign(drag-game.x):Math.abs(stick)>.22?Math.sign(stick):Number(keys.has('right'))-Number(keys.has('left'))
+  if(attempt&&axis!==attempt.axis){
+   attempt.axis=axis
+   attempt.probe.input()
+  }
+  advance(game,axis);record.push(axis)
+  if(game.t%15===0)sample()
+  if(game.d>=end||record.length>=3600){
+   stop();say('play','Ride again')
+   if(game.d>=end){
+    best={revision:revision(),inputs:record};$('export').disabled=false
+    const result=opts.target?(game.gems>=opts.target?'Goal reached':'Short by '+(opts.target-game.gems)+' · Try again'):'Finish'
+    say('result',result+' · '+(game.t/60).toFixed(2)+' s · '+game.warps+' warps')
+   }else say('result','Try a different line')
+   break
+  }
+ }
+ draw()
+ attempt?.probe.frame()
+ if(running)raf=requestAnimationFrame(frame)
+ else void finishTrace()
+}
+$('play').onclick=()=>{
+ if(running){reset();return}
+ reset();running=true;startTrace();say('play','Reset');say('result',ghost?'Race the ghost':'Riding');tickAt=performance.now();acc=0;raf=requestAnimationFrame(frame)
+}
+for(const name of ['left','right']){
+ const btn=$(name)
+ btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);keys.add(name);btn.classList.add('on')}
+ btn.onlostpointercapture=()=>{keys.delete(name);btn.classList.remove('on')}
+}
+window.onblur=()=>{keys.clear();drag=null}
+for(const type of ['keydown','keyup'])window.addEventListener(type,e=>{
+ if(/INPUT|SELECT/.test(e.target.tagName))return
+ const key=({ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'})[e.code]
+ if(!key)return;e.preventDefault();if(type==='keydown')keys.add(key);else keys.delete(key)
+})
+function steer(e){const rect=canvas.getBoundingClientRect();drag=clamp(((e.clientX-rect.left)/rect.width-.5)*9,-3,3)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);steer(e)}
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))steer(e)}
+canvas.onlostpointercapture=()=>{drag=null}
+function revision(){return JSON.stringify(['relay-1',data.hash,review.stage,...(opts.target?[opts.target]:[])])}
+function gates(){
+ const ok=ready&&$('ack').checked
+ $('share').disabled=$('copy').disabled=!ok
+ $('ride').setAttribute('aria-disabled',String(!ok))
+ if(ok)$('ride').href=review.url;else $('ride').removeAttribute('href')
+}
+function render(){
+ $('target').value=String(opts.target??0)
+ say('game-title',opts.title)
+ document.title=opts.title+' · Forge'
+ $('title').value=opts.title;$('layout').value=opts.layout;$('mode').value=String(opts.mode)
+ $('undo').disabled=!past.length;$('redo').disabled=!future.length
+ review=data.routes[opts.layout][opts.mode]
+ const title=Array.from(opts.title.trim()).slice(0,96).join('')||'Studio Stage'
+ review={...review,stage:{...review.stage,title}}
+ const encoded=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(review.stage)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ review.url='https://overture.playdimension.ai/?stage='+encoded
+ features=review.stage.features
+ end=Math.ceil(Math.max(35,...features.map(f=>-f.z))+18)
+ $('ack').checked=false
+ say('revision','Source · '+data.hash.slice(0,10));say('objects',original.length+' objects')
+ const errors=[...new Set(review.errors)]
+ const gems=features.filter(f=>f.kind==='orb').length
+ if(!Number.isInteger(opts.target??0)||opts.target<0||opts.target>gems)errors.push('Choose a whole gem goal from 0 to '+gems+'.')
+ say('mission',opts.target?'Collect '+opts.target+' of '+gems+' gems before the finish. Steer into gold rings to warp.':'Race the clock. Set a gem goal to add a challenge.')
+ if(title!==opts.title)errors.push('Use a nonempty title with up to 96 characters and no surrounding spaces.')
+ ready=errors.length===0;$('play').disabled=!ready
+ say('status',errors.join(' ')||'The original stays intact. Ride heights, scale and rotations follow the track. Custom scripts and goals stay in Forge.')
+ say('notice','')
+ const rows=review.decisions
+ $('tags').replaceChildren()
+ for(const text of [features.length+' ride features',rows.filter(d=>d.renamed).length+' substitutions',rows.filter(d=>d.moved).length+' repositioned',rows.filter(d=>d.feature===undefined).length+' omitted','0 inserted']){
+  const span=document.createElement('span');span.textContent=text;$('tags').append(span)
+ }
+ $('changes').replaceChildren()
+ for(const d of rows){
+  const row=document.createElement('div');row.className='entry'
+  const e=original[d.index],f=features[d.feature]
+  const part=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;row.append(n)}
+  part('span',d.index+1);part('span',e.name+' · '+e.kind+' ('+e.position.join(', ')+')')
+  part(f?'b':'i',f?f.kind+' ('+f.laneX+', '+f.z+')':'Omitted')
+  part('span',d.reason+(d.moved?' · moved':''))
+  $('changes').append(row)
+ }
+ ghost=best=null;$('export').disabled=true;say('ghostmsg','')
+ gates();createMap();reset()
+}
+for(const k of ['title','mode','layout','target'])$(k).onchange=()=>{past.push(opts);future.length=0;opts={...opts,[k]:(k==='mode'||k==='target')?Number($(k).value):$(k).value};render()}
+$('title').oninput=()=>{$('ack').checked=false;gates()}
+$('undo').onclick=()=>{future.push(opts);opts=past.pop();render()}
+$('redo').onclick=()=>{past.push(opts);opts=future.pop();render()}
+$('ack').onchange=gates
+function save(name,text,mime='application/json'){
+ const url=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)
+}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(review.url);say('notice','Overture link copied.')}
+ catch{say('notice','Right-click or long-press Open Overture and copy its link.')}
+}
+$('source').onclick=()=>save('Forge.scene.json',JSON.stringify({...data.scene,relay:opts},null,2))
+$('share').onclick=()=>{
+ const clone=document.documentElement.cloneNode(true)
+ clone.querySelector('#payload').textContent=JSON.stringify({...data,options:opts}).replace(/</g,'\\u003c')
+ clone.querySelector('#ride').removeAttribute('href')
+ clone.querySelector('#traces').replaceWith(blankTraces.cloneNode(true))
+ for(const id of ['ghostmsg','notice','changes','tags'])clone.querySelector('#'+id).replaceChildren()
+ save('Course-relay.html','<!doctype html>'+clone.outerHTML,'text/html')
+}
+$('export').onclick=()=>save('Course-run.json',JSON.stringify({...best,note:$('note').value}))
+$('import').onclick=()=>$('ghostfile').click()
+$('ghostfile').onchange=async()=>{
+ const input=$('ghostfile'),file=input.files[0];if(!file)return
+ try{
+  if(file.size>64000)throw Error('Run file is too large.')
+  const d=JSON.parse(await file.text())
+  if(d.revision!==revision())throw Error('Different revision. Open the matching course and movement.')
+  if(!Array.isArray(d.inputs)||d.inputs.length>3600)throw Error('Invalid input sequence.')
+  const runner=newRun(),positions=[{...runner}]
+  for(const a of d.inputs){
+   if(![-1,0,1].includes(a)||runner.d>=end)throw Error('Invalid input sequence.')
+   advance(runner,a);positions.push({...runner})
+  }
+  if(runner.d<end)throw Error('This replay never reaches the finish.')
+  ghost={positions};reset();say('ghostmsg','Ghost · '+(runner.t/60).toFixed(2)+' s · '+String(d.note||'').slice(0,180))
+ }catch(e){say('ghostmsg',e.message)}
+ input.value=''
+}
+render()
+</script>
+</body></html>

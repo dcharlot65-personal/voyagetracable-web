@@ -202,7 +202,7 @@ export class AIEngine {
       lower.includes('faeble') ||
       lower.includes('xr') ||
       lower.includes('overture') ||
-      lower.includes('studio') ||
+      lower.includes('forge') ||
       lower.includes('physics') ||
       lower.includes('mcp')
     ) {
@@ -214,6 +214,9 @@ export class AIEngine {
     if (lower.includes('agent') || lower.includes('agntic') || lower.includes('construct')) {
       return 'Agent Games runs deterministic verification matches against Agent-7 across Foundry, Reef, and Archive plus Reality Layer 02: The Construct (12 Sovereign Tool Cassettes that bust AI-industry masquerades and compile real HTML5, Python 3, Rust, SPECTRA WASM, STL, SVG, PNG, and WAV apps sealed with Ed25519 + ML-DSA-65 receipts) at agntic.games and play.agntic.games/#construct, with Equal-Law MCP at play.agntic.games/mcp.';
     }
+    if (lower.includes('publishos') || lower.includes('marketplace')) {
+      return 'Visit publishos.ai to explore the independent creator marketplace or create.publishos.ai for Creator Studio. The game hub is at voyagetracable.com/play/.';
+    }
     if (lower.includes('book') || lower.includes('publish') || lower.includes('read')) {
       return 'David J Charlot Publishing produces original fiction, non-fiction, and audio editions at publishing.davidjcharlot.com, with open browser reading at read.davidjcharlot.com.';
     }
@@ -224,7 +227,7 @@ export class AIEngine {
       return 'You can reach Voyage Tracable, LLC at hello@voyagetracable.com.';
     }
     if (lower.includes('work') || lower.includes('project') || lower.includes('venture') || lower.includes('game') || lower.includes('studio')) {
-      return 'Voyage Tracable houses six ventures: Going Places STEAM (steam.voyagetracable.com), PlayDimension with 46 subdomain worlds (playdimension.ai), Inspired Mile with 4 authored worlds including VoxelCamp (inspiredmile.com), Agent Games (agntic.games), David J Charlot Publishing (publishing.davidjcharlot.com), and The Food Science Company (manna.science), plus open-source packages at github.com/dcharlot65-voyage.';
+      return 'Find games at voyagetracable.com/play/. Visit Voxel Camp at voxelcamp.inspiredmile.com or make a world in PlayDimension Forge at playdimension.ai/forge.';
     }
 
     return "I'm in basic mode without WebGPU enabled. Explore the Ventures and About sections on this page, or email hello@voyagetracable.com.";

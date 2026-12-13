@@ -1,0 +1,171 @@
+{
+  "schema": "voyage.games.v1",
+  "hub": "https://voyagetracable.com/play/",
+  "games": [
+    {
+      "id": "flock",
+      "title": "Flock",
+      "genre": "Flight",
+      "action": "Fly with 256 swifts. One turn of your wings brings the whole flock with you.",
+      "controls": "Tap or press Space to start.",
+      "launch": "https://flock.playdimension.ai/",
+      "mood": "Explore",
+      "host": "PlayDimension",
+      "image": "/play/flock.webp"
+    },
+    {
+      "id": "rhythm",
+      "title": "Rhythm",
+      "genre": "Music",
+      "action": "Hold a beat of three against two as the courtyard fills with drums.",
+      "controls": "Tap or press Space on the beat.",
+      "launch": "https://rhythm.playdimension.ai/",
+      "mood": "Timing",
+      "host": "PlayDimension",
+      "image": "/play/rhythm.webp"
+    },
+    {
+      "id": "shift",
+      "title": "Shift",
+      "genre": "Platformer",
+      "action": "Change the laws of the room while you’re in midair.",
+      "controls": "Drag on the left to move. Tap on the right to jump.",
+      "launch": "https://shift.playdimension.ai/",
+      "mood": "Timing",
+      "listing": "https://invisiblenetwork.tv/games/dimension-shift",
+      "host": "PlayDimension",
+      "image": "/play/shift.webp"
+    },
+    {
+      "id": "flux",
+      "title": "Flux",
+      "genre": "Prediction",
+      "action": "Follow the current. Where will the light surface next?",
+      "controls": "Tap or click the spot you predict.",
+      "launch": "https://flux.playdimension.ai/",
+      "mood": "Puzzles",
+      "listing": "https://invisiblenetwork.tv/games/flux",
+      "host": "PlayDimension",
+      "image": "/play/flux.webp"
+    },
+    {
+      "id": "faeble",
+      "title": "Faeble",
+      "genre": "Shared world",
+      "action": "Build a pier with friends, then glide along the coast.",
+      "controls": "Move with WASD. Hold Space to glide.",
+      "launch": "https://faeble.playdimension.ai/",
+      "mood": "Explore",
+      "host": "PlayDimension",
+      "image": "/play/faeble.webp"
+    },
+    {
+      "id": "arena",
+      "title": "Arena",
+      "genre": "Strategy",
+      "action": "Angle the glass to steal the light from two rivals.",
+      "controls": "Tap to move. Hold a nearby tile to turn the glass.",
+      "launch": "https://arena.playdimension.ai/",
+      "mood": "Puzzles",
+      "listing": "https://invisiblenetwork.tv/games/dimension-arena",
+      "host": "PlayDimension",
+      "image": "/play/arena.webp"
+    },
+    {
+      "id": "bloom",
+      "title": "Bloom",
+      "genre": "Puzzle",
+      "action": "Fold a living ribbon into place beneath the waves.",
+      "controls": "Press Enter or tap to begin.",
+      "launch": "https://bloom.playdimension.ai/",
+      "mood": "Puzzles",
+      "host": "PlayDimension",
+      "image": "/play/bloom.webp"
+    },
+    {
+      "id": "2048",
+      "title": "2048",
+      "host": "Invisible Network TV",
+      "genre": "Puzzle",
+      "action": "Double the numbers before the board fills up.",
+      "controls": "Swipe or use the arrow keys.",
+      "author": "Gabriele Cirulli",
+      "mood": "Puzzles",
+      "launch": "https://invisiblenetwork.tv/games/2048"
+    },
+    {
+      "id": "a-dark-room",
+      "title": "A Dark Room",
+      "host": "Invisible Network TV",
+      "genre": "Text adventure",
+      "action": "Light a fire. Build a village. Find out what lies beyond it.",
+      "controls": "Select the words to act. Best on a wide screen. Ages 13+.",
+      "author": "Michael Townsend",
+      "mood": "Explore",
+      "launch": "https://invisiblenetwork.tv/games/a-dark-room"
+    }
+  ],
+  "inspiredMile": [
+    {
+      "id": "voxelcamp",
+      "title": "Voxel Camp",
+      "host": "Inspired Mile",
+      "launch": "https://voxelcamp.inspiredmile.com/",
+      "action": "Build and test a circuit at the workbench."
+    },
+    {
+      "id": "waysong",
+      "title": "Waysong",
+      "host": "Inspired Mile",
+      "launch": "https://waysong.inspiredmile.com/",
+      "action": "Follow the road and make music as you go."
+    },
+    {
+      "id": "chessfighter",
+      "title": "Chess Fighter",
+      "host": "Inspired Mile",
+      "launch": "https://chessfighter.inspiredmile.com/",
+      "action": "Take the board into the arena."
+    },
+    {
+      "id": "sonnetman",
+      "title": "Sonnet Man",
+      "host": "Inspired Mile",
+      "launch": "https://sonnetman.inspiredmile.com/",
+      "action": "Play a duel in verse."
+    }
+  ],
+  "create": [
+    {
+      "title": "PlayDimension Forge",
+      "launch": "https://playdimension.ai/forge"
+    },
+    {
+      "title": "Voxel Camp",
+      "launch": "https://voxelcamp.inspiredmile.com/"
+    }
+  ],
+  "originals": [
+    {
+      "id": "sunwake",
+      "title": "Sunwake",
+      "studio": "PlayDimension Forge",
+      "launch": "https://voyagetracable.com/play/sunwake/",
+      "source": "https://voyagetracable.com/play/sunwake/sunwake.scene.json",
+      "action": "Take a BMX run across floating platforms. Collect four gems or reshape the course.",
+      "source_sha256": "488ba78585f6f44690621f8337d963cdbca3a6b4432405149a84917799c733b1",
+      "revision": "550fe48a6dacc470b49ee3e18f690ded27f096c11ae2036ff74e6e5b909a874f"
+    },
+    {
+      "id": "copper-crossing",
+      "title": "The Copper Crossing",
+      "studio": "Inspired Mile · Voxel Camp",
+      "launch": "https://voyagetracable.com/play/copper-crossing/",
+      "source": "https://voyagetracable.com/play/copper-crossing/copper-crossing.lc1",
+      "action": "Four moves. Two lamps. Can you make every signal match?",
+      "source_sha256": "1679ea0e089751d85815cc88e6f96a6b312d10345dd21a719e769fb155d3a297",
+      "revision": "1cd926bfee7b4b2a32547365f0e7347f4548935468b8f3e55ac5ca3dcff7a57f",
+      "parent": "b7e6828ab88c5ab9e9ee32ac9e4f1b4b2a9a0fd0c0a2974ac731c8b8aa8b5c22"
+    }
+  ]
+}

@@ -1,22 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import games from '../data/plays.json'
+import {readFileSync} from 'node:fs'
+type Game = {id:string; title:string; image?:string; action:string; genre:string; controls:string; host:string; launch:string; listing?:string; mood:string; author?:string}
+type Original={id:string;title:string;launch:string;source:string;studio:string;action:string}
+const {games,inspiredMile,create,originals}: {originals:Original[];games:Game[];inspiredMile:Pick<Game,'title'|'launch'|'action'>[];create:Pick<Game,'title'|'launch'>[]} =
+  JSON.parse(readFileSync('public/play/catalog.json','utf8'))
 const [lead]=games
 const places=[
  ['Invisible Network TV','Play in the browser or find a game on another store.','https://invisiblenetwork.tv/games'],
- ['PublishOS','Open Creator Studio to work on your own release.','https://create.publishos.ai/dashboard'],
- ['Inspire Fun','Make a game in 2D or 3D.','https://games.askdavidc.ai/'],
- ['Voxel Camp','Build a course, then teach it.','https://voxelcamp.io/'],
  ['Agent Games','Follow the clues and catch Agent-7.','https://agntic.games/'],
- ['Inspired Mile','Explore games and music together.','https://inspiredmile.com/'],
+ ['PlayDimension Forge','Start with a scene and build a playable world.',create[0].launch],
 ]
 ---
-<Layout title="Play" description="Fly with a flock of swifts, bend the light or build a coast with friends. Discover browser games and places to make your own.">
+<Layout title="Voyage Play" description="Fly with a flock of swifts, bend the light or build a coast with friends. Discover browser games and places to make your own.">
   <section class="sky" aria-labelledby="flight-title">
     <img class="horizon" alt="" width="1881" height="836" src="/play/coast.webp" fetchpriority="high"/>
     <canvas id="swifts" aria-hidden="true"></canvas>
     <div class="intro">
-      <span class="credit">PlayDimension</span>
+      <span class="credit">Voyage Play &nbsp; / &nbsp; PlayDimension</span>
       <h1 id="flight-title">{lead.title}</h1>
       <p>{lead.action}</p>
       <a href={lead.launch} class="launch">
@@ -32,6 +33,20 @@ const places=[
     </button>
   </section>
   <div id="shelf">
+    <section id="originals" aria-labelledby="originals-title">
+      <h2 id="originals-title">Play it. Make it yours.</h2>
+      <div class="pair">
+        {originals.map(g=><article class="original" id={g.id}>
+          <span class="credit">{g.studio}</span>
+          <h3>{g.title}</h3>
+          <p>{g.action}</p>
+          <div class="actions">
+            <a class="launch" href={'/play/'+g.id+'/'} aria-label={'Play '+g.title}>Play →</a>
+            <a class="source" download={g.source.split('/').pop()} href={new URL(g.source).pathname} aria-label={'Download '+g.title+' source'}>Get source ↓</a>
+          </div>
+        </article>)}
+      </div>
+    </section>
     <section id="games" aria-labelledby="games-title">
       <div class="heading">
         <h2 id="games-title">Find a game</h2>
@@ -64,6 +79,20 @@ const places=[
             </button>
           </article>
         ))}
+      </div>
+    </section>
+    <section id="mile" aria-labelledby="mile-title">
+      <div class="mile-feature">
+        <img src="/voxelcamp.webp" alt="A Voxel Camp inventor above a city of golden gears" loading="lazy" width="780" height="780"/>
+        <div>
+          <a href="https://inspiredmile.com/" class="credit">Inspired Mile ↗</a>
+          <h2 id="mile-title">{inspiredMile[0].title}</h2>
+          <p>{inspiredMile[0].action}</p>
+          <a href={inspiredMile[0].launch} class="launch">Enter Voxel Camp ↗</a>
+        </div>
+      </div>
+      <div class="siblings">
+        {inspiredMile.slice(1).map(g=><a href={g.launch}><strong>{g.title} ↗</strong><p>{g.action}</p></a>)}
       </div>
     </section>
     <section id="places" aria-labelledby="places-title">
@@ -166,6 +195,20 @@ const places=[
  #pause:hover,.save:hover{border-color:white}
  a:focus-visible,button:focus-visible{outline:3px solid #ffdfbe;outline-offset:4px}
  #shelf{padding:32px 0 112px}
+ #originals{margin-bottom:72px;scroll-margin-top:100px}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+ .original{display:flex;flex-direction:column;padding:clamp(22px,3vw,44px);isolation:isolate;border-radius:18px;overflow:hidden}
+ #sunwake{background:radial-gradient(ellipse at 100% 100%,#5f608a,transparent 65%),#24233c}
+ #copper-crossing{background:radial-gradient(ellipse at 100% 100%,#814833,transparent 65%),#322128}
+ .original::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.36;mask-image:linear-gradient(to left,#000,transparent 60%)}
+ #sunwake::before{background:repeating-radial-gradient(circle at 102% 4%,transparent 0 16px,#ffd498 17px 18px,transparent 19px 25px)}
+ #copper-crossing::before{background:repeating-linear-gradient(135deg,transparent 0 17px,#ffb179 18px 19px,transparent 20px 29px);clip-path:polygon(0 0,100% 0,100% 36%,85% 50%,100% 64%,100% 100%,0 100%)}
+ .original h3{font:500 clamp(31px,3.2vw,54px)/1.07 Outfit,system-ui;letter-spacing:-.045em;margin:20px 0 10px}
+ .original p{max-width:360px;margin-bottom:24px;text-wrap:balance}
+ .actions{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;margin-top:auto}
+ .actions a{min-height:46px;display:inline-flex;align-items:center;font-weight:600}
+ .source:hover{text-decoration:underline}
+ @media(max-width:760px){.pair{grid-template-columns:1fr}}
  #games,#places{scroll-margin-top:96px}
  .heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
  h2{font-size:clamp(36px,4.2vw,62px);line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
@@ -191,7 +234,22 @@ const places=[
  #shelf p{font-size:16px;color:#d2dce9;line-height:1.5;text-wrap:pretty}
  .controls{margin-top:11px;font-size:14px;line-height:1.55;color:#a9b9cf}
  .via{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#ffdcab}
- #places{margin-top:84px}
+ #mile,#places{margin-top:84px;scroll-margin-top:98px}
+ .mile-feature{overflow:hidden;border-radius:22px;display:grid;align-items:center;grid-template-columns:45% 55%;background:#182334}
+ .mile-feature img{width:100%;height:clamp(320px,30vw,470px);object-fit:cover;object-position:50% 23%}
+ .mile-feature div{padding:clamp(26px,5vw,84px)}
+ .mile-feature a{display:inline-flex;align-items:center;min-height:46px}
+ .mile-feature h2{margin-bottom:10px}
+ .mile-feature .launch{margin-top:24px}
+ .siblings{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
+ .siblings a:hover strong,.mile-feature .credit:hover{color:#ffda9e;text-decoration:underline}
+ .siblings strong{font-size:24px}
+ @media(max-width:720px){
+   .mile-feature,.siblings{grid-template-columns:1fr}
+   .mile-feature img{height:260px}
+   .mile-feature div{padding:18px 24px 32px}
+   .intro .credit{font-size:10px}
+ }
  #places h2{margin-bottom:36px}
  #places a{padding-top:20px;border-top:1px solid #ffffff36}
  #places strong{font-size:23px}

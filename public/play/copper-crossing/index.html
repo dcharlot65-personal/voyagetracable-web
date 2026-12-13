@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="voxelcamp-source" content="LC1-AAEBV0IxLUFSTUVnUVNDQklNRWhBU0ZCSVlGUVFWQ0JVTUZSQVZGQlVZRWl3VkxCVTBJbGdkVUNWWUduRFkAVGhlIENvcHBlciBDcm9zc2luZ70">
+<title>The Copper Crossing · Voxel Camp</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff4dc;--sky:#9de8ff;--copper:#ffba80;--ok:#8eeac1}
+body{margin:0;background:radial-gradient(ellipse at top,#173b4e,transparent 74%),#091222;color:var(--ink);font:16px/1.45 system-ui,sans-serif;min-height:100vh}
+main{margin:auto;max-width:670px;padding:clamp(14px,4vw,34px)}
+header,footer,.line,summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,small{color:var(--copper);font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em}
+h1{font:normal clamp(32px,7vw,50px)/1.06 Georgia,serif;letter-spacing:-.03em;margin:18px 0 8px;overflow-wrap:anywhere}
+p{color:#c3d6e4;margin:8px 0 18px}
+#board{background:radial-gradient(#345068 1px,transparent 1.4px) 0 0/14px 14px,#071222;border-radius:20px;border:1px solid #3d536b;padding:clamp(9px,2.7vw,22px)}
+.lane{display:grid;grid-template-columns:1fr .32fr 1fr .32fr 1fr;align-items:center;margin:8px 0}
+.wire{height:3px;background:#53718c}
+.lane.lit .wire{background:#6edbff;box-shadow:0 0 9px #33cfff}
+button,input,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,input{background:#14263b;border:1px solid #45617f;border-radius:10px;min-height:44px;padding:6px 12px}
+button:hover,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button:active{transform:translateY(1px)}
+.lane button{font:700 clamp(14px,3vw,18px) ui-monospace,monospace;padding:10px 2px;box-shadow:inset 0 -4px #091320}
+.lane button[aria-pressed=true]{color:var(--ok);border-color:#57a996}
+.lane button[aria-pressed=false]{color:var(--copper);border-style:dashed}
+.lamp{color:#becfdf;text-align:center;background:#122036;border:1px solid #475b75;border-radius:12px;padding:4px;font:700 19px ui-monospace,monospace}
+small{display:block;font-size:10px}
+.lit .lamp{color:#001f2c;background:var(--sky);box-shadow:0 0 20px #37c2ee4d}
+.lit small{color:inherit}
+.rows{display:grid;gap:4px;margin:18px 0}
+.rows>*{display:grid;grid-template-columns:1fr 1fr 1fr .5fr;align-items:center;text-align:center;padding:0;font:600 17px ui-monospace,monospace}
+.rows .legend{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#c2d8ec;padding-bottom:5px}
+.rows button{background:#0a1d32;border-color:#27415b}
+.rows button[aria-pressed=true]{background:#183b52;border-color:var(--sky)}
+.rows button b{color:var(--copper)}
+.rows button.match b{color:var(--ok)}
+#status{flex:1 1 160px;font-weight:700;color:var(--sky)}
+#status.win{color:var(--ok)}
+#reset{font-size:14px}
+details{margin-top:19px;border-top:1px solid #455d72;padding-top:12px;font-size:14px}
+summary{color:var(--sky);font-weight:600;min-height:44px}
+summary:after{content:"＋"}
+details[open] summary:after{content:"−"}
+input{width:100%;font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<main>
+<header>Voxel Camp · Logic <span id="counter"></span></header>
+<h1>The Copper Crossing</h1>
+<p>Make every lamp pair match its target. Tap a chip to cycle XOR → AND → OR, or tap a link to open or close it. Try any input for free.</p>
+<div id="board">
+<div class="lane"><button id="chip0"></button><i class="wire"></i><button id="link0"></button><i class="wire"></i><div class="lamp"><small>Left</small><span id="out0"></span></div></div>
+<div class="lane"><button id="chip1"></button><i class="wire"></i><button id="link1"></button><i class="wire"></i><div class="lamp"><small>Right</small><span id="out1"></span></div></div>
+</div>
+<div class="rows" id="rows"><div class="legend"><span>Input</span><span>Target</span><span>Lamps</span><span>Fit</span></div></div>
+<footer><div id="status" role="status"></div><button id="reset">↺ Start over</button></footer>
+<details><summary>How to read the board</summary><p>Read the upper lamp first. A dash means no signal. XOR lights for just one active bit, AND needs both, OR accepts either or both. A closed link carries the signal.</p></details>
+<details><summary>Edit this puzzle in Voxel Camp</summary><p>Open the half-adder workbench, choose “Make a puzzle” and select this HTML file. You can also paste its source code below into the editor.</p><input aria-label="Puzzle source" id="source" readonly></details>
+</main>
+<script>
+const game={"moves":4,"target":["00", "10", "10", "01"],"states":[[[1, 2, 3, 4],["OR", "XOR"],[false, true],["–0", "–1", "–1", "–0"],false],[[5, 6, 7, 8],["XOR", "XOR"],[false, true],["–0", "–1", "–1", "–0"],false],[[6, 9, 10, 11],["OR", "AND"],[false, true],["–0", "–0", "–0", "–1"],false],[[7, 10, 0, 12],["OR", "XOR"],[true, true],["00", "11", "11", "10"],false],[[8, 11, 12, 0],["OR", "XOR"],[false, false],["––", "––", "––", "––"],false],[[0, 13, 14, 15],["AND", "XOR"],[false, true],["–0", "–1", "–1", "–0"],false],[[13, 16, 17, 18],["XOR", "AND"],[false, true],["–0", "–0", "–0", "–1"],false],[[14, 17, 1, 19],["XOR", "XOR"],[true, true],["00", "11", "11", "00"],false],[[15, 18, 19, 1],["XOR", "XOR"],[false, false],["––", "––", "––", "––"],false],[[16, 0, 20, 21],["OR", "OR"],[false, true],["–0", "–1", "–1", "–1"],false],[[17, 20, 2, 22],["OR", "AND"],[true, true],["00", "10", "10", "11"],false],[[18, 21, 22, 2],["OR", "AND"],[false, false],["––", "––", "––", "––"],false],[[19, 22, 4, 3],["OR", "XOR"],[true, false],["0–", "1–", "1–", "1–"],false],[[2, 23, 24, 25],["AND", "AND"],[false, true],["–0", "–0", "–0", "–1"],false],[[3, 24, 5, 26],["AND", "XOR"],[true, true],["00", "01", "01", "10"],false],[[4, 25, 26, 5],["AND", "XOR"],[false, false],["––", "––", "––", "––"],false],[[23, 1, 27, 28],["XOR", "OR"],[false, true],["–0", "–1", "–1", "–1"],false],[[24, 27, 6, 29],["XOR", "AND"],[true, true],["00", "10", "10", "01"],true],[[25, 28, 29, 6],["XOR", "AND"],[false, false],["––", "––", "––", "––"],false],[[26, 29, 8, 7],["XOR", "XOR"],[true, false],["0–", "1–", "1–", "0–"],false],[[27, 3, 9, 30],["OR", "OR"],[true, true],["00", "11", "11", "11"],false],[[28, 4, 30, 9],["OR", "OR"],[false, false],["––", "––", "––", "––"],false],[[29, 30, 11, 10],["OR", "AND"],[true, false],["0–", "1–", "1–", "1–"],false],[[9, 5, 31, 32],["AND", "OR"],[false, true],["–0", "–1", "–1", "–1"],false],[[10, 31, 13, 33],["AND", "AND"],[true, true],["00", "00", "00", "11"],false],[[11, 32, 33, 13],["AND", "AND"],[false, false],["––", "––", "––", "––"],false],[[12, 33, 15, 14],["AND", "XOR"],[true, false],["0–", "0–", "0–", "1–"],false],[[31, 7, 16, 34],["XOR", "OR"],[true, true],["00", "11", "11", "01"],false],[[32, 8, 34, 16],["XOR", "OR"],[false, false],["––", "––", "––", "––"],false],[[33, 34, 18, 17],["XOR", "AND"],[true, false],["0–", "1–", "1–", "0–"],false],[[34, 12, 21, 20],["OR", "OR"],[true, false],["0–", "1–", "1–", "1–"],false],[[20, 14, 23, 35],["AND", "OR"],[true, true],["00", "01", "01", "11"],false],[[21, 15, 35, 23],["AND", "OR"],[false, false],["––", "––", "––", "––"],false],[[22, 35, 25, 24],["AND", "AND"],[true, false],["0–", "0–", "0–", "1–"],false],[[35, 19, 28, 27],["XOR", "OR"],[true, false],["0–", "1–", "1–", "0–"],false],[[30, 26, 32, 31],["AND", "OR"],[true, false],["0–", "0–", "0–", "1–"],false]]};
+const el=id=>document.getElementById(id);
+el("source").value=document.querySelector('meta[name="voxelcamp-source"]').content;
+el("source").onclick=()=>el("source").select();
+let index=0,input=3,left=game.moves;
+const rows=game.target.map((target,i)=>{
+  const row=document.createElement("button");
+  row.id="row"+i;
+  for(const text of [i.toString(2).padStart(2,"0"),target,"",""]){
+    const cell=document.createElement(row.children.length===3?"b":"span");
+    cell.textContent=text;
+    row.append(cell);
+  }
+  row.onclick=()=>{input=i;render()};
+  el("rows").append(row);
+  return row;
+});
+function render(){
+  const [next,chips,linked,readings,won]=game.states[index];
+  const done=won||!left;
+  for(let i=0;i<2;i++){
+    const label=i?"Right":"Left",chip=el("chip"+i),link=el("link"+i);
+    chip.textContent=chips[i];
+    chip.setAttribute("aria-label",label+" chip "+chips[i]);
+    link.textContent=linked[i]?"Linked":"Open";
+    link.setAttribute("aria-label",label+" link");
+    link.setAttribute("aria-pressed",linked[i]);
+    [chip,link].forEach((button,j)=>{
+      button.disabled=done;
+      button.onclick=()=>{index=next[i+2*j];left--;render()};
+    });
+    el("out"+i).textContent=readings[input][i];
+    chip.parentElement.classList.toggle("lit",readings[input][i]==="1");
+  }
+  let score=0;
+  rows.forEach((row,i)=>{
+    const pass=readings[i]===game.target[i];
+    row.classList.toggle("match",pass);
+    row.setAttribute("aria-pressed",i===input);
+    row.children[2].textContent=readings[i];
+    row.children[3].textContent=pass?"✓":"×";
+    if(pass)score++;
+  });
+  el("status").classList.toggle("win",won);
+  el("status").textContent=won?"Solved · 4 of 4 match":left?score+" of 4 match":"No moves left. Try again.";
+  el("counter").textContent=left+(left===1?" move left":" moves left");
+}
+el("reset").onclick=()=>{index=0;input=3;left=game.moves;render()};
+render();
+</script>
+</body>
+</html>
