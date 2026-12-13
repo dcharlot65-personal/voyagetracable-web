@@ -4,6 +4,10 @@ import {readFile} from 'node:fs/promises'
 import {extname,resolve} from 'node:path'
 import {chromium} from 'playwright'
 import {existsSync} from 'node:fs'
+const worlds=JSON.parse(await readFile('src/data/worlds.json','utf8'))
+assert.equal(worlds.length,38)
+assert.equal(new Set(worlds.map(row=>row[3])).size,38)
+const featured=['invisible-network','comedy','agntic','playdimension','manna','reader','journal']
 let base=process.env.PUBLIC_URL
 let server
 if(!base){
@@ -44,7 +48,15 @@ try{
   }
   assert.equal(await p.locator('#mobile-menu a[href="#dossier-publishos"]').count(),1)
   assert.equal(await p.locator('#ventures > :first-child h2 a[href="https://publishos.ai/"]').count(),1)
-  assert.equal(await p.locator('#dossier-publishos nav a').count(),2)
+  const feature=p.locator('#dossier-publishos')
+  assert.match(await feature.locator('p').textContent(),/marketplace for independent creators/i)
+  assert.deepEqual(await feature.locator('.actions a').evaluateAll(as=>as.map(a=>a.href)),['https://library.publishos.ai/','https://create.publishos.ai/dashboard'])
+  assert.deepEqual(await feature.locator('.media a').evaluateAll(as=>as.map(a=>[a.textContent,a.href])),
+    [['Books','books'],['Games','games'],['Music','music'],['Film','movies']].map(([label,path])=>[label,'https://library.publishos.ai/'+path]))
+  assert(await feature.locator('nav a').evaluateAll(as=>as.every(a=>a.clientHeight>=44)))
+  assert.deepEqual(await p.locator('#world-list a').evaluateAll(as=>as.map(a=>a.id)),worlds.map(row=>'dossier-'+row[3]))
+  assert.equal(await p.locator('#world-list a:visible').first().getAttribute('href'),'https://invisiblenetwork.tv/')
+  assert.equal(await p.locator('#dossier-library').getAttribute('data-category'),'Books Games Listen')
   assert(await p.evaluate(()=>{
     const im=document.querySelector('#nightfall'),{width,height}=im.getBoundingClientRect()
     const s=Math.max(width/im.naturalWidth,height/im.naturalHeight)
@@ -72,10 +84,17 @@ try{
    await p.evaluate(()=>Promise.all([...document.querySelectorAll('.doors img')].map(i=>i.decode())))
    for(const label of ['Games','Family','Listen','Books','Discover','Featured']){
      await p.locator('.categories').getByRole('button',{name:label,exact:true}).click()
-     const active=await p.locator('#world-list a:visible').evaluateAll(as=>as.map(a=>a.dataset.category))
-     assert(active.length>0 && (label==='Featured'?active.length===6:active.every(k=>k===label)))
+     const active=await p.locator('#world-list a:visible').evaluateAll(as=>as.map(a=>a.id))
+     const ids=label==='Featured'?featured:worlds.filter(row=>row[4].split(' ').includes(label)).map(row=>row[3])
+     assert.deepEqual(active,ids.map(id=>'dossier-'+id))
+     assert.equal(active.includes('dossier-library'),['Books','Games','Listen'].includes(label))
    }
    if(width===1440)await p.screenshot({path:'catalog.jpg',quality:90})
+   await p.evaluate(()=>{location.hash='dossier-library'})
+   await p.waitForSelector('#dossier-library:visible')
+   assert.equal(await p.locator('.categories [aria-pressed=true]').textContent(),'Books')
+   await p.evaluate(()=>{location.hash='dossier-invisible-network'})
+   await p.waitForSelector('#dossier-invisible-network:visible')
   }
   assert.equal(await p.locator('a[href="https://comedy.voyagetracable.com"]').count(),1)
   console.log('Passed',width)

@@ -77,6 +77,7 @@ const ALLOWED_DOMAINS = new Set([
   'nataniasworld.com', 'www.nataniasworld.com',
   'ezisadventures.com', 'www.ezisadventures.com',
   'agntic.games', 'www.agntic.games',
+  'invisiblenetwork.tv',
   'play.agntic.games',
   'inspiredmile.com', 'www.inspiredmile.com',
   'sonnetman.inspiredmile.com',

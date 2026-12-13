@@ -6,6 +6,7 @@ const doors = [
   ["Read", "https://mateosgoes.com", "Mateos and his family opening a letter together", "mateos-family.jpg", "mateos", "Mateos Goes"],
 ]
 import more from '../data/worlds.json'
+const featured = new Set(['invisible-network','comedy','agntic','playdimension','manna','reader','journal'])
 const categories=['Featured','Books','Games','Family','Listen','Discover']
 const projects=['voyage-sdk','ink-cel-shaders','rapier-world-kit','studio-state-graph','equal-law-protocol','going-places-sense-lab']
 ---
@@ -26,10 +27,16 @@ const projects=['voyage-sdk','ink-cel-shaders','rapier-world-kit','studio-state-
       <img src="/publishos.webp" alt="A quiet cup of tea by a sunlit window" width="1328" height="1760" loading="lazy"/>
       <div>
         <h2 id="publish-title"><a href="https://publishos.ai/">PublishOS</a></h2>
-        <p>Find your next story.<br/>Or share your own.</p>
-        <nav aria-label="PublishOS">
-          <a href="https://library.publishos.ai/">Open the library <span aria-hidden="true">↗</span></a>
-          <a href="https://create.publishos.ai/dashboard">Start publishing <span aria-hidden="true">↗</span></a>
+        <p>A marketplace for<br/> independent creators.</p>
+        <nav aria-label="Browse PublishOS by medium" class="media">
+          <a href="https://library.publishos.ai/books">Books</a>
+          <a href="https://library.publishos.ai/games">Games</a>
+          <a href="https://library.publishos.ai/music">Music</a>
+          <a href="https://library.publishos.ai/movies">Film</a>
+        </nav>
+        <nav aria-label="PublishOS" class="actions">
+          <a href="https://library.publishos.ai/">Browse the library <span aria-hidden="true">↗</span></a>
+          <a href="https://create.publishos.ai/dashboard">Creator Studio <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </article>
@@ -43,7 +50,7 @@ const projects=['voyage-sdk','ink-cel-shaders','rapier-world-kit','studio-state-
     <nav class="categories" hidden aria-label="Browse worlds">
       {categories.map((key,i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls="world-list">{key}</button>)}
     </nav>
-    <div class="more" id="world-list">{more.map(([title,kind,href,id,category])=><a id={'dossier-'+id} data-category={category} href={href}>
+    <div class="more" id="world-list">{more.map(([title,kind,href,id,category])=><a id={'dossier-'+id} data-category={category} data-featured={featured.has(id)?'yes':undefined} href={href}>
      <span>{kind}</span><strong>{title}</strong><i aria-hidden="true">↗</i>
     </a>)}</div>
     <div id="about">
@@ -65,16 +72,22 @@ const projects=['voyage-sdk','ink-cel-shaders','rapier-world-kit','studio-state-
   const filters=document.querySelector<HTMLElement>('.categories')!
   const choices=Array.from(filters.querySelectorAll('button'))
   const links=Array.from(document.querySelectorAll<HTMLAnchorElement>('#world-list a'))
+  function matches(link:HTMLAnchorElement,choice:HTMLButtonElement){
+    if(choice===choices[0])return link.dataset.featured==='yes'
+    return link.dataset.category?.split(' ').includes(choice.textContent?.trim()||'')??false
+  }
   function select(button:HTMLButtonElement){
     for(const choice of choices)choice.setAttribute('aria-pressed',String(choice===button))
-    links.forEach((a,i)=>{a.hidden=button===choices[0]?i>=6:a.dataset.category!==button.textContent})
+    links.forEach(a=>{a.hidden=!matches(a,button)})
   }
   for(const choice of choices)choice.onclick=()=>select(choice)
   select(choices[0]);filters.hidden=false
   function deepLink(){
     const target=links.find(a=>'#'+a.id===location.hash)
     if(target?.hidden) {
-      select(choices.find(b=>b.textContent===target.dataset.category)!)
+      const choice=choices.find(b=>matches(target,b))
+      if(!choice)return
+      select(choice)
       target.scrollIntoView({block:'center'})
     }
   }
@@ -104,22 +117,36 @@ const projects=['voyage-sdk','ink-cel-shaders','rapier-world-kit','studio-state-
  #dossier-publishos div{padding:6%}
  #dossier-publishos h2{font-size:clamp(48px,7vw,104px);margin-bottom:16px}
  #dossier-publishos p{font:italic clamp(25px,3vw,43px)/1.14 Georgia,serif;color:#ffdfbe}
- #dossier-publishos nav{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:32px;align-items:center}
+ #dossier-publishos nav{display:flex;flex-wrap:wrap;gap:8px 23px;align-items:center}
+ #dossier-publishos .media{margin:16px 0 24px}
+ #dossier-publishos .media a{font-weight:500;text-decoration:underline;text-decoration-color:#ffdfbe80;text-underline-offset:6px}
+ #dossier-publishos .media a:hover{text-decoration-color:#ffdfbe}
+ #dossier-publishos .actions a{font-weight:500}
+ #dossier-publishos a:focus-visible,.more a:focus-visible{outline:3px solid #ffdfbe;outline-offset:4px}
  #dossier-publishos nav a{display:inline-flex;align-items:center;gap:10px;min-height:46px;font-size:16px;color:#fff}
- #dossier-publishos nav a:first-child{padding:0 19px;color:#19141b;border-radius:36px;background:#ffdfbe}
+ #dossier-publishos .actions a:first-child{padding:0 19px;color:#19141b;border-radius:36px;background:#ffdfbe}
  #dossier-publishos a:hover{text-decoration:underline;text-underline-offset:5px}
  .categories:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 20px;margin:42px 0 14px}
  .categories button{padding:10px 0;border-bottom:2px solid transparent;color:#abb7cd;cursor:pointer}
  .categories button[aria-pressed=true],.categories button:hover{color:#ffdfbe;border-color:currentColor}
  .more a[hidden]{display:none}
  @media(max-width:820px){
-   #dossier-publishos{min-height:540px;align-items:end}
+   #dossier-publishos{min-height:610px;align-items:end}
    #dossier-publishos img{width:100%;object-position:60% 19%}
-   #dossier-publishos:after{background:linear-gradient(0deg,#100f19 3%,#100f19df 27%,transparent 70%)}
-   #dossier-publishos nav{margin-top:17px;gap:4px 15px}
+   #dossier-publishos:after{background:linear-gradient(0deg,#100f19 7%,#100f19ee 30%,#100f1980 48%,transparent 68%)}
+   #dossier-publishos nav{gap:4px 14px}
+   #dossier-publishos .media{margin:9px 0 12px;max-width:330px;justify-content:space-between}
+   #dossier-publishos .actions a{gap:6px}
    #dossier-publishos nav a{font-size:14px}
-   #dossier-publishos nav a:first-child{padding:0 13px}
+   #dossier-publishos .actions a:first-child{padding:0 13px}
    #dossier-publishos h2{margin:0 0 8px}
+ }
+ @media(max-width:376px){
+   #dossier-publishos .actions{display:grid;grid-template-columns:1fr;gap:5px}
+   #dossier-publishos .actions a{justify-content:center}
+   #dossier-publishos .media{gap:5px}
+   #dossier-publishos .media a{min-width:44px;justify-content:center}
+   #dossier-publishos p{font-size:23px}
  }
  .doors a{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1;border-radius:20px;display:flex;align-items:end}
  .doors img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale .6s}
@@ -128,6 +155,10 @@ const projects=['voyage-sdk','ink-cel-shaders','rapier-world-kit','studio-state-
  .doors strong{display:flex;justify-content:space-between;align-items:center;width:100%;font:500 clamp(26px,3vw,49px) 'Outfit',system-ui;padding:6%;letter-spacing:-.03em}
  .doors strong span{font:300 27px system-ui}
  .more{margin:18px 0 85px}.more a{position:relative;display:grid;gap:6px;padding:18px 27px 18px 0;border-top:1px solid #fff3}.more span{color:#abb7cd}.more strong{font:500 21px 'Outfit',system-ui}.more i{position:absolute;right:0;top:28px;font-style:normal}
+ .more #dossier-invisible-network{grid-column:1/-1;border-color:#ffdfbe80;padding-block:23px}
+ .more #dossier-invisible-network span{color:#ffdfbe}
+ .more #dossier-invisible-network strong{font-size:clamp(25px,2.7vw,38px);letter-spacing:-.025em}
+ .more #dossier-invisible-network i{font-size:24px}
  .more a:hover,#about a:hover{color:#ffd097}
  #about{border-top:1px solid #fff3;padding-top:50px}#about p{font-size:clamp(19px,2vw,25px);margin-bottom:14px}#about h2{font-size:34px;margin-bottom:12px}
  #about a,#about summary{display:inline-block;color:#bac9e6;padding:11px 18px 11px 0}
