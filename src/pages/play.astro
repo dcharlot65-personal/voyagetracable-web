@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro'
+import games from '../data/plays.json'
+const [lead]=games
+const places=[
+ ['Invisible Network TV','Play in the browser or find a game on another store.','https://invisiblenetwork.tv/games'],
+ ['PublishOS','Open Creator Studio to work on your own release.','https://create.publishos.ai/dashboard'],
+ ['Inspire Fun','Make a game in 2D or 3D.','https://games.askdavidc.ai/'],
+ ['Voxel Camp','Build a course, then teach it.','https://voxelcamp.io/'],
+ ['Agent Games','Follow the clues and catch Agent-7.','https://agntic.games/'],
+ ['Inspired Mile','Explore games and music together.','https://inspiredmile.com/'],
+]
+---
+<Layout title="Play" description="Fly with a flock of swifts, bend the light or build a coast with friends. Discover browser games and places to make your own.">
+  <section class="sky" aria-labelledby="flight-title">
+    <img class="horizon" alt="" width="1881" height="836" src="/play/coast.webp" fetchpriority="high"/>
+    <canvas id="swifts" aria-hidden="true"></canvas>
+    <div class="intro">
+      <span class="credit">PlayDimension</span>
+      <h1 id="flight-title">{lead.title}</h1>
+      <p>{lead.action}</p>
+      <a href={lead.launch} class="launch">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg>
+        Play Flock
+      </a>
+      <a class="jump" href="#games">All games ↓</a>
+    </div>
+    <button type="button" id="pause" hidden aria-label="Pause the flock">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+        <path class="stop" d="M4 2h3v14H4zM11 2h3v14h-3z"/><path class="go" d="M4 2 16 9 4 16Z"/>
+      </svg>
+    </button>
+  </section>
+  <div id="shelf">
+    <section id="games" aria-labelledby="games-title">
+      <div class="heading">
+        <h2 id="games-title">Find a game</h2>
+        <nav hidden aria-label="Filter games" id="filters">
+          {['All','Explore','Timing','Puzzles','Saved'].map((m,i)=>(
+            <button type="button" data-filter={m} aria-pressed={i===0?'true':'false'} aria-controls="collection">{m}</button>
+          ))}
+        </nav>
+      </div>
+      <p role="status" class="sr-only" id="notice"></p>
+      <p id="empty" hidden>Tap the bookmark on a game to save it on this device.</p>
+      <div id="collection">
+        {[...games.slice(1),lead].map(g=>(
+          <article data-title={g.title} data-id={g.id} data-mood={g.mood}>
+            <a href={g.launch} class="game" aria-label={'Play '+g.title+' on '+g.host} aria-describedby={'controls-'+g.id}>
+              <div class="shot">
+                {g.image ? <img src={g.image} width="640" height="400" loading="lazy" alt={g.title+' gameplay'}/> :
+                  <span aria-hidden="true" class={g.id==='2048'?'numbers':'embers'}>{g.id==='2048'?'2¹¹':'Light a fire.'}</span>}
+              </div>
+              <div class="meta"><small>{g.host} · {g.genre}</small><strong>{g.title} <span aria-hidden="true">↗</span></strong></div>
+              <p>{g.action}</p>
+              {g.author && <p class="author">By {g.author}</p>}
+            </a>
+            <div class="controls" id={'controls-'+g.id}>{g.controls}</div>
+            {g.listing && <a class="via" href={g.listing}>View on Invisible Network TV ↗</a>}
+            <button hidden type="button" class="save" aria-label={'Save '+g.title} aria-pressed="false">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path stroke-linejoin="round" d="M4 3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15l-6-4-6 4z"/>
+              </svg>
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="places" aria-labelledby="places-title">
+      <h2 id="places-title">More places to play &amp; create</h2>
+      <div>{places.map(([name,hint,url])=><a href={url}><strong>{name} ↗</strong><p>{hint}</p></a>)}</div>
+    </section>
+  </div>
+</Layout>
+<script>
+  import {swifts} from '../scripts/swifts'
+  swifts(document.querySelector<HTMLCanvasElement>('#swifts')!,document.querySelector<HTMLButtonElement>('#pause')!)
+  const key='voyage.saved-games.v1'
+  const cards=Array.from(document.querySelectorAll<HTMLElement>('#collection article'))
+  const filters=Array.from(document.querySelectorAll<HTMLButtonElement>('#filters button'))
+  const notice=document.querySelector<HTMLElement>('#notice')!
+  const empty=document.querySelector<HTMLElement>('#empty')!
+  const known=new Set(cards.map(c=>c.dataset.id!))
+  const saved=new Set<string>()
+  try{
+    const data=JSON.parse(localStorage.getItem(key)||'[]')
+    if(Array.isArray(data))for(const id of data)if(known.has(id))saved.add(id)
+  }catch{}
+  const requested=new URLSearchParams(location.search).get('view')
+  let view=filters.find(b=>b.dataset.filter!.toLowerCase()===requested)?.dataset.filter||'All'
+  window.addEventListener('storage',e=>{
+    if(e.key!==key&&e.key!==null)return
+    try{
+      const data=JSON.parse(e.newValue||'[]')
+      if(!Array.isArray(data))return
+      saved.clear()
+      for(const id of data)if(known.has(id))saved.add(id)
+      render()
+    }catch{}
+  })
+  function render(){
+    let count=0
+    for(const f of filters)f.setAttribute('aria-pressed',String(f.dataset.filter===view))
+    for(const card of cards){
+      const chosen=saved.has(card.dataset.id!)
+      card.hidden=!(view==='All'||view===card.dataset.mood||(view==='Saved'&&chosen))
+      if(!card.hidden)count++
+      const toggle=card.querySelector<HTMLButtonElement>('.save')!
+      toggle.hidden=false
+      toggle.setAttribute('aria-pressed',String(chosen))
+    }
+    empty.hidden=count!==0
+    notice.textContent=count+(count===1?' game shown':' games shown')
+  }
+  for(const b of filters)b.onclick=()=>{
+    view=b.dataset.filter!
+    const url=new URL(location.href)
+    if(view==='All')url.searchParams.delete('view')
+    else url.searchParams.set('view',view.toLowerCase())
+    url.hash='games'
+    history.replaceState(history.state,'',url)
+    render()
+  }
+  for(const card of cards){
+    const button=card.querySelector<HTMLButtonElement>('.save')!
+    button.onclick=()=>{
+      const id=card.dataset.id!
+      if(saved.has(id))saved.delete(id)
+      else saved.add(id)
+      let temporary=false
+      try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{temporary=true}
+      render()
+      notice.textContent=card.dataset.title+(saved.has(id)?' saved':' removed')+(temporary?' for this visit only':'')
+      if(card.hidden)filters.find(f=>f.dataset.filter===view)?.focus({preventScroll:true})
+    }
+  }
+  render()
+  document.querySelector<HTMLElement>('#filters')!.hidden=false
+</script>
+<style>
+ .sky,#shelf{color:#fff8f0;background:#09101a;font-family:Inter,system-ui}
+ .sky{position:relative;isolation:isolate;height:clamp(565px,76svh,890px);display:flex;align-items:center}
+ .sky::after,.horizon,#swifts{position:absolute;width:100%;height:100%;inset:0}
+ .horizon{object-fit:cover;object-position:72% 48%;z-index:-3}
+ #swifts{z-index:-2}
+ .sky::after{content:'';pointer-events:none;z-index:-1;background:linear-gradient(90deg,#05101ad9,transparent 57%),linear-gradient(#08142169,transparent 25%,transparent 65%,#09101a)}
+ .intro,#shelf>section{width:min(88%,1340px);margin-inline:auto}
+ .intro{padding-top:4vh;pointer-events:none}
+ .credit,.meta small{color:#ffdcab;font-size:12px;letter-spacing:.16em;font-weight:600;text-transform:uppercase}
+ h1,h2,strong{font-family:Outfit,system-ui;font-weight:500}
+ h1{font-size:clamp(88px,10.2vw,164px);letter-spacing:-.065em;line-height:1.03;margin:4px 0 15px}
+ .intro p{max-width:min(37vw,435px);text-wrap:balance;font:italic clamp(22px,2.05vw,32px)/1.22 Georgia,serif;text-shadow:0 2px 14px #01040c}
+ .intro a{display:inline-flex;align-items:center;min-height:50px;gap:12px;font-weight:600;margin-top:30px;pointer-events:auto}
+ .launch{border-radius:40px;padding:0 25px;background:#ffdcab;color:#172032;transition:background .2s,transform .2s}
+ .launch:hover{background:#fff4de;transform:translateY(-2px)}
+ .jump{margin-left:24px;font-size:15px}
+ .jump:hover,.via:hover{text-decoration:underline}
+ button{cursor:pointer}
+ button[hidden],article[hidden],nav[hidden]{display:none}
+ #pause,.save{position:absolute;width:46px;height:46px;display:grid;place-items:center;background:#0b172aa8;border:1px solid #ffffff6b;border-radius:50%;color:white}
+ #pause{right:6%;bottom:13%}
+ #pause[hidden],.save[hidden],#pause[data-paused=true] .stop,#pause[data-paused=false] .go{display:none}
+ .save{left:12px;top:12px}
+ .save[aria-pressed=true]{background:#ffdcab;color:#101e31;border-color:transparent}
+ .save[aria-pressed=true] svg{fill:currentColor}
+ #pause:hover,.save:hover{border-color:white}
+ a:focus-visible,button:focus-visible{outline:3px solid #ffdfbe;outline-offset:4px}
+ #shelf{padding:32px 0 112px}
+ #games,#places{scroll-margin-top:96px}
+ .heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+ h2{font-size:clamp(36px,4.2vw,62px);line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
+ #filters{gap:clamp(10px,2vw,28px);flex-wrap:wrap}
+ #filters:not([hidden]){display:flex}
+ #filters button{min-height:44px;padding:5px 1px;font-size:15px;color:#b9c6d8;border-bottom:2px solid transparent}
+ #filters button[aria-pressed=true],#filters button:hover{color:#ffdcab;border-color:currentColor}
+ #collection,#places div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(16px,2vw,30px)}
+ article{position:relative}
+ .game{display:block;border-radius:16px}
+ .shot{overflow:hidden;aspect-ratio:1.6;border-radius:16px;background:#142238}
+ .shot img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+ .shot span{display:grid;place-items:center;height:100%;line-height:1}
+ .numbers{font:italic 80px Georgia,serif;background:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 22px,#ffffff35 23px 24px),linear-gradient(135deg,#452d95,#cb5780 60%,#e47e48);color:#fff7c5}
+ .embers{font:italic 32px Georgia,serif;letter-spacing:-.05em;color:#ffdaa8;background:radial-gradient(ellipse at bottom,#f89e40 0%,#a9361e 12%,#491c1a 28%,#16131b 65%)}
+ #shelf .author{font-size:14px;color:#c6cee0;margin-top:4px}
+ .game:hover img{transform:scale(1.04)}
+ .meta{display:flex;flex-direction:column;gap:3px;margin:19px 0 5px}
+ .meta small{font-size:10px;line-height:1.6;letter-spacing:.1em}
+ .meta span{font:20px Inter;color:#ffdcab}
+ strong{font-size:clamp(25px,2.25vw,36px);letter-spacing:-.035em}
+ .game:hover strong,#places a:hover strong{color:#ffdcab}
+ #shelf p{font-size:16px;color:#d2dce9;line-height:1.5;text-wrap:pretty}
+ .controls{margin-top:11px;font-size:14px;line-height:1.55;color:#a9b9cf}
+ .via{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#ffdcab}
+ #places{margin-top:84px}
+ #places h2{margin-bottom:36px}
+ #places a{padding-top:20px;border-top:1px solid #ffffff36}
+ #places strong{font-size:23px}
+ #places p{margin-top:8px}
+ @media(max-width:980px){
+   #collection,#places div{grid-template-columns:repeat(2,minmax(0,1fr))}
+   .intro p{max-width:355px}
+   .sky::after{background:linear-gradient(90deg,#05101ad9,transparent 71%),linear-gradient(transparent 60%,#09101a)}
+ }
+ @media(max-width:679px){
+   .sky{height:clamp(615px,86svh,810px);align-items:flex-end}
+   .sky::after{background:linear-gradient(#07101b94,transparent 18%,transparent 33%,#09101ae3 69%,#09101a)}
+   .horizon{object-position:75% 50%}
+   .intro{padding:0 0 48px}
+   .intro p{max-width:340px}
+   .intro a{margin-top:22px}
+   .launch{padding:0 18px}
+   .jump{margin-left:14px}
+   #pause{bottom:auto;top:34%}
+   #shelf{padding:6px 0 100px}
+   #filters{gap:0 13px}
+   #filters button{font-size:14px}
+   #collection,#places div{grid-template-columns:minmax(0,1fr);gap:26px}
+   #places{margin-top:72px}
+ }
+ @media(prefers-reduced-motion:reduce){
+   .game:hover img,.launch:hover{transform:none}
+ }
+</style>

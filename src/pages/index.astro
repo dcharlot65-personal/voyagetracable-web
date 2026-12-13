@@ -40,7 +40,7 @@ const projects=['voyage-sdk','ink-cel-shaders','rapier-world-kit','studio-state-
         </nav>
       </div>
     </article>
-    <h2 id="discover" style="scroll-margin-top:100px">Where to next?</h2>
+    <div id="discover"><h2>Where to next?</h2><a href="/play/">Browse games <span aria-hidden="true">→</span></a></div>
     <div class="doors">
       {doors.map(([label,href,alt,file,id,title])=><a href={href} id={id} aria-label={label+' · '+title}>
         <img src={'/'+file} loading="lazy" alt={alt} />
@@ -109,6 +109,10 @@ const projects=['voyage-sdk','ink-cel-shaders','rapier-world-kit','studio-state-
  #hero:has(#motion[data-still]) .down svg{animation:none}
  .worlds{width:min(90%,1210px);margin:auto;padding:clamp(55px,7vw,110px) 0;color:#fbf6ef}
  .worlds h2{font:500 clamp(38px,5vw,75px)/1.08 'Outfit',system-ui;letter-spacing:-.045em;margin-bottom:32px}
+ #discover{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 22px;scroll-margin-top:100px;margin:0 0 26px}
+ #discover h2{margin:0}
+ #discover a{display:inline-flex;align-items:center;min-height:44px;gap:12px;font-size:17px;color:#ffdfbe}
+ #discover a:hover{text-decoration:underline}
  .doors,.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px)}
  #dossier-publishos{display:grid;isolation:isolate;align-items:center;position:relative;min-height:clamp(410px,42vw,550px);background:#1a1320;border-radius:24px;overflow:hidden;margin:0 0 clamp(60px,8vw,114px);scroll-margin-top:88px}
  #dossier-publishos img,#dossier-publishos:after{position:absolute;inset:0;z-index:-2;height:100%;width:100%;object-fit:cover;object-position:50% 27%}

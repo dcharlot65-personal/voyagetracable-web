@@ -58,6 +58,7 @@ const ALLOWED_DOMAINS = new Set([
   'faeble.ai', 'www.faeble.ai',
   'arena.playdimension.ai',
   'flux.playdimension.ai',
+  'flock.playdimension.ai', 'rhythm.playdimension.ai', 'bloom.playdimension.ai',
   'shift.playdimension.ai',
   'trust.playdimension.ai',
   'shadowtrust.playdimension.ai',

@@ -11,7 +11,13 @@ const { title = 'Where Ideas Become Worlds', description = "Voyage Tracable, LLC
 
 const isHome = Astro.url.pathname === '/';
 
-const navLinks = isHome ? [
+const isPlay = Astro.url.pathname.replace(/\/$/,'') === '/play'
+const navLinks = isPlay ? [
+  {label:'Voyage Tracable',href:'/'},
+  {label:'Games',href:'#games'},
+  {label:'More places to play',href:'#places'},
+] : isHome ? [
+  {label:'Play games',href:'/play/'},
   {label:'PublishOS',href:'#dossier-publishos'},
   {label:'Discover',href:'#discover'},
   {label:'About us',href:'#about'},
@@ -44,8 +50,8 @@ const ventures = [
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    {!isHome && <style is:inline>@layer theme, base, components, utilities; @import url("/scrollcraft/scrollcraft.css") layer(components);</style>}
-    {!isHome && <script is:inline src="/scrollcraft/scrollcraft.js" defer></script>}
+    {!isHome && !isPlay && <style is:inline>@layer theme, base, components, utilities; @import url("/scrollcraft/scrollcraft.css") layer(components);</style>}
+    {!isHome && !isPlay && <script is:inline src="/scrollcraft/scrollcraft.js" defer></script>}
     <link rel="dns-prefetch" href="https://huggingface.co" />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
     <title>{title} | Voyage Tracable</title>
@@ -148,7 +154,7 @@ const ventures = [
       [data-home] .ai-fab-ring{display:none}
     </style>
   </head>
-  <body data-home={isHome ? "true" : undefined} class="min-h-screen flex flex-col noise-overlay overflow-x-clip">
+  <body data-home={isHome || isPlay ? "true" : undefined} class="min-h-screen flex flex-col noise-overlay overflow-x-clip">
     <!-- Grid background pattern -->
     <div class="grid-bg"></div>
 
@@ -241,7 +247,7 @@ const ventures = [
           <li class="border-t border-white/5 pt-4 mt-2">
             <p class="text-xs font-mono text-brand-gray uppercase tracking-wider mb-1">Ventures</p>
           </li>
-          {ventures.filter(link=>!isHome || link.label!=="PublishOS").map((link) => (
+          {ventures.filter(link=>!(isHome || isPlay) || link.label!=="PublishOS").map((link) => (
             <li>
               <a href={link.href} target="_blank" rel="noopener noreferrer" class="min-h-[44px] py-2 flex items-center text-lg text-brand-gray hover:text-accent-light transition-colors mobile-nav-link">
                 {link.label}

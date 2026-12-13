@@ -1,3 +1,4 @@
+import {checkPlay} from './play.mjs'
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
@@ -29,6 +30,7 @@ if(!base){
 const shell=process.env.HOME+'/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell'
 const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||(existsSync(shell)?shell:undefined)})
 try{
+ await checkPlay(browser,base)
  const errors=[]
  for(const width of [1440,390,768,1024,320]){
   const height=width===1440?900:width===768?1024:width===320?600:844
@@ -48,6 +50,7 @@ try{
   }
   assert.equal(await p.locator('#mobile-menu a[href="#dossier-publishos"]').count(),1)
   assert.equal(await p.locator('#ventures > :first-child h2 a[href="https://publishos.ai/"]').count(),1)
+  assert.equal(await p.locator('#discover a[href="/play/"]').count(),1)
   const feature=p.locator('#dossier-publishos')
   assert.match(await feature.locator('p').textContent(),/marketplace for independent creators/i)
   assert.deepEqual(await feature.locator('.actions a').evaluateAll(as=>as.map(a=>a.href)),['https://library.publishos.ai/','https://create.publishos.ai/dashboard'])
