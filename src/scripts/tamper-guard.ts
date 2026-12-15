@@ -52,7 +52,7 @@ const ALLOWED_DOMAINS = new Set([
   'cbio.io', 'www.cbio.io',
   'c3i.tech', 'www.c3i.tech',
   'pattern-lang.ai', 'www.pattern-lang.ai',
-  'playdimension.ai', 'www.playdimension.ai',
+  'playdimension.ai', 'www.playdimension.ai', 'gin.playdimension.ai',
   'instinct.playdimension.ai',
   'faeble.playdimension.ai',
   'faeble.ai', 'www.faeble.ai',
